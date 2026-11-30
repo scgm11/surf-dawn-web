@@ -20,10 +20,7 @@
 <meta property="og:image:alt" content="Una ola rompiendo en Uruguay, foto de @vistaleste">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="alternate" hreflang="es" href="https://surfdawn.app/?lang=es">
-<link rel="alternate" hreflang="en" href="https://surfdawn.app/?lang=en">
-<link rel="alternate" hreflang="pt" href="https://surfdawn.app/?lang=pt">
-<link rel="alternate" hreflang="x-default" href="https://surfdawn.app/">
+<link rel="canonical" href="https://surfdawn.app/">
 <link rel="icon" href="web/icono.png">
 <link rel="apple-touch-icon" href="web/apple-touch-icon.png">
 <link rel="preload" href="web/foto-arriba.jpg" as="image">
@@ -1364,12 +1361,6 @@ function setAlts() {
     if (m && ALTS[m[1]]) e.alt = ALTS[m[1]][i];
   });
 }
-// the language's own address, for search engines (each language is its own page: ?lang=)
-function setCanonical(l) {
-  let c = document.querySelector('link[rel="canonical"]');
-  if (!c) { c = document.createElement("link"); c.rel = "canonical"; document.head.appendChild(c); }
-  c.href = "https://surfdawn.app/" + (new URLSearchParams(location.search).get("lang") ? "?lang=" + l : "");
-}
 function setLang(l) {
   const d = T[l] || T.es;
   document.documentElement.lang = l;
@@ -1385,7 +1376,6 @@ function setLang(l) {
   ["priv", "priv2"].forEach(id => { document.getElementById(id).href = "privacy.html" + d._hash; });
   document.querySelector('meta[name="description"]').content = d._desc;
   setAlts();
-  setCanonical(l);
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   drawNums();
   try { localStorage.setItem("lang", l); } catch (e) {}
@@ -1393,7 +1383,6 @@ function setLang(l) {
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
   setLang(b.dataset.lang);
   try { history.replaceState(null, "", "?lang=" + b.dataset.lang + location.hash); } catch (e) {}
-  setCanonical(b.dataset.lang);
 }));
 let lang = new URLSearchParams(location.search).get("lang");
 if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
