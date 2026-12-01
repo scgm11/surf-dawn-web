@@ -391,9 +391,12 @@ def moments_pages():
     for l in LANGS:
         t = TX[l]
         o.append('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
-                 '<p class="legend2"><span>%s %s</span><span><i class="b">beta</i> %s</span></p>%s'
+                 '<p class="legend2">%s<span><i class="b">beta</i> %s</span></p>%s'
                  '<div class="actions" style="margin-top:22px"><a class="btn" href="@m/%s">%s</a></div></section></main></div>'
-                 % (l, esc(t["eye"]), t["h1"], esc(t["lead"]), soon_tag(l), esc(t["soonL"]), t["beta"].replace('href="testers.html#%s"' % l, 'href="../testers.html#es"'),
+                 % (l, esc(t["eye"]), t["h1"], esc(t["lead"]),
+                    # «Muy pronto» in the legend only while some screen or line still carries it
+                    "<span>%s %s</span>" % (soon_tag(l), esc(t["soonL"])) if "'soon': True" in repr(MOMENTS) else "",
+                    t["beta"].replace('href="testers.html#%s"' % l, 'href="../testers.html#es"'),
                     day_line(l, "../"), MOMENTS[0]["id"], esc(t["start"])))
     body = "\n".join(o) + '\n<main class="wrap">\n' + sem + "\n</main>"
     meta = {"nav": "como", "og": "web/foto-azul.jpg", "title": {l: TX[l]["title"] for l in LANGS}, "desc": {l: TX[l]["desc"] for l in LANGS}}
