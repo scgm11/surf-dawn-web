@@ -6,11 +6,18 @@ plataformas), Fotógrafos, Soporte, Privacidad y la página de testers de Androi
 `main`: un push es la web en un minuto.
 
 - Las imágenes van en `web/`; las arma `tools/web_images.py` del repo de las apps
-  (`python3 tools/web_images.py ../surf-dawn-web/web …`). El 1/12/2026 las del Apple Watch, el iPhone, Android y
-  Wear OS salieron, con sus mismos dibujos, de las capturas del manual (`docs/screens`, las de las versiones
-  publicadas); las de Garmin son de antes de los colores nuevos y se rehacen cuando el manual tenga las suyas.
+  (`python3 tools/web_images.py ../surf-dawn-web/web …`): las de Garmin, las fotos y las demás. Las del Apple Watch,
+  el iPhone, Android y Wear OS salen, con los mismos dibujos, de las capturas del manual de la app (`docs/screens`,
+  las de las versiones publicadas): `python3 tools/imgs_manual.py ../surf-dawn` (de este repo), después de que el
+  manual rehaga sus capturas para una versión. Las de Garmin del 1/12/2026 son de antes de los colores nuevos: se
+  rehacen cuando el manual tenga las suyas.
+- **Funciones** (`funciones.html`) no se edita a mano: los textos, en los tres idiomas, están en
+  `tools/funciones_data.py` (cada función con sus plataformas y `soon=True` si todavía no está en las tiendas), y
+  `python3 tools/funciones_gen.py` reescribe la página con `tools/funciones_tpl.html` (la cabecera, los estilos, el
+  pie y el script). Al salir una versión, sacarle `soon=True` a lo que trae y volver a correrlo; una función nueva
+  de las apps va en su grupo. `tools/` no entra en los buscadores (`robots.txt`).
 - Lo que todavía no está en las tiendas va con la píldora naranja «Muy pronto» (`.soon`, la palabra `soon`): se
-  saca cuando sale la versión.
+  saca cuando sale la versión (en la portada, a mano; en Funciones, en `funciones_data.py`).
 - Los videos van en `video/`: el lanzamiento (`lanzamiento_16x9_*` para pantallas anchas, `lanzamiento_9x16_*` en el teléfono) y un corto por plataforma (`corto_garmin|apple|android_*`), en es/en/pt, con su portada `.jpg`. Los arma `tienda-video/` del repo de las apps (`montaje.py`, y `montaje.py web` hace estas copias livianas); los másteres y las tomas de Runway quedan fuera de git, en `~/Desktop/SURFDAWN/SurfDawn-tienda/video/`.
 - Los manuales en PDF siguen en [`surf-dawn-data/manual/`](https://github.com/scgm11/surf-dawn-data/tree/main/manual),
   donde se publican con cada versión de las apps; la web los enlaza ahí.

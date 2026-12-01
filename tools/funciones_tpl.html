@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surf Dawn · Todo lo que hace</title>
+<meta name="description" content="Todas las funciones de Surf Dawn, una por una: el pronóstico, el aviso de la mañana, Sesión en el agua, tus olas y tus fotos, tus números, Entrenar, las esferas y los ajustes. En Garmin, Apple Watch, Wear OS, iPhone y Android.">
+<meta name="theme-color" content="#061317">
+<link rel="canonical" href="https://surfdawn.app/funciones.html">
+<link rel="icon" href="web/icono.png">
+<link rel="apple-touch-icon" href="web/apple-touch-icon.png">
+<meta property="og:title" content="Surf Dawn · Todo lo que hace">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://surfdawn.app/funciones.html">
+<meta property="og:description" content="Todas las funciones de Surf Dawn, una por una, con en qué relojes y teléfonos está cada una.">
+<meta property="og:image" content="https://surfdawn.app/web/foto-azul.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Written by tools/funciones_gen.py from tools/funciones_data.py and tools/funciones_tpl.html: change those, not this.
+     Every feature (1/12/2026), grouped by what you want to do, each with its platforms. The durable list, not news:
+     what is not in the stores yet says "Muy pronto" (in TestFlight then: App Store 0.9.30, Play 0.2.11, Connect IQ
+     esfera 1.20.0, Pronóstico 1.25.1 and Sesión 1.16.1 out); take the tag off when it ships, and add here what an app
+     gains. The three languages are three blocks (data-l), like testers.html; the bar and the footer are the home
+     page's. Sources: the app's manual (docs/) and its code. -->
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("web/fonts/Barlow-SemiBold.woff") format("woff"); }
+  @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("web/fonts/Barlow-Medium.woff") format("woff"); }
+  :root {
+    color-scheme: dark;
+    --bg: #061317; --card: #0F262D; --card2: #163139; --hair: rgba(154, 171, 178, .15);
+    --text: #F2F5F7; --label: #A3B3B9; --dim: #6B828B; --teal: #3DD6D0; --orange: #FF9240;
+    --head: "Barlow", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+  body { margin: 0; overflow-x: clip; color: var(--text); background: var(--bg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--teal); text-decoration: none; }
+  h1, h2, h3, .btn, .eyebrow, nav { font-family: var(--head); }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: .98; font-weight: 600; margin: 0 0 18px; letter-spacing: -.025em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--teal); }
+  p { margin: 0; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .eyebrow { display: block; color: var(--teal); font-weight: 600; font-size: .86rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; }
+  .lead { color: rgba(242, 245, 247, .85); font-size: 1.12rem; max-width: 42rem; text-wrap: pretty; }
+  [data-l] { display: none; }
+  html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [data-l="pt"] { display: block; }
+
+  /* the bar on top: the home page's */
+  nav.bar { position: fixed; z-index: 20; top: 0; left: 0; right: 0; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+  nav.bar.solid { background: rgba(6, 19, 23, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--hair); }
+  nav.bar .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.15rem; color: var(--text); margin-right: auto; white-space: nowrap; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .links { display: none; gap: 12px; font-weight: 500; }
+  .links a { color: var(--label); white-space: nowrap; } .links a:hover { color: var(--text); }
+  @media (min-width: 1180px) { .links { display: flex; } }
+  .links a[aria-current="page"] { color: var(--text); }
+  .langs { display: flex; gap: 2px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 3px; }
+  .langs button { font: 600 .78rem/1 var(--head); letter-spacing: .06em; color: var(--label); background: none; border: 0; border-radius: 999px; padding: 7px 10px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: rgba(255, 255, 255, .16); color: var(--text); }
+  .btn.nav-cta { display: none; }
+  @media (min-width: 560px) { .btn.nav-cta { display: inline-flex; } }
+  @media (min-width: 1180px) { .btn.nav-man { display: none; } }
+  @media (max-width: 639px) { .btn.small.nav-man { padding: 9px 12px; } .nav-man span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  @media (max-width: 479px) { nav.bar .wrap { gap: 12px; } }
+  @media (max-width: 359px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 1.04rem;
+    background: var(--teal); color: #052226; border: 0; white-space: nowrap; box-shadow: 0 10px 28px -10px rgba(61, 214, 208, .7); transition: filter .15s; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: rgba(255, 255, 255, .1); color: var(--text); border: 1px solid rgba(255, 255, 255, .22); box-shadow: none; }
+  .btn.small { padding: 9px 16px; font-size: .94rem; }
+  .btn svg { width: 19px; height: 19px; flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
+
+  .hero { position: relative; overflow: hidden; background: #0B2530 url("web/foto-azul.jpg") center 50% / cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(6, 19, 23, .96) 0%, rgba(6, 19, 23, .84) 50%, rgba(6, 19, 23, .5) 100%),
+                linear-gradient(180deg, rgba(6, 19, 23, .5) 0%, rgba(6, 19, 23, 0) 30%, rgba(6, 19, 23, 0) 60%, var(--bg) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 112px; padding-bottom: 40px; }
+  @media (min-width: 940px) { .hero .wrap { padding-top: 136px; padding-bottom: 56px; } }
+
+  /* where each feature is: the platforms' chips, and the orange pill of what is not out yet */
+  .gl { width: 15px; height: 15px; flex: none; color: var(--teal); }
+  .pls { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pl { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
+    font: 600 .78rem var(--head); color: var(--text); white-space: nowrap; }
+  .pl i, .legend .b i { font-style: normal; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+  .soon { display: inline-block; vertical-align: 2px; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 146, 64, .14); color: var(--orange);
+    border: 1px solid rgba(255, 146, 64, .38); font: 600 .66rem var(--head); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .legend { display: grid; gap: 10px; margin-top: 26px; padding: 16px 18px; max-width: 42rem; border-radius: 18px; background: rgba(6, 19, 23, .55); border: 1px solid var(--hair); color: var(--label); font-size: .95rem; }
+  .legend .soon { margin-left: 0; }
+  .legend .b i { font-size: .66rem; margin-right: 4px; }
+
+  /* the index */
+  .toc { margin-top: 34px; padding: 22px; border-radius: 26px; background: radial-gradient(120% 140% at 10% 0%, #17404A 0%, var(--card) 60%); border: 1px solid var(--hair); }
+  .tochead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+  .tochead .eyebrow { margin: 0; }
+  .ctl { display: flex; gap: 8px; }
+  .ctl button { font: 600 .84rem var(--head); color: var(--label); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .ctl button:hover { color: var(--text); border-color: var(--teal); }
+  .toc ol { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .toc a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid var(--hair); color: var(--text); font: 600 .98rem/1.25 var(--head); transition: border-color .2s, background .2s; }
+  .toc a:hover { border-color: var(--teal); background: rgba(61, 214, 208, .07); }
+  .toc a svg { width: 20px; height: 20px; flex: none; color: var(--teal); }
+  .toc a span { flex: 1; }
+  .toc a small { color: var(--dim); font: 600 .8rem var(--head); }
+
+  /* each group, folding */
+  .grp { margin-top: 18px; border-radius: 26px; background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--hair); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); }
+  .grp summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 20px 22px; }
+  .grp summary::-webkit-details-marker { display: none; }
+  .grp summary::after { content: "+"; flex: none; color: var(--teal); font: 500 1.7rem/1 var(--head); transition: transform .2s; }
+  .grp[open] summary::after { transform: rotate(45deg); }
+  .grp .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgba(61, 214, 208, .12); color: var(--teal); }
+  .grp .ic svg { width: 24px; height: 24px; }
+  .grp .st { flex: 1; min-width: 0; }
+  .grp h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.1; font-weight: 600; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .grp .sl { display: block; color: var(--label); font-size: .95rem; margin-top: 4px; text-wrap: pretty; }
+  .grp .cnt { flex: none; color: var(--dim); font: 600 .8rem var(--head); white-space: nowrap; }
+  @media (max-width: 560px) { .grp .cnt { display: none; } .grp summary { padding: 18px 16px; gap: 12px; } .grp .ic { width: 38px; height: 38px; } }
+  .grp .body { padding: 0 22px 22px; }
+  @media (max-width: 560px) { .grp .body { padding: 0 14px 16px; } }
+  .shots { display: flex; justify-content: center; align-items: center; gap: 4%; padding: 6px 0 18px; }
+  .shots img { width: 28%; max-width: 200px; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .45)); }
+  .items { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  @media (max-width: 400px) { .items { grid-template-columns: 1fr; } }
+  .items li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, .035); border: 1px solid var(--hair); }
+  .items li.later { border-color: rgba(255, 146, 64, .28); background: rgba(255, 146, 64, .04); }
+  .items h3 { font-size: 1.08rem; line-height: 1.25; font-weight: 600; margin: 0; }
+  .items p { color: var(--label); font-size: .95rem; flex: 1; text-wrap: pretty; }
+  .items .pls { margin-top: 4px; }
+
+  .end { margin-top: 56px; text-align: center; }
+  .end h2 { font: 600 clamp(1.8rem, 3.8vw, 2.5rem)/1.05 var(--head); margin: 0 0 10px; letter-spacing: -.015em; }
+  .end p { color: var(--label); max-width: 36rem; margin: 0 auto; }
+  .end .actions { justify-content: center; }
+
+  footer { color: var(--dim); font-size: .9rem; text-align: center; padding: 26px 0 50px; margin-top: 80px; }   /* the home page's */
+  footer a { color: var(--label); }
+  footer a[aria-current="page"] { color: var(--text); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<!--SPRITE-->
+
+<nav class="bar" id="bar"><div class="wrap">
+  <a class="brand" id="brand" href="./?lang=es"><img src="web/icono.png" width="32" height="32" alt=""><span>Surf Dawn</span></a>
+  <div class="links"><a href="./?lang=es#dia" data-home="dia" data-t="lDay">Cómo funciona</a><a href="funciones.html#es" aria-current="page" data-t="lDoes">Qué hace</a><a href="./?lang=es#entrenar" data-home="entrenar" data-t="t4">Entrenar</a><a href="./?lang=es#garmin" data-home="garmin">Garmin</a><a href="./?lang=es#apple" data-home="apple">Apple</a><a href="./?lang=es#android" data-home="android">Android</a><a href="./?lang=es#preguntas" data-home="preguntas" data-t="lFaq">Preguntas</a><a href="fotografos.html#es" data-t="lPhot">Fotógrafos</a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a></div>
+  <div class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+  <a class="btn ghost small nav-man pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/></svg><span data-t="lMan">Manual</span></a>
+  <a class="btn small nav-cta" href="./?lang=es#instalar" data-home="instalar" data-t="install">Instalar gratis</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<!--HERO-->
+</div></header>
+
+<main class="wrap">
+<!--BODY-->
+</main>
+
+<footer>
+  <span data-t="om">Pronósticos de Open-Meteo</span> · <a href="funciones.html#es" aria-current="page" data-t="lAll">Funciones</a> · <a id="sup" href="support.html#es" data-t="sup">Soporte</a> · <a id="priv" href="privacy.html#es" data-t="privL">Privacidad</a> · <a href="https://www.instagram.com/surfdawn.app/" rel="noopener">Instagram</a>
+</footer>
+
+<script>
+const T = {
+  en: {
+    _title: "Surf Dawn · Everything it does",
+    _desc: "Every Surf Dawn feature, one by one: the forecast, the morning alert, Session in the water, your waves and photos, your numbers, Train, the watch faces and the settings. On Garmin, Apple Watch, Wear OS, iPhone and Android.",
+    lDay: "How it works", lDoes: "What it does", t4: "Train", lFaq: "Questions", lPhot: "Photographers", lMan: "Manual", install: "Install for free",
+    om: "Forecasts from Open-Meteo", lAll: "Features", sup: "Support", privL: "Privacy", _pdf: "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-en.pdf"
+  },
+  pt: {
+    _title: "Surf Dawn · Tudo o que faz",
+    _desc: "Todas as funções do Surf Dawn, uma por uma: a previsão, o alerta da manhã, o Sessão na água, as suas ondas e fotos, os seus números, Treinar, os mostradores e os ajustes. No Garmin, Apple Watch, Wear OS, iPhone e Android.",
+    lDay: "Como funciona", lDoes: "O que faz", t4: "Treinar", lFaq: "Perguntas", lPhot: "Fotógrafos", lMan: "Manual", install: "Instalar grátis",
+    om: "Previsões do Open-Meteo", lAll: "Funções", sup: "Suporte", privL: "Privacidade", _pdf: "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-pt.pdf"
+  }
+};
+const ES = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content, _pdf: "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" };
+document.querySelectorAll("[data-t]").forEach(e => { if (!(e.dataset.t in ES)) ES[e.dataset.t] = e.textContent; });
+T.es = ES;
+function setLang(l) {
+  const d = T[l] || T.es;
+  document.documentElement.lang = l;
+  document.title = d._title;
+  document.querySelector('meta[name="description"]').content = d._desc;
+  document.querySelectorAll("[data-t]").forEach(e => { if (d[e.dataset.t]) e.textContent = d[e.dataset.t]; });
+  document.getElementById("brand").href = "./?lang=" + l;
+  document.querySelectorAll("[data-home]").forEach(a => { a.href = "./?lang=" + l + "#" + a.dataset.home; });
+  document.querySelectorAll('a[href^="funciones.html"]').forEach(a => { a.setAttribute("href", "funciones.html#" + l); });
+  document.querySelectorAll('a[href^="fotografos.html"]').forEach(a => { a.setAttribute("href", "fotografos.html#" + l); });
+  document.querySelectorAll(".pdf-link").forEach(a => { a.href = d._pdf; });
+  document.getElementById("sup").href = "support.html#" + l;
+  document.getElementById("priv").href = "privacy.html#" + l;
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+// a group the address points to opens, if it was folded
+function openTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const g = id && document.getElementById(id);
+  if (g && g.tagName === "DETAILS" && !g.open) { g.open = true; g.scrollIntoView(); }
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
+  setLang(b.dataset.lang);
+  try { history.replaceState(null, "", "#" + b.dataset.lang); } catch (e) {}
+}));
+document.querySelectorAll("[data-all]").forEach(b => b.addEventListener("click", () => {
+  b.closest("[data-l]").querySelectorAll("details.grp").forEach(g => { g.open = b.dataset.all === "1"; });
+}));
+addEventListener("hashchange", openTarget);
+// the language: the address (#en, or a group's #en-sesiones), the one picked before, or the browser's
+let lang = (location.hash.match(/^#(es|en|pt)(?:-|$)/) || [])[1];
+if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) { lang = null; } }
+if (!T[lang]) {
+  const n = (navigator.languages && navigator.languages[0] || navigator.language || "es").slice(0, 2).toLowerCase();
+  lang = n === "pt" ? "pt" : n === "es" ? "es" : "en";
+}
+setLang(lang);
+// on a phone the groups start folded under the index (the page is long); the one the address points to opens
+if (matchMedia("(max-width: 700px)").matches) document.querySelectorAll("details.grp").forEach(g => { g.open = false; });
+document.querySelectorAll(".toc a").forEach(a => a.addEventListener("click", () => { const g = document.getElementById(a.hash.slice(1)); if (g) g.open = true; }));
+openTarget();
+// the bar turns solid once the page scrolls, as on the home page
+const bar = document.getElementById("bar");
+const solid = () => bar.classList.toggle("solid", window.scrollY > 40);
+addEventListener("scroll", solid, { passive: true }); solid();
+</script>
+</body>
+</html>
