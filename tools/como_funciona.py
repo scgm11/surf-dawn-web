@@ -416,7 +416,7 @@ MOMENTS = [
      spot("GAW", ("Sus olas", "Una por una, si el reloj las guardó."), ("Its waves", "One by one, if the watch kept them."), ("Suas ondas", "Uma por uma, se o relógio as guardou.")),
     ]},
    {"id": "olas", "name": T("Sus olas", "Its waves", "Suas ondas"),
-    "devices": [("G", "web/g-holas-{l}.webp", GW, GH, [(20, 34), (76, 24), (60, 45)]),
+    "devices": [("G", "web/g-holas-{l}.webp", GW, GH, [(19, 29), (76, 24), (66, 39)]),
                 ("A", "web/aw-holas-{l}.webp", AW, AWH, [(10, 24), (75, 25), (87, 45)])],
     "spots": [
      spot("GAW", ("Cada ola, con su número", "La mejor, con su estrella."), ("Every wave, with its number", "The best one, with its star."), ("Cada onda, com seu número", "A melhor, com sua estrela.")),
