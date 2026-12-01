@@ -35,15 +35,19 @@ SCREENS = os.path.join(REPO, "docs", "screens")
 GARMIN = {"g-esfera": "esfera", "g-esfera-digital": "esfera_digital", "g-pronostico": "pronostico", "g-hoy": "hoy",
           "g-aviso": "aviso_dia", "g-inicio": "inicio", "g-sesion": "sesion_auto",
           "g-ola": "ola", "g-takeoff": "takeoff", "g-avisos": "aviso_luz", "g-calificar": "calificar", "g-resumen": "resumen_auto",
-          "g-historial": "historial", "g-pre": "rutina_pre", "g-apnea": "apnea_resultado"}
+          "g-historial": "historial", "g-pre": "rutina_pre", "g-apnea": "apnea_resultado",
+          # a past session on the watch (its page, its waves, their map) and a goal met in the water
+          "g-hsesion": "historial_sesion", "g-holas": "historial_olas", "g-hmapa": "historial_mapa", "g-metas": "aviso_objetivo"}
 # the data fields and the Anillos face, a little smaller on the page (radius 110), from the simulator too: the fields at a
 # spot with the activity's position given (a temporary build), Anillos with a day of activity typed in
 GARMIN_SMALL = {"g-marea": "marea", "g-olas": "olas_viento", "g-agua": "agua", "g-anillos": "anillos"}
 APPLE_WATCH = {"aw-pronostico": "pronostico", "aw-hoy": "hoy", "aw-sesion": "agua", "aw-post": "entrenar-post-lado",
                "aw-aviso": "aviso", "aw-inicio": "sesion", "aw-resumen": "resumen", "aw-ola": "ola", "aw-takeoff": "takeoff",
-               "aw-avisos": "aviso-agua", "aw-calificar": "calificar", "aw-historial": "historial", "aw-esfera": "esfera"}
+               "aw-avisos": "aviso-agua", "aw-calificar": "calificar", "aw-historial": "historial", "aw-esfera": "esfera",
+               "aw-hsesion": "historial-sesion", "aw-holas": "historial-olas"}
 IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesion": "session", "iphone-records": "records",
           "iphone-outlook": "outlook", "iphone-pico": "spot", "iphone-entrenar": "train", "iphone-sesiones": "sessions", "iphone-pocomar": "spot-poco-mar",
+          "iphone-anio": "anio-mes", "iphone-mispicos": "profile-spots",
           # Fotos: @vistaleste's real ones; «¿Eres tú?» from the demo
           "iphone-fotos": "fotos-vistaleste", "iphone-fotodia": "foto-dia-vistaleste", "iphone-fotografo": "fotografo-vistaleste",
           "iphone-album": "album-vistaleste", "iphone-erestu": "foto-album"}
@@ -51,7 +55,8 @@ ANDROID = {"android-pronostico": "forecast"}
 # the whole screen, in a phone of its own (androidf-*: not cut like the home page's)
 ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-pico": "spot", "androidf-mapa": "tiempo",
                 "androidf-outlook": "outlook", "androidf-sesion": "session", "androidf-fotos": "fotos-dia",
-                "androidf-records": "records", "androidf-entrenar": "train", "androidf-sesiones": "sessions", "androidf-pocomar": "spot-poco-mar"}
+                "androidf-records": "records", "androidf-entrenar": "train", "androidf-sesiones": "sessions", "androidf-pocomar": "spot-poco-mar",
+                "androidf-anio": "anio-mes", "androidf-mispicos": "profile"}
 WEAR = {"wear-hoy": "hoy", "wear-pronostico": "pronostico", "wear-sesion": "agua", "wear-inicio": "sesion", "wear-aviso": "aviso", "wear-ola": "ola", "wear-takeoff": "takeoff", "wear-avisos": "aviso-agua",
         "wear-resumen": "resumen", "wear-calificar": "calificar", "wear-entrenar": "entrenar-pre", "wear-historial": "historial"}
 

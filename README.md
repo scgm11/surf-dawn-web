@@ -1,7 +1,7 @@
 # surf-dawn-web
 
 La web de **Surf Dawn** en [surfdawn.app](https://surfdawn.app/), en páginas cortas, cada una con un tema: Inicio
-(`index.html`), Cómo funciona (`como-funciona/`: un día de surf en siete momentos, cada uno su página), Garmin,
+(`index.html`), Cómo funciona (`como-funciona/`: un día de surf en ocho momentos, cada uno su página), Garmin,
 Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas, Instalar y Contacto, más Soporte, Privacidad y la página de testers
 de Android. Cada página, en español, inglés y portugués (`?lang=en`; Soporte, Privacidad, testers y las direcciones
 viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web en un minuto.
@@ -16,11 +16,12 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   HTML), `data-t-label` y `data-t-alt` están en `tools/site/words.json` (cada página lleva solo las suyas), y el alt
   de cada imagen en `tools/site/alts.json`. Los estilos y el script, a mano: `web/site.css` y `web/site.js` (todas),
   `web/pasos.css` y `web/pasos.js` (los momentos). `tools/` no entra en los buscadores (`robots.txt`).
-- **Cómo funciona** (`como-funciona/<momento>.html`: noche, despertar, playa, agua, salir, casa, entrenar), pensado
-  primero para el celular y para quien nunca abrió la app: arriba, fija, la tira de los siete momentos con el actual
+- **Cómo funciona** (`como-funciona/<momento>.html`: noche, despertar, playa, agua, salir, volviendo, casa, entrenar), pensado
+  primero para el celular y para quien nunca abrió la app: arriba, fija, la tira de los ocho momentos con el actual
   marcado; en cada momento, una pantalla por vez (sus pestañas), Garmin primero, la imagen de cada aparato con
   puntos numerados y la explicación de cada número, y tarjetas chicas para lo que no tiene pantalla; abajo, anterior
-  y siguiente. La entrada (`como-funciona/`) muestra los siete y cómo se leen los colores (el semáforo). Los textos,
+  y siguiente. La entrada (`como-funciona/`) muestra los ocho como una línea del día (la hora de la mañana del demo, el ícono y la
+  pantalla real, Garmin primero: `DAY` en `tools/como_funciona.py`) y cómo se leen los colores (el semáforo). Los textos,
   las pantallas, dónde cae cada número sobre cada imagen (`devices`, en % del ancho y del alto) y las tarjetas están
   en `tools/como_funciona.py`, escritos enteros en cada idioma. Si cambia una imagen, revisar sus números.
 - **Direcciones viejas**: la portada era una sola página larga, y sus anclas (`#dia`, `#funciones`, `#semaforo`,
@@ -47,6 +48,8 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   corte en `CROP_Y`. Cuando cambie el video del día (`tienda-video/` del repo de las apps escribe `video/dia_*`),
   revisar que esos segundos sigan mostrando su momento y volver a correrlo. En la página, el poster es una imagen que
   carga cuando se acerca, y el clip baja recién cuando la tarjeta está a la vista (`web/site.js`, `video[data-clip]`).
+  Un momento que el video no muestra (Volviendo: no está en `CLIPS`) lleva su pantalla real quieta, la de `DAY` en
+  `tools/como_funciona.py` (Garmin primero), sin clip inventado.
   Con «reducir movimiento» o ahorro de datos no se baja nunca: queda el poster, y la tarjeta se lee igual.
 - **Contacto** (`contacto.html`): el mail `surfdawnapp@gmail.com` y el chat de Instagram (`ig.me/m/surfdawn.app`);
   Soporte sigue siendo el lugar para los errores (los issues de GitHub). Los enlaces al manual (PDF) abren en otra

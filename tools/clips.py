@@ -1,4 +1,4 @@
-"""The home page's seven clips (video/pasos/<moment>_<es|en|pt>.mp4, with their poster .jpg): a few silent seconds
+"""The home page's clips (video/pasos/<moment>_<es|en|pt>.mp4, with their poster .jpg): a few silent seconds
 of each moment, cut from the day's video of that language (video/dia_9x16_<lang>.mp4: its screens and words are in
 that language), in a 4:5 crop below the video's titles, light (360 x 450, 24 fps, no sound):
 
@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIDEO = os.path.join(ROOT, "video")
 OUT = os.path.join(VIDEO, "pasos")
 LANGS = ("es", "en", "pt")
-# moment: (start second, length) in the day's video (120 s, the same cut in the three languages)
+# moment: (start second, length) in the day's video (120 s, the same cut in the three languages). A moment the video
+# doesn't show (volviendo: the history on the watch) has none, and its card on the home page has its screen, still
 CLIPS = {"noche": (15.5, 4.0),        # the phone's forecast: every spot, ranked
          "despertar": (4.6, 4.0),     # the morning alert on the watch
          "playa": (37.4, 4.0),        # Inicio on the beach, one button

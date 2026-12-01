@@ -102,7 +102,7 @@
     const stats = D.querySelector(".stats");
     if (stats) { counted = 0; drawNums(); }
     const count = () => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1400); counted = 1 - Math.pow(1 - k, 3); drawNums(); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
-    const rise = D.querySelectorAll("main > section > .eyebrow, main > section > h2, main > section > .lead, main > section > .actions, .stats, .step, .hours, .light > div:last-child, .ask h3, .ask > p, .asks article, .feature, .mini, .drill, .safe, .tiles.four .tile, .node, .flow, .faq details, .store, .memoria .card, .tip, .photoband p, .band .copy, .moments li, .clips7 li");
+    const rise = D.querySelectorAll("main > section > .eyebrow, main > section > h2, main > section > .lead, main > section > .actions, .stats, .step, .hours, .light > div:last-child, .ask h3, .ask > p, .asks article, .feature, .mini, .drill, .safe, .tiles.four .tile, .node, .flow, .faq details, .store, .memoria .card, .tip, .photoband p, .band .copy, .clips7 li");
     rise.forEach(e => e.classList.add("rv"));
     const io = new IntersectionObserver(seen => {
       let i = 0;

@@ -12,7 +12,7 @@
   address, and web/site.js adds the language (?lang=en).
 - tools/site/words.json: the English and Portuguese of every data-t / data-h / data-t-label / data-t-alt of the pages
   (each page gets only the ones it uses); tools/site/alts.json: the pictures' alt in the three languages.
-- tools/como_funciona.py: «Cómo funciona», a surf day in seven moments, each its own page (como-funciona/<moment>.html)
+- tools/como_funciona.py: «Cómo funciona», a surf day in eight moments, each its own page (como-funciona/<moment>.html)
   with its screens explained, plus the way in (como-funciona/index.html). The texts of those pages are written whole in
   each language (data-l blocks), straight from there.
 - web/site.css, web/site.js (every page), web/pasos.css, web/pasos.js (the moments) are edited by hand.
@@ -34,7 +34,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = os.path.join(HERE, "site")
 sys.path.insert(0, HERE)
-from como_funciona import MOMENTS, TX, ICONS, GLYPH  # noqa: E402
+from como_funciona import MOMENTS, TX, ICONS, GLYPH, DAY  # noqa: E402
+from clips import CLIPS  # noqa: E402
 
 LANGS = ("es", "en", "pt")
 PL = {"G": "Garmin", "A": "Apple Watch", "W": "Wear OS", "I": "iPhone", "D": "Android"}
@@ -224,7 +225,7 @@ def sitemap(paths):
                                          + "\n".join(rows) + "\n</urlset>\n")
 
 
-# ---- «Cómo funciona»: the seven moments ----
+# ---- «Cómo funciona»: the moments of a surf day ----
 
 def chip(c):
     beta = "<i>beta</i>" if c in "WD" else ""
@@ -279,7 +280,7 @@ def screen(l, m, s, first, root):
 
 
 def strip(l, cur, path):
-    """the seven moments, always in sight: the one on screen marked"""
+    """the moments, always in sight: the one on screen marked"""
     o = ['<nav class="tl" aria-label="%s"><ol>' % attr(TX[l]["moments"])]
     for i, m in enumerate(MOMENTS):
         o.append('<li><a href="@m/%s"%s><span class="ring">%s<i>%d</i></span><span class="when">%s</span></a></li>'
@@ -292,7 +293,7 @@ def moment(l, idx, m, path, root):
     t = TX[l]
     o = [strip(l, m["id"], path), '<main class="wrap"><section class="mom" data-m="%s" aria-labelledby="%s-h">' % (m["id"], l)]
     o.append('<div class="mhead"><span class="n">%s · %s</span><h1 id="%s-h">%s</h1><p>%s</p></div>'
-             % (esc(t["step"] % (idx + 1)), esc(m["when"][l]), l, esc(m["h2"][l]), esc(m["lead"][l])))
+             % (esc(t["step"] % (idx + 1, len(MOMENTS))), esc(m["when"][l]), l, esc(m["h2"][l]), esc(m["lead"][l])))
     if len(m["screens"]) > 1:
         o.append('<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (attr(t["screens"]), "".join(
             '<button type="button" role="tab" data-s="%s"><i>%d</i>%s</button>' % (s["id"], i + 1, esc(s["name"][l]))
@@ -325,18 +326,25 @@ def moment(l, idx, m, path, root):
     return "".join(o)
 
 
-def moment_list(l, big):
-    """the seven, to pick one: on the home page and at the way in"""
-    o = ['<ol class="moments">']
-    for i, m in enumerate(MOMENTS):
-        o.append('<li><a href="@m/%s"><span class="ring">%s<i>%d</i></span><span class="when">%s</span><b>%s</b><small>%s</small></a></li>'
-                 % (m["id"], svg(ICONS.get(m["icon"], m["icon"])), i + 1, esc(m["when"][l]), esc(m["title"][l]), esc(m["line"][l])))
+def day_line(l, root):
+    """the way in (como-funciona/): the moments as a line of the day, from the night before to home, each with its hour in
+    the demo morning (DAY), its icon, its real screen (Garmin first, the phone at home), its title and its line; down the
+    left on a phone, down the middle on a wide screen with the moments at one side and the other"""
+    t = TX[l]
+    o = ['<ol class="dline">']
+    for m in MOMENTS:
+        hour, pic, kind = DAY[m["id"]]
+        o.append('<li><a href="@m/%s"><span class="stop">%s</span><span class="t">%s%s</span><span class="card">'
+                 '<span class="pic %s"><img src="%sweb/%s-%s.webp" alt="" loading="lazy"></span><span class="txt"><b>%s</b><small>%s</small>'
+                 '<span class="go">%s</span></span></span></a></li>'
+                 % (m["id"], svg(ICONS.get(m["icon"], m["icon"])), ('<b>%s</b>' % hour) if hour else "", esc(m["when"][l]),
+                    kind, root, pic, l, esc(m["title"][l]), esc(m["line"][l]), esc(t["see"])))
     o.append('</ol>')
     return "".join(o)
 
 
 def moment_words():
-    """the home page's strip of the seven, in data-t words (the home page is one Spanish page that switches)"""
+    """the home page's strip of the moments, in data-t words (the home page is one Spanish page that switches)"""
     w = {}
     for i, m in enumerate(MOMENTS):
         for k in ("when", "title", "line"):
@@ -345,18 +353,24 @@ def moment_words():
 
 
 def home_strip():
-    """the seven on the home page, each card with a few silent seconds of its moment (video/pasos, tools/clips.py) over
-    its poster: the poster an image that loads lazily, the clip only once the card is on screen (web/site.js), never
-    with reduced motion or Save-Data; a slide sideways on a phone, four columns on a wide screen"""
+    """the moments on the home page, each card with a few silent seconds of its moment (video/pasos, tools/clips.py)
+    over its poster: the poster an image that loads lazily, the clip only once the card is on screen (web/site.js), never
+    with reduced motion or Save-Data; a slide sideways on a phone, four columns on a wide screen. A moment the day's
+    video doesn't show (Volviendo: no clip in tools/clips.py) has its real screen, still (DAY's, Garmin first)"""
     o = ['<ol class="clips7">']
     for i, m in enumerate(MOMENTS):
         mid, n = m["id"], i + 1
-        o.append('<li><a href="@m/%s"><span class="media"><img src="video/pasos/%s_es.jpg" data-img="video/pasos/%s_{l}.jpg" width="360" height="450" '
-                 'alt="" loading="lazy"><video muted playsinline loop preload="none" data-clip="video/pasos/%s_{l}.mp4" aria-hidden="true" tabindex="-1">'
-                 '</video><span class="n">%d</span></span><span class="txt"><span class="when" data-t="m%dwhen">%s</span><b data-t="m%dtitle">%s</b>'
-                 '<small data-t="m%dline">%s</small><span class="go" data-t="seeHow">Ver cómo →</span></span></a></li>'
-                 % (mid, mid, mid, mid, n, n, esc(m["when"]["es"]), n, esc(m["title"]["es"]), n, esc(m["line"]["es"])))
-    o.append('</ol><p class="swipe7" data-t="swipe7">Desliza para ver los siete →</p>')
+        if mid in CLIPS:
+            media = ('<span class="media"><img src="video/pasos/%s_es.jpg" data-img="video/pasos/%s_{l}.jpg" width="360" height="450" alt="" loading="lazy">'
+                     '<video muted playsinline loop preload="none" data-clip="video/pasos/%s_{l}.mp4" aria-hidden="true" tabindex="-1"></video>' % (mid, mid, mid))
+        else:
+            pic = DAY[mid][1]
+            media = ('<span class="media still"><img src="web/%s-es.webp" data-img="web/%s-{l}.webp" width="753" height="751" alt="" loading="lazy">'
+                     % (pic, pic))
+        o.append('<li><a href="@m/%s">%s<span class="n">%d</span></span><span class="txt"><span class="when" data-t="m%dwhen">%s</span>'
+                 '<b data-t="m%dtitle">%s</b><small data-t="m%dline">%s</small><span class="go" data-t="seeHow">Ver cómo →</span></span></a></li>'
+                 % (mid, media, n, n, esc(m["when"]["es"]), n, esc(m["title"]["es"]), n, esc(m["line"]["es"])))
+    o.append('</ol><p class="swipe7" data-t="swipe7">Desliza para ver los %s →</p>' % ("ocho" if len(MOMENTS) == 8 else len(MOMENTS)))
     return "".join(o)
 
 
@@ -370,7 +384,7 @@ def moments_pages():
                 "desc": {l: m["lead"][l] for l in LANGS}}
         n += write(path, meta, links(body, path), css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V,
                    js='<script src="../web/pasos.js?v=%s"></script>' % V)
-    # the way in: what it is, the seven to pick from, and how the colors read
+    # the way in: what it is, the moments to pick from, and how the colors read
     path = "como-funciona/index.html"
     _, sem = read_page("_semaforo")
     o = []
@@ -380,7 +394,7 @@ def moments_pages():
                  '<p class="legend2"><span>%s %s</span><span><i class="b">beta</i> %s</span></p>%s'
                  '<div class="actions" style="margin-top:22px"><a class="btn" href="@m/%s">%s</a></div></section></main></div>'
                  % (l, esc(t["eye"]), t["h1"], esc(t["lead"]), soon_tag(l), esc(t["soonL"]), t["beta"].replace('href="testers.html#%s"' % l, 'href="../testers.html#es"'),
-                    moment_list(l, True), MOMENTS[0]["id"], esc(t["start"])))
+                    day_line(l, "../"), MOMENTS[0]["id"], esc(t["start"])))
     body = "\n".join(o) + '\n<main class="wrap">\n' + sem + "\n</main>"
     meta = {"nav": "como", "og": "web/foto-azul.jpg", "title": {l: TX[l]["title"] for l in LANGS}, "desc": {l: TX[l]["desc"] for l in LANGS}}
     n += write(path, meta, links(body, path), css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V)
