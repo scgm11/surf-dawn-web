@@ -10,12 +10,18 @@ plataformas), Fotógrafos, Soporte, Privacidad y la página de testers de Androi
   el iPhone, Android y Wear OS salen, con los mismos dibujos, de las capturas del manual de la app (`docs/screens`,
   las de las versiones publicadas): `python3 tools/imgs_manual.py ../surf-dawn` (de este repo), después de que el
   manual rehaga sus capturas para una versión. Las de Garmin del 1/12/2026 son de antes de los colores nuevos: se
-  rehacen cuando el manual tenga las suyas.
-- **Funciones** (`funciones.html`) no se edita a mano: los textos, en los tres idiomas, están en
-  `tools/funciones_data.py` (cada función con sus plataformas y `soon=True` si todavía no está en las tiendas), y
-  `python3 tools/funciones_gen.py` reescribe la página con `tools/funciones_tpl.html` (la cabecera, los estilos, el
-  pie y el script). Al salir una versión, sacarle `soon=True` a lo que trae y volver a correrlo; una función nueva
-  de las apps va en su grupo. `tools/` no entra en los buscadores (`robots.txt`).
+  rehacen cuando el manual tenga las suyas. La esfera Surf Dawn del Apple Watch (`aw-esfera-*`, «muy pronto» el
+  1/12/2026) sale de una captura de su pantalla sola, con `--esfera <carpeta>` (`esfera-modular-es.png` y `-en.png`),
+  hasta que el manual tenga la suya.
+- **Funciones** (`funciones.html`, «Qué hace») no se edita a mano. Es un día de surf en siete momentos, pensado
+  primero para el celular y para quien nunca abrió la app: en cada momento, sus pantallas explicadas (la imagen de
+  cada aparato con puntos numerados y la explicación de cada número) y tarjetas chicas para lo que no tiene pantalla.
+  Los textos, en los tres idiomas, las pantallas, dónde cae cada número sobre cada imagen (`devices`, en % del ancho
+  y del alto) y las tarjetas están en `tools/funciones_data.py` (cada cosa con sus plataformas y `soon=True` si
+  todavía no está en las tiendas); `python3 tools/funciones_gen.py` reescribe la página con
+  `tools/funciones_tpl.html` (la cabecera, los estilos, el pie y el script). Al salir una versión, sacarle
+  `soon=True` a lo que trae y volver a correrlo; algo nuevo de las apps va en su momento. Si cambia una imagen,
+  revisar sus números. `tools/` no entra en los buscadores (`robots.txt`).
 - Lo que todavía no está en las tiendas va con la píldora naranja «Muy pronto» (`.soon`, la palabra `soon`): se
   saca cuando sale la versión (en la portada, a mano; en Funciones, en `funciones_data.py`).
 - Los videos van en `video/`: el lanzamiento (`lanzamiento_16x9_*` para pantallas anchas, `lanzamiento_9x16_*` en el teléfono) y un corto por plataforma (`corto_garmin|apple|android_*`), en es/en/pt, con su portada `.jpg`. Los arma `tienda-video/` del repo de las apps (`montaje.py`, y `montaje.py web` hace estas copias livianas); los másteres y las tomas de Runway quedan fuera de git, en `~/Desktop/SURFDAWN/SurfDawn-tienda/video/`.
