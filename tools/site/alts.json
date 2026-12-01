@@ -1,0 +1,167 @@
+{
+ "iphone-pronostico": [
+  "Pronóstico de surf de los picos cercanos en Surf Dawn para iPhone",
+  "Surf forecast for nearby spots in Surf Dawn for iPhone",
+  "Previsão de surf dos picos próximos no Surf Dawn para iPhone"
+ ],
+ "iphone-sesion": [
+  "Una sesión de surf con cada ola en el mapa, en el iPhone",
+  "A surf session with every wave on the map, on the iPhone",
+  "Uma sessão de surf com cada onda no mapa, no iPhone"
+ ],
+ "iphone-mapa": [
+  "Mapa del tiempo con las olas y el viento, en el iPhone",
+  "Weather map with the waves and the wind, on the iPhone",
+  "Mapa do tempo com as ondas e o vento, no iPhone"
+ ],
+ "android-pronostico": [
+  "Pronóstico de surf de los picos cercanos en Surf Dawn para Android",
+  "Surf forecast for nearby spots in Surf Dawn for Android",
+  "Previsão de surf dos picos próximos no Surf Dawn para Android"
+ ],
+ "android-sesion": [
+  "Una sesión de surf con cada ola en el mapa, en Android",
+  "A surf session with every wave on the map, on Android",
+  "Uma sessão de surf com cada onda no mapa, no Android"
+ ],
+ "aw-pronostico": [
+  "Pronóstico de surf hora por hora en el Apple Watch",
+  "Hour-by-hour surf forecast on the Apple Watch",
+  "Previsão de surf hora a hora no Apple Watch"
+ ],
+ "aw-sesion": [
+  "Sesión de surf en el Apple Watch, contando las olas",
+  "Surf session on the Apple Watch, counting the waves",
+  "Sessão de surf no Apple Watch, contando as ondas"
+ ],
+ "aw-esfera": [
+  "La esfera Surf Dawn en el Apple Watch, con la marea, las olas, el agua y el viento",
+  "The Surf Dawn face on the Apple Watch, with the tide, the waves, the water and the wind",
+  "O mostrador Surf Dawn no Apple Watch, com a maré, as ondas, a água e o vento"
+ ],
+ "aw-aviso": [
+  "Aviso de la mañana con el mejor pico, en el Apple Watch",
+  "Morning alert with the best spot, on the Apple Watch",
+  "Aviso da manhã com o melhor pico, no Apple Watch"
+ ],
+ "aw-resumen": [
+  "Resumen de una sesión de surf en el Apple Watch",
+  "Summary of a surf session on the Apple Watch",
+  "Resumo de uma sessão de surf no Apple Watch"
+ ],
+ "aw-inicio": [
+  "Sesión lista para entrar al agua, en el Apple Watch",
+  "Session ready to paddle out, on the Apple Watch",
+  "Sessão pronta para entrar na água, no Apple Watch"
+ ],
+ "aw-post": [
+  "Rutina de estiramiento post-surf en el Apple Watch",
+  "Post-surf stretching routine on the Apple Watch",
+  "Rotina de alongamento pós-surf no Apple Watch"
+ ],
+ "wear-pronostico": [
+  "Pronóstico de surf hora por hora en un reloj Wear OS",
+  "Hour-by-hour surf forecast on a Wear OS watch",
+  "Previsão de surf hora a hora num relógio Wear OS"
+ ],
+ "wear-sesion": [
+  "Sesión de surf en un reloj Wear OS, contando las olas",
+  "Surf session on a Wear OS watch, counting the waves",
+  "Sessão de surf num relógio Wear OS, contando as ondas"
+ ],
+ "wear-hoy": [
+  "Los mejores picos de hoy en un reloj Wear OS",
+  "Today's best spots on a Wear OS watch",
+  "Os melhores picos de hoje num relógio Wear OS"
+ ],
+ "wear-inicio": [
+  "Sesión lista para entrar al agua, en un reloj Wear OS",
+  "Session ready to paddle out, on a Wear OS watch",
+  "Sessão pronta para entrar na água, num relógio Wear OS"
+ ],
+ "wear-olas": [
+  "Las olas de una sesión de surf en un reloj Wear OS",
+  "The waves of a surf session on a Wear OS watch",
+  "As ondas de uma sessão de surf num relógio Wear OS"
+ ],
+ "g-esfera": [
+  "Esfera de surf de Surf Dawn en un Garmin, con las olas, el viento y la marea",
+  "Surf Dawn's surf watch face on a Garmin, with the waves, the wind and the tide",
+  "Mostrador de surf do Surf Dawn num Garmin, com as ondas, o vento e a maré"
+ ],
+ "g-esfera-digital": [
+  "Esfera digital de Surf Dawn en un Garmin",
+  "Surf Dawn's digital watch face on a Garmin",
+  "Mostrador digital do Surf Dawn num Garmin"
+ ],
+ "g-sesion": [
+  "La app Sesión en un Garmin, contando las olas en el agua",
+  "The Session app on a Garmin, counting the waves in the water",
+  "O app Sessão num Garmin, contando as ondas na água"
+ ],
+ "g-aviso": [
+  "Aviso de la mañana con el mejor pico, en un Garmin",
+  "Morning alert with the best spot, on a Garmin",
+  "Aviso da manhã com o melhor pico, num Garmin"
+ ],
+ "g-pronostico": [
+  "Pronóstico de surf hora por hora en un Garmin",
+  "Hour-by-hour surf forecast on a Garmin",
+  "Previsão de surf hora a hora num Garmin"
+ ],
+ "g-resumen": [
+  "Resumen de una sesión de surf en un Garmin",
+  "Summary of a surf session on a Garmin",
+  "Resumo de uma sessão de surf num Garmin"
+ ],
+ "g-inicio": [
+  "Sesión lista para entrar al agua, en un Garmin",
+  "Session ready to paddle out, on a Garmin",
+  "Sessão pronta para entrar na água, num Garmin"
+ ],
+ "g-pre": [
+  "Rutina de calentamiento pre-surf en un Garmin",
+  "Pre-surf warm-up routine on a Garmin",
+  "Rotina de aquecimento pré-surf num Garmin"
+ ],
+ "g-apnea": [
+  "Entrenamiento de apnea en un Garmin",
+  "Breath-hold training on a Garmin",
+  "Treino de apneia num Garmin"
+ ],
+ "g-olas": [
+  "Campo de datos Olas y viento en un Garmin",
+  "Waves and wind data field on a Garmin",
+  "Campo de dados Ondas e vento num Garmin"
+ ],
+ "g-marea": [
+  "Campo de datos Marea en un Garmin",
+  "Tide data field on a Garmin",
+  "Campo de dados Maré num Garmin"
+ ],
+ "g-agua": [
+  "Campo de datos Agua, con la temperatura del mar, en un Garmin",
+  "Water data field, with the sea temperature, on a Garmin",
+  "Campo de dados Água, com a temperatura do mar, num Garmin"
+ ],
+ "g-anillos": [
+  "Esfera Anillos de Surf Dawn en un Garmin",
+  "Surf Dawn's Rings watch face on a Garmin",
+  "Mostrador Anéis do Surf Dawn num Garmin"
+ ],
+ "iphone-fotos": [
+  "Fotos en Surf Dawn: la foto del día arriba y los álbumes del día",
+  "Photos in Surf Dawn: the photo of the day on top and the day's albums",
+  "Fotos no Surf Dawn: a foto do dia no topo e os álbuns do dia"
+ ],
+ "iphone-album": [
+  "Un álbum de @vistaleste en Surf Dawn, con cómo estaba el mar y sus fotos por hora",
+  "An album by @vistaleste in Surf Dawn, with how the sea was and its photos by hour",
+  "Um álbum de @vistaleste no Surf Dawn, com como estava o mar e as fotos por hora"
+ ],
+ "iphone-erestu": [
+  "Una foto con la pregunta ¿Eres tú? en Surf Dawn",
+  "A photo with the question Is it you? in Surf Dawn",
+  "Uma foto com a pergunta É você? no Surf Dawn"
+ ]
+}

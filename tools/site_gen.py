@@ -1,0 +1,411 @@
+# -*- coding: utf-8 -*-
+"""The whole site, page by page, from its sources:
+
+    python3 tools/site_gen.py
+
+- tools/site/layout.html: what every page shares (the head, the bar with the page you are on, the menu on a phone, the
+  footer and the scripts).
+- tools/site/pages/<page>.html: each page's own part, in Spanish, with a comment on top (<!--page {json} -->) with its
+  title and description in the three languages, the link of the bar it lights up (nav), its picture for the links
+  shared (og), the words it takes (words: "site" or "fotografos") and, if any, its own styles (css) or head (head).
+  A link to another page is written @<page>[#anchor] (@garmin, @como, @m/agua for a moment): this writes the relative
+  address, and web/site.js adds the language (?lang=en).
+- tools/site/words.json: the English and Portuguese of every data-t / data-h / data-t-label / data-t-alt of the pages
+  (each page gets only the ones it uses); tools/site/alts.json: the pictures' alt in the three languages.
+- tools/como_funciona.py: «Cómo funciona», a surf day in seven moments, each its own page (como-funciona/<moment>.html)
+  with its screens explained, plus the way in (como-funciona/index.html). The texts of those pages are written whole in
+  each language (data-l blocks), straight from there.
+- web/site.css, web/site.js (every page), web/pasos.css, web/pasos.js (the moments) are edited by hand.
+
+It writes index.html, the pages, como-funciona/ and funciones.html (now a redirection to como-funciona/, with its old
+#es-agua addresses). Never edit those: change the sources and run it again. Support, Privacy and the testers' page are
+still standalone files, edited by hand."""
+import hashlib
+import html
+import json
+import os
+import posixpath
+import re
+import sys
+from string import Template
+
+sys.dont_write_bytecode = True  # no __pycache__ in the site
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SITE = os.path.join(HERE, "site")
+sys.path.insert(0, HERE)
+from como_funciona import MOMENTS, TX, ICONS, GLYPH  # noqa: E402
+
+LANGS = ("es", "en", "pt")
+PL = {"G": "Garmin", "A": "Apple Watch", "W": "Wear OS", "I": "iPhone", "D": "Android"}
+ORDER = "GAWID"
+PHONES = "ID"
+PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "preguntas", "instalar")
+TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple": "apple.html", "android": "android.html",
+          "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "preguntas": "preguntas.html",
+          "instalar": "instalar.html"}
+TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
+# the bar: (page, word, Spanish); the menu on a phone adds Inicio, Fotógrafos (under Fotos) and Instalar
+NAV = [("como", "lDay", "Cómo funciona"), ("garmin", None, "Garmin"), ("apple", None, "Apple"), ("android", None, "Android"),
+       ("fotos", "lFotos", "Fotos"), ("entrenar", "lTrain", "Entrenar"), ("preguntas", "lFaq", "Preguntas")]
+FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:] + [("instalar", "lInst", "Instalar")]
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def attr(s):
+    return html.escape(s, quote=True)
+
+
+def rel(target, cur):
+    """target (from the site's root, "" for the home page, ending in / for a folder) as seen from the page cur"""
+    d = posixpath.dirname(cur) or "."
+    folder = target == "" or target.endswith("/")
+    r = posixpath.relpath(target.rstrip("/") or ".", d)
+    if folder:
+        r = "./" if r == "." else r + "/"
+    return r
+
+
+def links(s, cur):
+    """@page[#anchor] → the relative address, marked data-in (web/site.js adds the language)"""
+    def one(m):
+        name, frag = m.group(1), m.group(2) or ""
+        if name not in TARGET:
+            raise SystemExit("%s: no page @%s" % (cur, name))
+        return 'href="%s%s" data-in' % (rel(TARGET[name], cur), frag)
+    s = re.sub(r'href="@([a-z/]+)(#[\w-]+)?"', one, s)
+    # Support, Privacy and the testers' page take the language after the #
+    return re.sub(r'(href="(?:\.\./)?(?:support|privacy|testers)\.html#es")(?! data-lh)', r"\1 data-lh", s)
+
+
+def svg(path, cls="ic"):
+    return ('<svg class="%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>' % (cls, path))
+
+
+def sprite():
+    out = ['<svg width="0" height="0" style="position:absolute" aria-hidden="true">']
+    for c in ORDER:
+        out.append('<symbol id="gl-%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+                   'stroke-linecap="round" stroke-linejoin="round">%s</symbol>' % (c, GLYPH[c]))
+    out.append('</svg>')
+    return "".join(out)
+
+
+def read_page(name):
+    s = open(os.path.join(SITE, "pages", name + ".html"), encoding="utf-8").read()
+    m = re.match(r"<!--page\n(.*?)\n-->\n", s, re.S)
+    meta = json.loads(m.group(1)) if m else {}
+    return meta, s[m.end():] if m else s
+
+
+# ---- the words ----
+
+WORDS = json.load(open(os.path.join(SITE, "words.json"), encoding="utf-8"))
+ALTS = json.load(open(os.path.join(SITE, "alts.json"), encoding="utf-8"))
+
+
+def page_words(body, space, extra):
+    keys = set(re.findall(r'data-(?:t|h|t-label|t-alt)="([\w-]+)"', body))
+    out = {"en": {}, "pt": {}}
+    for k in sorted(keys):
+        w = extra.get(k) or WORDS.get(space, {}).get(k) or WORDS["site"].get(k)
+        if not w:
+            raise SystemExit("no English and Portuguese for the word %r (tools/site/words.json)" % k)
+        out["en"][k], out["pt"][k] = w["en"], w["pt"]
+    return out
+
+
+def page_alts(body):
+    names = set(re.findall(r'web/([a-z0-9-]+?)(?:-(?:es|en|pt|\{l\}))?\.webp', body))
+    return {n: ALTS[n] for n in sorted(names) if n in ALTS}
+
+
+# ---- the shared parts ----
+
+LAYOUT = Template(open(os.path.join(SITE, "layout.html"), encoding="utf-8").read())
+DIALOG = ('<dialog id="video" aria-label="Video">\n  <button class="x" type="button" aria-label="Cerrar" data-t-label="close"><svg viewBox="0 0 24 24" fill="none" '
+          'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>\n'
+          '  <video controls playsinline preload="none"></video>\n</dialog>\n')
+
+
+def version():
+    h = hashlib.sha1()
+    for f in ("site.css", "site.js", "pasos.css", "pasos.js"):
+        h.update(open(os.path.join(ROOT, "web", f), "rb").read())
+    return h.hexdigest()[:8]
+
+
+V = version()
+
+
+def nav_links(cur, here):
+    o = []
+    for page, word, es in NAV:
+        o.append('<a href="@%s"%s%s>%s</a>' % (page, ' data-t="%s"' % word if word else "", ' aria-current="page"' if page == here else "", esc(es)))
+    return "".join(o)
+
+
+def menu_links(here):
+    o = ['<a href="@index"%s data-t="lHome">Inicio</a>' % (' aria-current="page"' if here == "home" else "")]
+    for page, word, es in NAV:
+        o.append('<a href="@%s"%s%s>%s</a>' % (page, ' data-t="%s"' % word if word else "", ' aria-current="page"' if page == here else "", esc(es)))
+        if page == "fotos":
+            o.append('<a class="sub" href="@fotografos" data-t="lPhot">Fotógrafos</a>')
+    o.append('<a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a>')
+    o.append('<a class="cta" href="@instalar" data-t="install">Instalar gratis</a>')
+    return "".join(o)
+
+
+def foot_links(here):
+    return " ".join('<a href="@%s"%s%s>%s</a>' % (p, ' data-t="%s"' % w if w else "", ' aria-current="page"' if p == here else "", esc(es))
+                    for p, w, es in FOOT)
+
+
+def write(path, meta, body, extra_words=None, css="", js="", head=""):
+    """path: from the site's root; meta: the page's comment (title, desc, nav, og, words, body)"""
+    root = rel("", path) if "/" in path else ""
+    root = "" if root == "./" else root
+    here = meta.get("nav", "")
+    lay = LAYOUT.safe_substitute(
+        title=esc(meta["title"]["es"]), desc=attr(meta["desc"]["es"]), ogtitle=attr(meta.get("ogtitle", meta["title"]["es"])),
+        path="" if path == "index.html" else path.replace("index.html", ""), ogimage=meta.get("og", "web/foto-arriba.jpg"),
+        root=root, v=V, head=head + meta.get("head", ""), css=css + (("<style>\n" + meta["css"] + "</style>") if meta.get("css") else ""),
+        bodyclass=meta.get("body", "page"), sprite=sprite() if "#gl-" in body else "",
+        links=nav_links(path, here), menu=menu_links(here), flinks=foot_links(here),
+        home="@index", install="@instalar", installcur=' aria-current="page"' if here == "instalar" else "",
+        body=body, dialog=DIALOG if "data-video=" in body else "", js=js, page="$page")
+    lay = lay.replace('href="support.html', 'href="%ssupport.html' % root).replace('href="privacy.html', 'href="%sprivacy.html' % root)
+    lay = links(lay, path)
+    words = page_words(lay, meta.get("words", "site"), extra_words or {})
+    page = {"root": root, "title": {l: meta["title"][l] for l in ("en", "pt")}, "desc": {l: meta["desc"][l] for l in ("en", "pt")},
+            "words": words, "alts": page_alts(lay)}
+    lay = lay.replace("window.PAGE = $page;", "window.PAGE = %s;" % json.dumps(page, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    old = open(full, encoding="utf-8").read() if os.path.exists(full) else None
+    if old != lay:
+        CHANGED.add(path)
+    open(full, "w", encoding="utf-8").write(lay)
+    return len(lay)
+
+
+CHANGED = set()  # the pages this run changed: their lastmod in the sitemap becomes today
+
+
+def sitemap(paths):
+    """sitemap.xml: every page, with the day it last changed (kept for the ones this run left as they were, and for
+    Support, Privacy and the testers' page, which are edited by hand: bump theirs when you change them)"""
+    import datetime
+    f = os.path.join(ROOT, "sitemap.xml")
+    old = dict(re.findall(r"<loc>https://surfdawn\.app/([^<]*)</loc><lastmod>([^<]*)</lastmod>", open(f, encoding="utf-8").read())) if os.path.exists(f) else {}
+    today = datetime.date.today().isoformat()
+    rows = []
+    for p in paths + ["testers.html", "support.html", "privacy.html"]:
+        loc = "" if p == "index.html" else p.replace("index.html", "")
+        when = today if p in CHANGED or loc not in old else old[loc]
+        rows.append("  <url><loc>https://surfdawn.app/%s</loc><lastmod>%s</lastmod></url>" % (loc, when))
+    open(f, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                         + "\n".join(rows) + "\n</urlset>\n")
+
+
+# ---- «Cómo funciona»: the seven moments ----
+
+def chip(c):
+    beta = "<i>beta</i>" if c in "WD" else ""
+    return '<span class="pl"><svg class="gl" aria-hidden="true"><use href="#gl-%s"/></svg>%s%s</span>' % (c, PL[c], beta)
+
+
+def chips(p):
+    return '<span class="pls">%s</span>' % "".join(chip(c) for c in ORDER if c in p)
+
+
+def later(device):
+    """Whether a screen's picture on that device isn't in the stores yet."""
+    return len(device) > 5 and device[5].get("soon")
+
+
+def soon_tag(l):
+    return '<span class="soon">%s</span>' % esc(TX[l]["soon"])
+
+
+def screen(l, m, s, first, root):
+    t = TX[l]
+    devices = sorted(s["devices"], key=lambda d: ORDER.index(d[0]))  # Garmin first
+    codes = [d[0] for d in devices]
+    o = ['<article class="scr" data-s="%s" id="%s-%s">' % (s["id"], l, s["id"])]
+    o.append('<h2 class="sname">%s</h2>' % esc(s["name"][l]))
+    if len(codes) > 1:
+        o.append('<div class="devsel" role="group" aria-label="%s">%s</div>' % (attr(t["device"]), "".join(
+            '<button type="button" data-d="%s"><svg class="gl" aria-hidden="true"><use href="#gl-%s"/></svg>%s%s%s</button>'
+            % (d[0], d[0], PL[d[0]], "<i>beta</i>" if d[0] in "WD" else "", soon_tag(l) if later(d) else "") for d in devices)))
+    n = len(s["spots"])
+    o.append('<div class="ann" style="--rows:%d">' % ((n + 1) // 2))
+    for k, (code, src, w, h, pos, *_) in enumerate(devices):
+        dots = "".join('<span class="fdot" style="left:%s%%;top:%s%%">%d</span>' % (xy[0], xy[1], i + 1)
+                       for i, xy in enumerate(pos) if xy is not None)
+        kind = "ph" if code in PHONES else ("rd" if w == h else "sq")
+        eager = first and k == 0
+        badge = ('<span class="fsoon">%s</span>' % soon_tag(l)) if later(devices[k]) else ""
+        o.append('<figure class="fig %s" data-d="%s"><div class="fspots"><img src="%s%s" width="%d" height="%d" alt="%s"%s>%s%s</div>'
+                 '<figcaption><svg class="gl" aria-hidden="true"><use href="#gl-%s"/></svg>%s</figcaption></figure>'
+                 % (kind, code, root, src.replace("{l}", l), w, h, attr("%s · %s" % (s["name"][l], PL[code])),
+                    "" if eager else ' loading="lazy"', dots, badge, code, PL[code]))
+    o.append('<ol class="calls">')
+    screen_set = set(codes)
+    for i, sp in enumerate(s["spots"]):
+        title, line = sp[l]
+        narrow = not screen_set <= set(sp["p"])
+        extra = ('<span class="only">%s %s</span>' % (esc(t["only"]), ", ".join(PL[c] for c in ORDER if c in sp["p"]))) if narrow else ""
+        o.append('<li%s><i>%d</i><div><b>%s%s</b>%s%s</div></li>' % (' class="later"' if sp["soon"] else "", i + 1, esc(title),
+                 soon_tag(l) if sp["soon"] else "", ('<span>%s</span>' % esc(line)) if line else "", extra))
+    o.append('</ol></div></article>')
+    return "".join(o)
+
+
+def strip(l, cur, path):
+    """the seven moments, always in sight: the one on screen marked"""
+    o = ['<nav class="tl" aria-label="%s"><ol>' % attr(TX[l]["moments"])]
+    for i, m in enumerate(MOMENTS):
+        o.append('<li><a href="@m/%s"%s><span class="ring">%s<i>%d</i></span><span class="when">%s</span></a></li>'
+                 % (m["id"], ' aria-current="page"' if m["id"] == cur else "", svg(ICONS.get(m["icon"], m["icon"])), i + 1, esc(m["when"][l])))
+    o.append('</ol></nav>')
+    return "".join(o)
+
+
+def moment(l, idx, m, path, root):
+    t = TX[l]
+    o = [strip(l, m["id"], path), '<main class="wrap"><section class="mom" data-m="%s" aria-labelledby="%s-h">' % (m["id"], l)]
+    o.append('<div class="mhead"><span class="n">%s · %s</span><h1 id="%s-h">%s</h1><p>%s</p></div>'
+             % (esc(t["step"] % (idx + 1)), esc(m["when"][l]), l, esc(m["h2"][l]), esc(m["lead"][l])))
+    if len(m["screens"]) > 1:
+        o.append('<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (attr(t["screens"]), "".join(
+            '<button type="button" role="tab" data-s="%s"><i>%d</i>%s</button>' % (s["id"], i + 1, esc(s["name"][l]))
+            for i, s in enumerate(m["screens"]))))
+    for i, s in enumerate(m["screens"]):
+        o.append(screen(l, m, s, i == 0, root))
+    if m["cards"]:
+        # the devices most cards are on, said once; a card on others says its own
+        sets = [c["p"] for c in m["cards"]]
+        usual = max(set(sets), key=sets.count)
+        if sets.count(usual) < 3:
+            usual = None
+        o.append('<h2 class="mmore">%s</h2>' % esc(t["more"]))
+        if usual:
+            o.append('<p class="usual"><span>%s</span>%s</p>' % (esc(t["usual"]), chips(usual)))
+        o.append('<ul class="mcards">')
+        for c in m["cards"]:
+            title, line = c[l]
+            o.append('<li class="mcard%s">%s<b>%s%s</b><p>%s</p>%s</li>' % (" later" if c["soon"] else "", svg(ICONS[c["icon"]]),
+                     esc(title), soon_tag(l) if c["soon"] else "", esc(line), "" if c["p"] == usual else chips(c["p"])))
+        o.append('</ul>')
+    prev = MOMENTS[idx - 1] if idx > 0 else None
+    nxt = MOMENTS[idx + 1] if idx + 1 < len(MOMENTS) else None
+    o.append('<nav class="pn" aria-label="%s">' % attr(t["moments"]))
+    o.append(('<a class="pv" href="@m/%s"><span>← %s</span><b>%s</b></a>' % (prev["id"], esc(t["prev"]), esc(prev["when"][l]))) if prev
+             else ('<a class="pv" href="@como"><span>← %s</span><b>%s</b></a>' % (esc(t["prev"]), esc(t["eye"]))))
+    o.append(('<a class="nx" href="@m/%s"><span>%s →</span><b>%s</b></a>' % (nxt["id"], esc(t["next"]), esc(nxt["when"][l]))) if nxt
+             else ('<a class="nx" href="@instalar"><span>%s →</span><b>%s</b></a>' % (esc(t["endH"]), esc(t["inst"]))))
+    o.append('</nav></section></main>')
+    return "".join(o)
+
+
+def moment_list(l, big):
+    """the seven, to pick one: on the home page and at the way in"""
+    o = ['<ol class="moments">']
+    for i, m in enumerate(MOMENTS):
+        o.append('<li><a href="@m/%s"><span class="ring">%s<i>%d</i></span><span class="when">%s</span><b>%s</b><small>%s</small></a></li>'
+                 % (m["id"], svg(ICONS.get(m["icon"], m["icon"])), i + 1, esc(m["when"][l]), esc(m["title"][l]), esc(m["line"][l])))
+    o.append('</ol>')
+    return "".join(o)
+
+
+def moment_words():
+    """the home page's strip of the seven, in data-t words (the home page is one Spanish page that switches)"""
+    w = {}
+    for i, m in enumerate(MOMENTS):
+        for k in ("when", "title", "line"):
+            w["m%d%s" % (i + 1, k)] = {"en": m[k]["en"], "pt": m[k]["pt"]}
+    return w
+
+
+def home_strip():
+    o = ['<ol class="moments">']
+    for i, m in enumerate(MOMENTS):
+        o.append('<li><a href="@m/%s"><span class="ring">%s<i>%d</i></span><span class="when" data-t="m%dwhen">%s</span><b data-t="m%dtitle">%s</b>'
+                 '<small data-t="m%dline">%s</small></a></li>' % (m["id"], svg(ICONS.get(m["icon"], m["icon"])), i + 1, i + 1, esc(m["when"]["es"]),
+                                                                    i + 1, esc(m["title"]["es"]), i + 1, esc(m["line"]["es"])))
+    o.append('</ol>')
+    return "".join(o)
+
+
+def moments_pages():
+    n = 0
+    for idx, m in enumerate(MOMENTS):
+        path = "como-funciona/%s.html" % m["id"]
+        body = "\n".join('<div data-l="%s">%s</div>' % (l, moment(l, idx, m, path, "../")) for l in LANGS)
+        meta = {"nav": "como", "og": m.get("og", "web/foto-azul.jpg"),
+                "title": {l: "%s · %s: %s" % (TX[l]["eyeT"], m["when"][l], m["title"][l]) for l in LANGS},
+                "desc": {l: m["lead"][l] for l in LANGS}}
+        n += write(path, meta, links(body, path), css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V,
+                   js='<script src="../web/pasos.js?v=%s"></script>' % V)
+    # the way in: what it is, the seven to pick from, and how the colors read
+    path = "como-funciona/index.html"
+    _, sem = read_page("_semaforo")
+    o = []
+    for l in LANGS:
+        t = TX[l]
+        o.append('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
+                 '<p class="legend2"><span>%s %s</span><span><i class="b">beta</i> %s</span></p>%s'
+                 '<div class="actions" style="margin-top:22px"><a class="btn" href="@m/%s">%s</a></div></section></main></div>'
+                 % (l, esc(t["eye"]), t["h1"], esc(t["lead"]), soon_tag(l), esc(t["soonL"]), t["beta"].replace('href="testers.html#%s"' % l, 'href="../testers.html#es"'),
+                    moment_list(l, True), MOMENTS[0]["id"], esc(t["start"])))
+    body = "\n".join(o) + '\n<main class="wrap">\n' + sem + "\n</main>"
+    meta = {"nav": "como", "og": "web/foto-azul.jpg", "title": {l: TX[l]["title"] for l in LANGS}, "desc": {l: TX[l]["desc"] for l in LANGS}}
+    n += write(path, meta, links(body, path), css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V)
+    return n
+
+
+def redirect_funciones():
+    """funciones.html (1/12/2026 and before) now lives in como-funciona/: #es-agua → como-funciona/agua.html?lang=es"""
+    ids = [m["id"] for m in MOMENTS]
+    s = ('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<title>Surf Dawn · Cómo funciona</title>\n'
+         '<meta name="robots" content="noindex">\n<link rel="canonical" href="https://surfdawn.app/como-funciona/">\n'
+         '<!-- Written by tools/site_gen.py: «Qué hace» (funciones.html) is now «Cómo funciona», one page per moment. -->\n'
+         '<script>(function () { var h = location.hash.match(/^#(es|en|pt)(?:-([a-z]+))?/), ids = %s, m = h && (h[2] === "cuando" ? "entrenar" : h[2]);\n'
+         '  location.replace("como-funciona/" + (m && ids.indexOf(m) >= 0 ? m + ".html" : "") + (h ? "?lang=" + h[1] : "")); })();</script>\n'
+         '<noscript><meta http-equiv="refresh" content="0; url=como-funciona/"></noscript>\n</head>\n<body>\n'
+         '<p><a href="como-funciona/">Cómo funciona</a></p>\n</body>\n</html>\n' % json.dumps(ids))
+    open(os.path.join(ROOT, "funciones.html"), "w", encoding="utf-8").write(s)
+
+
+# the home page's old addresses: each part of the long page now has its own
+HOME_MOVED = {"dia": "como-funciona/", "funciones": "como-funciona/", "semaforo": "como-funciona/#semaforo",
+              "entrenar": "entrenar.html", "fotos": "fotos.html", "garmin": "garmin.html", "apple": "apple.html",
+              "android": "android.html", "preguntas": "preguntas.html", "instalar": "instalar.html"}
+
+
+def main():
+    n = 0
+    mw = moment_words()
+    for name in PAGES:
+        meta, body = read_page(name)
+        path = "index.html" if name == "index" else name + ".html"
+        head = ""
+        if name == "index":
+            body = body.replace("<!--MOMENTS-->", open(os.path.join(SITE, "pages", "_dia.html"), encoding="utf-8").read().replace("<!--LIST-->", home_strip()))
+            head = ('<script>(function () { var m = %s, h = location.hash.slice(1); if (m[h]) { var u = m[h].split("#");\n'
+                    '  location.replace(u[0] + location.search + (u[1] ? "#" + u[1] : "")); } })();</script>\n' % json.dumps(HOME_MOVED))
+        n += write(path, meta, links(body, path), extra_words=mw, head=head)
+    n += moments_pages()
+    redirect_funciones()
+    sitemap([("index.html" if p == "index" else p + ".html") for p in PAGES]
+            + ["como-funciona/index.html"] + ["como-funciona/%s.html" % m["id"] for m in MOMENTS])
+    print("%d pages + %d moments + the way in, %d KB, version %s" % (len(PAGES), len(MOMENTS), n // 1024, V))
+
+
+if __name__ == "__main__":
+    main()

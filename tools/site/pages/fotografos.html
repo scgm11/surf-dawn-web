@@ -1,0 +1,116 @@
+<!--page
+{
+ "nav": "fotos",
+ "body": "fot",
+ "words": "fotografos",
+ "og": "web/foto-verde.jpg",
+ "title": {
+  "es": "Surf Dawn · Para fotógrafos de surf",
+  "en": "Surf Dawn · For surf photographers",
+  "pt": "Surf Dawn · Para fotógrafos de surf"
+ },
+ "desc": {
+  "es": "Tus fotos de surf al lado de la ola de cada surfista: Surf Dawn muestra tu álbum a quien estaba en el agua y te piden las fotos a ti. Gratis, sin comisión.",
+  "en": "Your surf photos next to every surfer's wave: Surf Dawn shows your album to the people who were in the water, and they ask you for the photos. Free, no commission.",
+  "pt": "Suas fotos de surf ao lado da onda de cada surfista: o Surf Dawn mostra o seu álbum para quem estava na água, e eles pedem as fotos para você. Grátis, sem comissão."
+ },
+ "css": ".duo { display: grid; gap: 22px; margin-top: 26px; }\n@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }\n.duo figure { margin: 0; padding: 26px 22px; border-radius: 28px; background: radial-gradient(120% 120% at 15% 0%, #17404A 0%, var(--card) 55%); border: 1px solid var(--hair); }\n.duo .phone { max-width: min(250px, 100%); }\n.duo figcaption { margin-top: 18px; }\n.duo figcaption b { display: block; font: 600 1.2rem var(--head); }\n.duo figcaption span { display: block; color: var(--label); margin-top: 4px; }\n.say { font-size: 1.08rem; margin-bottom: 18px; text-wrap: pretty; }\n  .hero { position: relative; overflow: hidden; background: #0B2530 url(\"web/foto-verde.jpg\") center 45% / cover no-repeat; }\n  .hero::before { content: \"\"; position: absolute; inset: 0;\n    background: linear-gradient(90deg, rgba(6, 19, 23, .95) 0%, rgba(6, 19, 23, .8) 45%, rgba(6, 19, 23, .35) 75%, rgba(6, 19, 23, .5) 100%),\n                linear-gradient(180deg, rgba(6, 19, 23, .5) 0%, rgba(6, 19, 23, 0) 26%, rgba(6, 19, 23, 0) 60%, var(--bg) 100%); }\n  .hero .wrap { position: relative; z-index: 1; display: grid; gap: 34px; padding-top: 104px; padding-bottom: 40px; }\n  @media (min-width: 940px) { .hero .wrap { grid-template-columns: 1.25fr .75fr; align-items: center; padding-top: 120px; padding-bottom: 70px; min-height: 640px; } }\n  .phone { max-width: min(300px, 100%); margin: 0 auto; filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .5)); }\n  .pin { display: inline-flex; align-items: center; gap: 6px; color: rgba(242, 245, 247, .62); font-size: .8rem; margin-top: 24px; }\n  .pin svg { width: 14px; height: 14px; }\n\n  .feature { display: grid; gap: 30px; align-items: center; margin-top: 30px; padding: 30px 24px; border-radius: 32px;\n    background: radial-gradient(120% 120% at 15% 0%, #17404A 0%, var(--card) 55%); border: 1px solid var(--hair); }\n  @media (min-width: 940px) { .feature { grid-template-columns: 1fr 1.1fr; padding: 48px 52px; gap: 48px; } }\n  .keys { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: k; }\n  .keys li { counter-increment: k; display: flex; gap: 12px; align-items: flex-start; font-size: 1.02rem; }\n  .keys li::before { content: counter(k); flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%;\n    background: rgba(61, 214, 208, .16); color: var(--teal); font: 600 .82rem var(--head); }\n  .note { color: var(--dim); font-size: .92rem; margin-top: 20px; }\n\n  .checks { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; }\n  .checks li { display: flex; gap: 12px; align-items: flex-start; }\n  .checks svg { flex: none; width: 22px; height: 22px; color: var(--teal); margin-top: 2px; }\n  .checks small { color: var(--label); font-size: .95rem; }\n  .rules { display: grid; gap: 12px; margin-top: 26px; }\n  @media (min-width: 760px) { .rules { grid-template-columns: 1fr 1fr; } }\n  .rule { display: flex; gap: 14px; padding: 18px; border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid var(--hair); }\n  .rule svg { flex: none; width: 24px; height: 24px; color: var(--teal); }\n  .rule b { display: block; font: 600 1.05rem var(--head); }\n  .rule p { color: var(--label); font-size: .93rem; margin-top: 2px; }\n\n  .pg { display: grid; gap: 16px; margin-top: 8px; }\n  @media (min-width: 760px) { .pg { grid-template-columns: repeat(3, 1fr); } }\n  .pcard { border-radius: 26px; overflow: hidden; background: var(--card); border: 1px solid var(--hair); display: flex; flex-direction: column; }\n  .pcard .cover { position: relative; aspect-ratio: 16 / 8; background: #0B2530 center / cover no-repeat; }\n  .pcard .logo { position: absolute; left: 18px; bottom: -26px; width: 58px; height: 58px; border-radius: 50%; overflow: hidden;\n    box-shadow: 0 0 0 3px var(--card), 0 0 0 5px rgba(255, 255, 255, .75); }\n  .pcard .logo img { width: 100%; height: 100%; object-fit: cover; }\n  .pcard .body { padding: 36px 20px 20px; display: flex; flex-direction: column; flex: 1; }\n  .pcard b { font: 600 1.25rem var(--head); }\n  .pcard span { color: var(--label); font-size: .92rem; }\n  .pcard .actions { margin-top: auto; padding-top: 16px; }\n  .pcard.empty { border: 1.5px dashed rgba(61, 214, 208, .45); background: rgba(61, 214, 208, .04); align-items: center; justify-content: center; text-align: center; padding: 28px 20px; min-height: 260px; }\n  .plus { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgba(61, 214, 208, .14); color: var(--teal); margin-bottom: 14px; }\n  .plus svg { width: 28px; height: 28px; }\n"
+}
+-->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-t="e">Para fotógrafos de surf</span>
+      <h1 data-h="h1">Tus fotos, al lado de la <em>ola de cada surfista.</em></h1>
+      <p class="lead" data-t="lead">Surf Dawn le muestra tu álbum a quien estaba en el agua, con las fotos que caen en sus olas. Te las piden a ti, por tu WhatsApp o tu Instagram.</p>
+      <div class="actions">
+        <a class="btn" href="https://ig.me/m/surfdawn.app" data-t="join">Quiero sumarme</a>
+        <a class="btn ghost" href="#como" data-t="how">Cómo funciona</a>
+      </div>
+      <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span data-t="credit">Uruguay · foto @vistaleste</span></span>
+    </div>
+    <img class="phone" src="web/iphone-fotografo-es.webp" data-img="web/iphone-fotografo-{l}.webp" width="440" height="930" alt="La ficha de @vistaleste en Surf Dawn: su foto, su logo, su Instagram y sus álbumes" data-t-alt="altFicha">
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="como" style="padding-top:40px">
+    <span class="eyebrow" data-t="hE">Cómo funciona</span>
+    <h2 data-t="hH">Tú subes muestras. Ellos te piden la foto.</h2>
+    <article class="feature">
+      <img class="phone" src="web/iphone-fotos-es.webp" data-img="web/iphone-fotos-{l}.webp" width="440" height="930" alt="Fotos en Surf Dawn: la foto del día arriba y los álbumes del día, cada uno con las fotos que pueden ser tuyas" data-t-alt="altAlb">
+      <div>
+        <ol class="keys">
+          <li data-t="k1">Exportas muestras pequeñas con tu marca a una carpeta de Google Drive, un álbum por día y pico: «2026-11-25 La Olla».</li>
+          <li data-t="k2">La app se las muestra a los surfistas de esa zona, y a cada uno le marca las que caen en sus olas.</li>
+          <li data-t="k3">El surfista dice «Soy yo» y te escribe para pedirla. El precio y el envío los pones tú.</li>
+          <li data-t="k4">Cada día, arriba de los álbumes, va tu foto del día. La eliges tú poniendo DIA al principio de su nombre en tu carpeta («DIA 20261127-_FGR1300-12.jpg»); si no, va la del medio de tu ráfaga más larga.</li>
+        </ol>
+        <p class="note" data-t="kNote">Surf Dawn no vende fotos, no cobra comisión y no guarda tus originales.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="foto-del-dia">
+    <span class="eyebrow" data-t="fdE">La foto del día</span>
+    <h2 data-t="fdH">Tu mejor foto, arriba de todo.</h2>
+    <article class="feature">
+      <img class="phone" src="web/iphone-fotodia-es.webp" data-img="web/iphone-fotodia-{l}.webp" width="440" height="930" alt="La foto del día de @vistaleste abierta en Surf Dawn, con su ráfaga y el botón para pedírsela" data-t-alt="altDia" loading="lazy">
+      <div>
+        <p class="say" data-t="fdP">Cada día, arriba de Fotos, va una foto de cada fotógrafo, a todo lo ancho, con tu nombre y tu logo. La ve todo el que surfea en tu zona, no solo quien estaba en el agua ese rato.</p>
+        <ol class="keys">
+          <li data-t="fd1">La marcas tú: DIA al principio de su nombre en tu carpeta («DIA 20261127-_FGR1300-12.jpg»).</li>
+          <li data-t="fd2">Si no marcas ninguna, va la del medio de tu ráfaga más larga.</li>
+          <li data-t="fd3">Un toque la abre, con su ráfaga y el botón para pedírtela.</li>
+        </ol>
+      </div>
+    </article>
+  </section>
+
+  <section id="album">
+    <span class="eyebrow" data-t="faE">En cada álbum</span>
+    <h2 data-t="faH">El mar de ese rato, y «¿Eres tú?».</h2>
+    <div class="duo">
+      <figure><img class="phone" src="web/iphone-album-es.webp" data-img="web/iphone-album-{l}.webp" width="440" height="930" alt="Un álbum de @vistaleste en Surf Dawn, con cómo estaba el mar y sus fotos por hora" data-t-alt="altMar" loading="lazy">
+        <figcaption><b data-t="fa1">Cómo estaba el mar</b><span data-t="fa1p">Arriba de cada álbum, las olas, el viento y la marea de esa hora, del mismo pronóstico de la app. Debajo, tus fotos por horario.</span></figcaption></figure>
+      <figure><img class="phone" src="web/iphone-erestu-es.webp" data-img="web/iphone-erestu-{l}.webp" width="440" height="930" alt="Una foto con la pregunta ¿Eres tú? en Surf Dawn" data-t-alt="altEres" loading="lazy">
+        <figcaption><b data-t="fa2">¿Eres tú?</b><span data-t="fa2p">Cuando una ola de la foto puede ser de quien la mira, la app le pregunta. Si dice que sí, te pide la secuencia con el mensaje ya escrito.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow" data-t="sE">Para sumarte</span>
+    <h2 data-t="sH">Lo que nos mandas.</h2>
+    <ul class="checks">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-h="c1">Tu logo <small>· cuadrado, de 512 px o más</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-h="c2">Una foto de presentación <small>· horizontal, de 1600 px o más</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="c3">Tu nombre o tu @, tus países y tus zonas</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-h="c4">Tu WhatsApp o tu Instagram <small>· para los pedidos</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="c5">El enlace de tu carpeta de muestras en Google Drive</span></li>
+    </ul>
+    <div class="rules">
+      <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b data-t="r1">Solo muestras</b><p data-t="r1p">Pequeñas y con tu marca cruzando la foto. Nunca los originales.</p></div></div>
+      <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><div><b data-t="r2">Tus fotos, tu precio</b><p data-t="r2p">El pedido va directo a ti. Surf Dawn no cobra nada.</p></div></div>
+      <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg><div><b data-t="r3">Menores, con permiso</b><p data-t="r3p">Fotos de menores solo con el permiso de sus padres.</p></div></div>
+      <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5l1.3-3.6A8 8 0 1 1 8.7 18z"/></svg><div><b data-t="r4">Si alguien pide que la saques</b><p data-t="r4p">La sacas de la carpeta, y deja de verse en la app.</p></div></div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://ig.me/m/surfdawn.app" data-t="join">Quiero sumarme</a>
+      <a class="btn ghost small" href="https://ig.me/m/surfdawn.app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg><span data-t="write">Escríbenos a @surfdawn.app</span></a>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow" data-t="yE">Ya están</span>
+    <div class="pg">
+      <div class="pcard">
+        <div class="cover" style="background-image:url('web/vistaleste-portada.jpg')"><div class="logo"><img src="web/vistaleste-logo.jpg" alt="Logo de @vistaleste" width="58" height="58"></div></div>
+        <div class="body"><b>@vistaleste</b><span>Uruguay · Punta del Este</span>
+          <div class="actions"><a class="btn ghost small" href="https://www.instagram.com/vistaleste/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg><span>Instagram</span></a></div>
+        </div>
+      </div>
+      <div class="pcard empty"><div class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><b data-t="slot">Tu lugar aquí</b><span data-t="slot1">Brasil · Perú · Chile</span></div>
+      <div class="pcard empty"><div class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><b data-t="slot">Tu lugar aquí</b><span data-t="slot2">Tu playa, en cualquier país</span></div>
+    </div>
+  </section>
+</main>

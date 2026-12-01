@@ -1,29 +1,45 @@
 # surf-dawn-web
 
-La web de **Surf Dawn** en [surfdawn.app](https://surfdawn.app/): la portada (`index.html`, en español,
-inglés y portugués con `?lang=`), Funciones (`funciones.html`: todo lo que hace, función por función, con sus
-plataformas), Fotógrafos, Soporte, Privacidad y la página de testers de Android. GitHub Pages la publica desde
-`main`: un push es la web en un minuto.
+La web de **Surf Dawn** en [surfdawn.app](https://surfdawn.app/), en páginas cortas, cada una con un tema: Inicio
+(`index.html`), Cómo funciona (`como-funciona/`: un día de surf en siete momentos, cada uno su página), Garmin,
+Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas e Instalar, más Soporte, Privacidad y la página de testers
+de Android. Cada página, en español, inglés y portugués (`?lang=en`; Soporte, Privacidad, testers y las direcciones
+viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web en un minuto.
 
-- Las imágenes van en `web/`; las arma `tools/web_images.py` del repo de las apps
-  (`python3 tools/web_images.py ../surf-dawn-web/web …`): las de Garmin, las fotos y las demás. Las del Apple Watch,
-  el iPhone, Android y Wear OS salen, con los mismos dibujos, de las capturas del manual de la app (`docs/screens`,
-  las de las versiones publicadas): `python3 tools/imgs_manual.py ../surf-dawn` (de este repo), después de que el
-  manual rehaga sus capturas para una versión. Las de Garmin del 1/12/2026 son de antes de los colores nuevos: se
-  rehacen cuando el manual tenga las suyas. La esfera Surf Dawn del Apple Watch (`aw-esfera-*`, «muy pronto» el
-  1/12/2026) sale de una captura de su pantalla sola, con `--esfera <carpeta>` (`esfera-modular-es.png` y `-en.png`),
-  hasta que el manual tenga la suya.
-- **Funciones** (`funciones.html`, «Qué hace») no se edita a mano. Es un día de surf en siete momentos, pensado
-  primero para el celular y para quien nunca abrió la app: en cada momento, sus pantallas explicadas (la imagen de
-  cada aparato con puntos numerados y la explicación de cada número) y tarjetas chicas para lo que no tiene pantalla.
-  Los textos, en los tres idiomas, las pantallas, dónde cae cada número sobre cada imagen (`devices`, en % del ancho
-  y del alto) y las tarjetas están en `tools/funciones_data.py` (cada cosa con sus plataformas y `soon=True` si
-  todavía no está en las tiendas); `python3 tools/funciones_gen.py` reescribe la página con
-  `tools/funciones_tpl.html` (la cabecera, los estilos, el pie y el script). Al salir una versión, sacarle
-  `soon=True` a lo que trae y volver a correrlo; algo nuevo de las apps va en su momento. Si cambia una imagen,
-  revisar sus números. `tools/` no entra en los buscadores (`robots.txt`).
+- **Las páginas no se editan a mano** (salvo Soporte, Privacidad y testers): `python3 tools/site_gen.py` las
+  escribe todas desde `tools/site/` y `tools/como_funciona.py`, y pone al día `sitemap.xml` (la fecha de las que
+  cambiaron). La cabecera, el menú del celular y el pie están una sola vez, en `tools/site/layout.html`; la parte
+  de cada página, en español, en `tools/site/pages/<página>.html`, con un comentario arriba que dice su título y su
+  descripción en los tres idiomas, qué enlace de la cabecera se marca y su foto para cuando se comparte. Un enlace
+  a otra página se escribe `@garmin`, `@como`, `@m/agua` (un momento) o `@fotografos#como`: el generador pone la
+  dirección y `web/site.js` le suma el idioma. El inglés y el portugués de cada `data-t` (el texto), `data-h` (con
+  HTML), `data-t-label` y `data-t-alt` están en `tools/site/words.json` (cada página lleva solo las suyas), y el alt
+  de cada imagen en `tools/site/alts.json`. Los estilos y el script, a mano: `web/site.css` y `web/site.js` (todas),
+  `web/pasos.css` y `web/pasos.js` (los momentos). `tools/` no entra en los buscadores (`robots.txt`).
+- **Cómo funciona** (`como-funciona/<momento>.html`: noche, despertar, playa, agua, salir, casa, entrenar), pensado
+  primero para el celular y para quien nunca abrió la app: arriba, fija, la tira de los siete momentos con el actual
+  marcado; en cada momento, una pantalla por vez (sus pestañas), Garmin primero, la imagen de cada aparato con
+  puntos numerados y la explicación de cada número, y tarjetas chicas para lo que no tiene pantalla; abajo, anterior
+  y siguiente. La entrada (`como-funciona/`) muestra los siete y cómo se leen los colores (el semáforo). Los textos,
+  las pantallas, dónde cae cada número sobre cada imagen (`devices`, en % del ancho y del alto) y las tarjetas están
+  en `tools/como_funciona.py`, escritos enteros en cada idioma. Si cambia una imagen, revisar sus números.
+- **Direcciones viejas**: la portada era una sola página larga, y sus anclas (`#dia`, `#funciones`, `#semaforo`,
+  `#entrenar`, `#fotos`, `#garmin`, `#apple`, `#android`, `#preguntas`, `#instalar`) llevan a su página con un
+  script en `index.html` (`HOME_MOVED` en el generador); `funciones.html` («Qué hace», hasta el 1/12/2026) lleva a
+  `como-funciona/`, con `#es-agua` a `como-funciona/agua.html?lang=es`.
+- **Las imágenes** van en `web/`. Las pantallas en sus aparatos (`g-*-<idioma>`, `aw-*`, `iphone-*`, `android-*`,
+  `androidf-*`, `wear-*`) las dibuja `python3 tools/imgs_manual.py ../surf-dawn [web/] [--capturas <carpeta>]` con
+  los dibujos de `tools/web_images.py` del repo de las apps, desde las capturas del manual (`docs/screens`) o, con
+  `--capturas`, desde capturas nuevas de `main` (`<carpeta>/<es|en|pt>/<garmin|apple-watch|iphone|android|wear-os>/`,
+  con los nombres del manual). Las del 1/12/2026 se sacaron así, todas en la mañana del modo demo (EL EMIR, 05:50):
+  Garmin del simulador de Connect IQ (`tools/demo.py`, las esferas con `tools/preview.py`), el iPhone y el Apple Watch
+  de los simuladores de Xcode (`-screenshots -demo`, `-escenario el-emir`), Android y Wear OS de los emuladores; las
+  de Fotos, del álbum de verdad de @vistaleste (la app sin demo), salvo «¿Eres tú?», que solo muestra el demo. Lo que
+  todavía no está en las tiendas se marca «Muy pronto». Los campos de datos, Anillos y las fotos salen de
+  `tools/web_images.py` (`python3 tools/web_images.py ../surf-dawn-web/web …`).
 - Lo que todavía no está en las tiendas va con la píldora naranja «Muy pronto» (`.soon`, la palabra `soon`): se
-  saca cuando sale la versión (en la portada, a mano; en Funciones, en `funciones_data.py`).
+  saca cuando sale la versión (en las páginas, en su fuente de `tools/site/pages/`; en Cómo funciona,
+  `soon=True` en `tools/como_funciona.py`), y se vuelve a correr el generador.
 - Los videos van en `video/`: el lanzamiento (`lanzamiento_16x9_*` para pantallas anchas, `lanzamiento_9x16_*` en el teléfono) y un corto por plataforma (`corto_garmin|apple|android_*`), en es/en/pt, con su portada `.jpg`. Los arma `tienda-video/` del repo de las apps (`montaje.py`, y `montaje.py web` hace estas copias livianas); los másteres y las tomas de Runway quedan fuera de git, en `~/Desktop/SURFDAWN/SurfDawn-tienda/video/`.
 - Los manuales en PDF siguen en [`surf-dawn-data/manual/`](https://github.com/scgm11/surf-dawn-data/tree/main/manual),
   donde se publican con cada versión de las apps; la web los enlaza ahí.
@@ -32,4 +48,4 @@ plataformas), Fotógrafos, Soporte, Privacidad y la página de testers de Androi
   **El dominio va solo en este repo**: puesto en surf-dawn-data o en un sitio `scgm11.github.io`, GitHub
   redirigiría también los datos de los relojes.
 - Las páginas viejas de `scgm11.github.io/surf-dawn-data/` redirigen acá (con el idioma y la sección).
-- Al cambiar la web, `lastmod` en `sitemap.xml`. Search Console tiene la propiedad de dominio `surfdawn.app` (registro TXT en GoDaddy) y Bing la verifica con `BingSiteAuth.xml`: no borrar ninguno de los dos.
+- `lastmod` en `sitemap.xml`: el generador la pone en las páginas que cambian; Soporte, Privacidad y testers, a mano. Search Console tiene la propiedad de dominio `surfdawn.app` (registro TXT en GoDaddy) y Bing la verifica con `BingSiteAuth.xml`: no borrar ninguno de los dos.

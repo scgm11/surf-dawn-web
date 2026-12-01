@@ -1,0 +1,1350 @@
+{
+ "site": {
+  "foAlt": {
+   "en": "A wave breaking in Uruguay, photo by @vistaleste",
+   "pt": "Uma onda quebrando no Uruguai, foto de @vistaleste"
+  },
+  "foE": {
+   "en": "Photos",
+   "pt": "Fotos"
+  },
+  "foNew": {
+   "en": "New",
+   "pt": "Novo"
+  },
+  "foH": {
+   "en": "Your wave, in a photo.",
+   "pt": "Sua onda, em foto."
+  },
+  "foCta": {
+   "en": "Get the app",
+   "pt": "Baixe o app"
+  },
+  "foJoin": {
+   "en": "Shoot surf? Join in →",
+   "pt": "Fotografa surf? Participe →"
+  },
+  "foP": {
+   "en": "The photographers at your beach upload the day's album, and the photos that fall in your waves show up in your session. On top, each one's photo of the day; in every album, how the sea was. Went in without a watch? Log your session and see the photos from your time in the water. You ask the photographer for them directly.",
+   "pt": "Os fotógrafos da sua praia sobem o álbum do dia, e na sua sessão aparecem as fotos que caem nas suas ondas. No topo, a foto do dia de cada um; em cada álbum, como estava o mar. Entrou sem relógio? Você anota a sua sessão e vê as fotos do seu horário. E pede direto para o fotógrafo."
+  },
+  "lPhot": {
+   "en": "Photographers",
+   "pt": "Fotógrafos"
+  },
+  "lDay": {
+   "en": "How it works",
+   "pt": "Como funciona"
+  },
+  "lFaq": {
+   "en": "Questions",
+   "pt": "Perguntas"
+  },
+  "lMan": {
+   "en": "Manual",
+   "pt": "Manual"
+  },
+  "install": {
+   "en": "Install for free",
+   "pt": "Instalar grátis"
+  },
+  "how": {
+   "en": "See how it works",
+   "pt": "Ver como funciona"
+  },
+  "vid": {
+   "en": "Watch the film",
+   "pt": "Ver o vídeo"
+  },
+  "vShort": {
+   "en": "Watch it in 18 seconds",
+   "pt": "Veja em 18 segundos"
+  },
+  "vDay": {
+   "en": "Watch the whole day in 2 minutes",
+   "pt": "Veja o dia inteiro em 2 minutos"
+  },
+  "close": {
+   "en": "Close",
+   "pt": "Fechar"
+  },
+  "lDoes": {
+   "en": "What it does",
+   "pt": "O que faz"
+  },
+  "lAll": {
+   "en": "Features",
+   "pt": "Funções"
+  },
+  "allF": {
+   "en": "What it does, step by step",
+   "pt": "O que faz, passo a passo"
+  },
+  "nGoals": {
+   "en": "Goals for your session (waves, time in the water, the longest wave, meters surfed and paddling), with an alert in the water as you meet each one.",
+   "pt": "Objetivos para a sua sessão (ondas, tempo na água, a onda mais longa, metros surfados e remada), com um alerta na água quando você cumpre cada um."
+  },
+  "nPhone": {
+   "en": "Your spots on a world map you can zoom in and out, your streak of weeks in a row, a celebration when you beat a record, and Your year in the water, from December 15 to January 15.",
+   "pt": "Os seus picos num mapa do mundo que aproxima e afasta, a sua sequência de semanas seguidas, a comemoração quando você bate um recorde e Seu ano na água, de 15 de dezembro a 15 de janeiro."
+  },
+  "nFace": {
+   "en": "On the digital face, the tide as a gauge that rises and falls, and the time's colon in teal or orange.",
+   "pt": "No digital, a maré como um medidor que sobe e desce, e os dois-pontos da hora em turquesa ou laranja."
+  },
+  "nAw": {
+   "en": "Complications like the Garmin face (the tide with its curve, the waves, the wind and the water) and an Apple watch face already set up with them: on the iPhone, Add watch face puts it on the watch with one tap.",
+   "pt": "Complicações como o mostrador do Garmin (a maré com a curva, as ondas, o vento e a água) e um mostrador da Apple já montado com elas: no iPhone, Adicionar mostrador coloca no relógio com um toque."
+  },
+  "nWear": {
+   "en": "The Surf Dawn watch face, analog or digital, like the Garmin one (with Wear OS 6).",
+   "pt": "O mostrador Surf Dawn, analógico ou digital, como o do Garmin (com Wear OS 6)."
+  },
+  "platsL": {
+   "en": "On your watch and on your phone:",
+   "pt": "No seu relógio e no seu celular:"
+  },
+  "ecoLead": {
+   "en": "Each watch works on its own in the water, and with the phone it all comes together. The same forecast and the same Session on all of them, and free on every one.",
+   "pt": "Cada relógio funciona sozinho na água, e com o celular tudo se junta. A mesma previsão e o mesmo Sessão em todos, e grátis em todos."
+  },
+  "nodeW": {
+   "en": "Forecast, Session and Train, with Tiles and complications",
+   "pt": "Previsão, Sessão e Treinar, com Tiles e complicações"
+  },
+  "nodeD": {
+   "en": "The same as on the iPhone, with your Wear OS watch or your Garmin",
+   "pt": "O mesmo que no iPhone, com o seu Wear OS ou o seu Garmin"
+  },
+  "pairG": {
+   "en": "With iPhone or Android",
+   "pt": "Com iPhone ou Android"
+  },
+  "pairA": {
+   "en": "With iPhone",
+   "pt": "Com iPhone"
+  },
+  "pairW": {
+   "en": "With Android",
+   "pt": "Com Android"
+  },
+  "linkAll": {
+   "en": "Sessions and Train go to the phone; your level and your boards, to the watch.",
+   "pt": "As sessões e o Treinar vão para o celular; seu nível e suas pranchas, para o relógio."
+  },
+  "devL": {
+   "en": "See it on your watch:",
+   "pt": "Veja no seu relógio:"
+  },
+  "fE": {
+   "en": "What it does",
+   "pt": "O que faz"
+  },
+  "fH": {
+   "en": "The same on every watch. And all together on your phone.",
+   "pt": "O mesmo em cada relógio. E tudo junto no celular."
+  },
+  "fLead": {
+   "en": "Forecast to know when to paddle out, Session to count your waves, and the phone to see them again. On Garmin, Apple Watch and Wear OS; on iPhone and Android.",
+   "pt": "A Previsão para saber quando entrar, o Sessão para contar as suas ondas e o celular para revê-las. No Garmin, no Apple Watch e no Wear OS; no iPhone e no Android."
+  },
+  "kAll": {
+   "en": "On all three watches and on the phone",
+   "pt": "Nos três relógios e no celular"
+  },
+  "kAll3": {
+   "en": "On all three watches",
+   "pt": "Nos três relógios"
+  },
+  "pPhone": {
+   "en": "The phone gathers the sessions from any watch and shows them wave by wave.",
+   "pt": "O celular junta as sessões de qualquer relógio e mostra cada uma onda por onda."
+  },
+  "dFcst": {
+   "en": "The day hour by hour in green, yellow or red, Today with the nearby spots, and the morning alert.",
+   "pt": "O dia hora a hora em verde, amarelo ou vermelho, o Hoje com os picos por perto e o alerta da manhã."
+  },
+  "dSess": {
+   "en": "Counts your waves by itself, takes you back to the take-off and brings Train along.",
+   "pt": "Conta as suas ondas sozinho, te leva de volta ao take-off e traz o Treinar."
+  },
+  "iPhoneH": {
+   "en": "The week, the map and your numbers.",
+   "pt": "A semana, o mapa e os seus números."
+  },
+  "iPhoneP": {
+   "en": "Seven days of forecast for each spot, the map to discover others, your sessions from any watch, the photos of your waves and Train with voice. It all stays on your iPhone and in your iCloud.",
+   "pt": "Sete dias de previsão de cada pico, o mapa para descobrir outros, as suas sessões de qualquer relógio, as fotos das suas ondas e o Treinar com voz. Tudo fica no seu iPhone e no seu iCloud."
+  },
+  "andFree": {
+   "en": "Free · In closed testing",
+   "pt": "Grátis · Em teste fechado"
+  },
+  "gpTop": {
+   "en": "Android and Wear OS",
+   "pt": "Android e Wear OS"
+  },
+  "apE": {
+   "en": "Support Surf Dawn",
+   "pt": "Apoie o Surf Dawn"
+  },
+  "apH": {
+   "en": "Finding it useful? Buy us a coffee.",
+   "pt": "Está ajudando? Pague um café."
+  },
+  "apLead": {
+   "en": "Surf Dawn is free and it's staying that way. If it helps you catch better waves, you can treat the person who makes it. It unlocks nothing: it's a thank-you.",
+   "pt": "O Surf Dawn é grátis e vai continuar sendo. Se ele te ajuda a pegar ondas melhores, você pode pagar algo para quem o faz. Não desbloqueia nada: é um obrigado."
+  },
+  "tipC": {
+   "en": "A coffee",
+   "pt": "Um café"
+  },
+  "tipB": {
+   "en": "A beer",
+   "pt": "Uma cerveja"
+  },
+  "tipP": {
+   "en": "A pizza",
+   "pt": "Uma pizza"
+  },
+  "pr1": {
+   "en": "US$ 2.99",
+   "pt": "US$ 2,99"
+  },
+  "pr2": {
+   "en": "US$ 5.99",
+   "pt": "US$ 5,99"
+  },
+  "pr3": {
+   "en": "US$ 9.99",
+   "pt": "US$ 9,99"
+  },
+  "apNote": {
+   "en": "You do it from the phone app, in Profile → Support Surf Dawn, with your App Store or Google Play account and the price in your currency.",
+   "pt": "É pelo app do celular, em Perfil → Apoie o Surf Dawn, com a sua conta da App Store ou do Google Play e o preço na sua moeda."
+  },
+  "andH": {
+   "en": "On Android too.",
+   "pt": "No Android também."
+  },
+  "andLead": {
+   "en": "The same app on your Android phone and on your Wear OS watch. It's in testing before it reaches Google Play, and you can already use it.",
+   "pt": "O mesmo app no seu celular Android e no seu relógio com Wear OS. Está em teste antes de chegar ao Google Play, e você já pode usar."
+  },
+  "andPhoneH": {
+   "en": "Your week and your sessions.",
+   "pt": "A sua semana e as suas sessões."
+  },
+  "andPhone": {
+   "en": "The week's forecast for your spots, your sessions wave by wave over the satellite view, the photos of your waves, Train and your numbers. It gathers the sessions from your Wear OS watch and from your Garmin.",
+   "pt": "A previsão da semana dos seus picos, as suas sessões onda por onda sobre o satélite, as fotos das suas ondas, Treinar e os seus números. Reúne as sessões do relógio com Wear OS e as do seu Garmin."
+  },
+  "andCta": {
+   "en": "Join the beta",
+   "pt": "Entrar na beta"
+  },
+  "andWatchH": {
+   "en": "On your round watch.",
+   "pt": "No seu relógio redondo."
+  },
+  "andWatch": {
+   "en": "Forecast, Today and the morning alert, with Tiles and complications. Session counts your waves, and Train works without the phone.",
+   "pt": "Previsão, Hoje e o alerta da manhã, com Tiles e complicações. Sessão conta as suas ondas, e Treinar funciona sem o celular."
+  },
+  "andReq": {
+   "en": "Android 9 or later; a watch with Wear OS 4 or later. In closed testing on Google Play: free, like all of Surf Dawn.",
+   "pt": "Android 9 ou mais; relógio com Wear OS 4 ou mais. Em teste fechado no Google Play: grátis, como todo o Surf Dawn."
+  },
+  "nAndroid": {
+   "en": "Android and Wear OS",
+   "pt": "Android e Wear OS"
+  },
+  "iAnd": {
+   "en": "In testing before it reaches Google Play. You join in two steps and install it from Google Play.",
+   "pt": "Em teste antes de chegar ao Google Play. Você entra em dois passos e instala pelo Google Play."
+  },
+  "andReqS": {
+   "en": "Android 9 or later; a watch with Wear OS 4 or later.",
+   "pt": "Android 9 ou mais; relógio com Wear OS 4 ou mais."
+  },
+  "pb1": {
+   "en": "Made by surfers, <em>in Uruguay.</em>",
+   "pt": "Feito por surfistas, <em>no Uruguai.</em>"
+  },
+  "pb2": {
+   "en": "Your next good session <em>is already in the forecast.</em>",
+   "pt": "A sua próxima boa sessão <em>já está na previsão.</em>"
+  },
+  "pb3": {
+   "en": "Less phone. <em>More waves.</em>",
+   "pt": "Menos celular. <em>Mais ondas.</em>"
+  },
+  "h1": {
+   "en": "The best waves of the day, <em>on your wrist.</em>",
+   "pt": "As melhores ondas do dia, <em>no seu pulso.</em>"
+  },
+  "lead": {
+   "en": "Surf Dawn works out the best hours at your spot from the waves, the wind and the tide, tells you in the morning where to go, and in the water counts every wave you catch.",
+   "pt": "O Surf Dawn calcula as melhores horas do seu pico com as ondas, o vento e a maré, avisa de manhã para onde ir, e na água conta cada onda que você pega."
+  },
+  "tr1": {
+   "en": "Free",
+   "pt": "Grátis"
+  },
+  "tr2": {
+   "en": "No ads",
+   "pt": "Sem anúncios"
+  },
+  "tr3": {
+   "en": "No accounts",
+   "pt": "Sem conta"
+  },
+  "credit": {
+   "en": "Uruguay · photo @vistaleste",
+   "pt": "Uruguai · foto @vistaleste"
+  },
+  "st1": {
+   "en": "spots, and it picks the nearest",
+   "pt": "picos, e ele escolhe o mais próximo"
+  },
+  "st2": {
+   "en": "countries with their forecast",
+   "pt": "países com a sua previsão"
+  },
+  "st3": {
+   "en": "Garmin, Apple Watch, Wear OS, iPhone and Android",
+   "pt": "Garmin, Apple Watch, Wear OS, iPhone e Android"
+  },
+  "st4": {
+   "en": "ads, accounts and cost",
+   "pt": "anúncios, contas e custo"
+  },
+  "dE": {
+   "en": "How it works",
+   "pt": "Como funciona"
+  },
+  "dH": {
+   "en": "A surf day with Surf Dawn.",
+   "pt": "Um dia de surf com o Surf Dawn."
+  },
+  "dLead": {
+   "en": "From the morning alert to your waves on the map. Pick your watch: the day is the same on all three.",
+   "pt": "Do alerta da manhã às suas ondas no mapa. Escolha o seu relógio: o dia é o mesmo nos três."
+  },
+  "s1h": {
+   "en": "The best spot wakes you up",
+   "pt": "O melhor pico te acorda"
+  },
+  "s1p": {
+   "en": "Before you get up, your watch tells you where and when to paddle out today.",
+   "pt": "Antes de levantar, o relógio diz onde e a que horas vale a pena entrar hoje."
+  },
+  "s2h": {
+   "en": "A glance at your wrist",
+   "pt": "Uma olhada no pulso"
+  },
+  "s2p": {
+   "en": "Your spot's waves, wind and tide at a glance, without opening your phone.",
+   "pt": "As ondas, o vento e a maré do seu pico num relance, sem abrir o celular."
+  },
+  "s3h": {
+   "en": "Pick your hour",
+   "pt": "Você escolhe a hora"
+  },
+  "s3p": {
+   "en": "The day hour by hour, in green, yellow or red, with the best hours marked.",
+   "pt": "O dia hora a hora, em verde, amarelo ou vermelho, com as melhores horas marcadas."
+  },
+  "s4h": {
+   "en": "In the water, nothing to touch",
+   "pt": "Na água, nada para tocar"
+  },
+  "s4p": {
+   "en": "Session counts your waves by itself. If the current drifts you away, it tells you, and the compass takes you back to the take-off.",
+   "pt": "O Sessão conta as suas ondas sozinho. Se a corrente te afasta, ele avisa, e a bússola te leva de volta ao take-off."
+  },
+  "s5h": {
+   "en": "Out with your numbers",
+   "pt": "Você sai com os seus números"
+  },
+  "s5p": {
+   "en": "How many waves, the best one, top speed. It's all saved to Garmin Connect, Health or Health Connect.",
+   "pt": "Quantas ondas, a melhor, a velocidade máxima. Tudo fica no Garmin Connect, no app Saúde ou no Health Connect."
+  },
+  "s6t": {
+   "en": "At home",
+   "pt": "Em casa"
+  },
+  "s6h": {
+   "en": "Your waves, on the map",
+   "pt": "Suas ondas, no mapa"
+  },
+  "s6p": {
+   "en": "On your phone, every wave on the satellite, where you paddled and the photos of your waves: from your camera roll and from the beach's photographer.",
+   "pt": "No celular, cada onda sobre o satélite, onde você remou e as fotos das suas ondas: as do seu rolo da câmera e as do fotógrafo da praia."
+  },
+  "swipe": {
+   "en": "Swipe through the day →",
+   "pt": "Deslize para ver o dia →"
+  },
+  "today": {
+   "en": "Today",
+   "pt": "Hoje"
+  },
+  "semE": {
+   "en": "We keep it simple",
+   "pt": "A gente simplifica"
+  },
+  "semH": {
+   "en": "<span class=\"ln\"><span class=\"g\">Green</span>, paddle out.</span> <span class=\"ln\"><span class=\"r\">Red</span>, don't.</span>",
+   "pt": "<span class=\"ln\"><span class=\"g\">Verde</span>, você entra.</span> <span class=\"ln\"><span class=\"r\">Vermelho</span>, não.</span>"
+  },
+  "semLead": {
+   "en": "For every hour, Surf Dawn puts together the energy of the waves, the wind and how the swell reaches your beach. You're left with one thing to look at: the color.",
+   "pt": "Para cada hora, o Surf Dawn junta a energia das ondas, o vento e como o swell entra na sua praia. Para você sobra uma coisa só para olhar: a cor."
+  },
+  "lg1": {
+   "en": "Green: it's on",
+   "pt": "Verde: dá"
+  },
+  "lg1p": {
+   "en": "Three stars or more: waves with energy and the wind on your side.",
+   "pt": "Três estrelas ou mais: ondas com energia e o vento a favor."
+  },
+  "lg2": {
+   "en": "Yellow: so-so",
+   "pt": "Amarelo: mais ou menos"
+  },
+  "lg2p": {
+   "en": "Two stars: surfable, but something isn't helping.",
+   "pt": "Duas estrelas: dá para surfar, mas algo não ajuda."
+  },
+  "lg3": {
+   "en": "Red: not worth it",
+   "pt": "Vermelho: não dá"
+  },
+  "lg3p": {
+   "en": "Under two stars: small, too windy or the swell doesn't reach your beach.",
+   "pt": "Menos de duas estrelas: pouco mar, muito vento ou o swell não entra na sua praia."
+  },
+  "askH": {
+   "en": "How to read it: three questions",
+   "pt": "Como ler: três perguntas"
+  },
+  "askLead": {
+   "en": "Every screen answers the same things in the same order, each question with its own colors. So a color never means two things. In the phone app, Profile has the full guide to reading the forecast and its colors.",
+   "pt": "Todas as telas respondem a mesma coisa e na mesma ordem, cada pergunta com as suas cores. Assim uma cor nunca quer dizer duas coisas. No app do celular, o Perfil traz o guia completo para ler a previsão e as suas cores."
+  },
+  "ask1": {
+   "en": "Is it on?",
+   "pt": "Dá?"
+  },
+  "ask1s": {
+   "en": "Green, yellow and red",
+   "pt": "Verde, amarelo e vermelho"
+  },
+  "ask1p": {
+   "en": "Each hour's color says whether it's on, just like the stars: green with 3 or more, yellow with 2 and a muted red if it falls short.",
+   "pt": "A cor de cada hora diz se dá, igual às estrelas: verde com 3 ou mais, amarelo com 2 e vermelho apagado se não chega."
+  },
+  "ask2": {
+   "en": "How much sea is there?",
+   "pt": "Quanto mar tem?"
+  },
+  "ask2s": {
+   "en": "From sky blue to fuchsia",
+   "pt": "De azul-claro a fúcsia"
+  },
+  "ask2p": {
+   "en": "The energy of the waves, their height and period together, in seven levels that stay away from the traffic-light colors. The stars come from it: LOW is enough for two, MEDIUM for three, HIGH for four and STRONG for five.",
+   "pt": "A energia das ondas, a altura e o período juntos, em sete níveis que não usam as cores do semáforo. Daí saem as estrelas: POUCA dá para duas, MÉDIA para três, MUITA para quatro e FORTE para cinco."
+  },
+  "ask3": {
+   "en": "How does it come in?",
+   "pt": "Como entra?"
+  },
+  "ask3s": {
+   "en": "The rose and the arrows",
+   "pt": "A rosa e as setas"
+  },
+  "ask3p": {
+   "en": "Your beach from above, with the sea at the top and you on the shore. The thick arrow is the swell and the thin feathered one, the wind: green when they help, yellow halfway and red when they don't.",
+   "pt": "A sua praia vista de cima, com o mar em cima e você na beira. A seta grossa é o swell e a fina com penas, o vento: verde se ajudam, amarelo mais ou menos e vermelho se não."
+  },
+  "e1": {
+   "en": "FLAT",
+   "pt": "PLANO"
+  },
+  "e2": {
+   "en": "MINIMAL",
+   "pt": "MÍNIMA"
+  },
+  "e3": {
+   "en": "LOW",
+   "pt": "POUCA"
+  },
+  "e4": {
+   "en": "MEDIUM",
+   "pt": "MÉDIA"
+  },
+  "e5": {
+   "en": "HIGH",
+   "pt": "MUITA"
+  },
+  "e6": {
+   "en": "STRONG",
+   "pt": "FORTE"
+  },
+  "e7": {
+   "en": "BIG",
+   "pt": "GRANDE"
+  },
+  "scale": {
+   "en": "<b>Each zone, its own scale.</b> What counts as big depends on where you surf: 2 m is a huge day in Uruguay and an ordinary one in Nazaré. So your spot's green comes from a year of waves in your zone.",
+   "pt": "<b>Cada zona, a sua escala.</b> O que é grande depende de onde você surfa: 2 m é um dia enorme no Uruguai e um normal em Nazaré. Por isso o verde do seu pico sai de um ano de ondas na sua região."
+  },
+  "gH": {
+   "en": "On Garmin, seven apps.",
+   "pt": "No Garmin, sete apps."
+  },
+  "gLead": {
+   "en": "Install the ones you want: each works on its own, and together they're with you from the first glance at your watch until you're out of the water.",
+   "pt": "Instale os que quiser: cada um funciona sozinho, e juntos te acompanham desde a primeira olhada no relógio até sair da água."
+  },
+  "kFace": {
+   "en": "Watch face",
+   "pt": "Mostrador"
+  },
+  "kField": {
+   "en": "Data field",
+   "pt": "Campo de dados"
+  },
+  "store": {
+   "en": "Install on Connect IQ",
+   "pt": "Instalar na Connect IQ"
+  },
+  "soon": {
+   "en": "Coming soon",
+   "pt": "Em breve"
+  },
+  "pFace": {
+   "en": "Know if there are waves before you see the sea. Analog or digital, with four backgrounds.",
+   "pt": "Saiba se tem onda antes de ver o mar. Analógico ou digital, com quatro fundos."
+  },
+  "f1a": {
+   "en": "Waves: height, period and where the swell comes from",
+   "pt": "Ondas: altura, período e de onde vem o swell"
+  },
+  "f1b": {
+   "en": "Wind, in the color of what it does to your beach",
+   "pt": "Vento, na cor do que ele faz na sua praia"
+  },
+  "f1c": {
+   "en": "The day's tide, with high and low",
+   "pt": "A maré do dia, com a preamar e a baixa-mar"
+  },
+  "f1d": {
+   "en": "Water and air",
+   "pt": "A água e o ar"
+  },
+  "f1e": {
+   "en": "The nearest spot, picked by itself",
+   "pt": "O pico mais próximo, escolhido sozinho"
+  },
+  "nFcst": {
+   "en": "Forecast",
+   "pt": "Previsão"
+  },
+  "pFcst": {
+   "en": "Your surf day hour by hour, without checking three apps on your phone. And in the morning, the best spot nearby.",
+   "pt": "O seu dia de surf hora a hora, sem olhar três apps no celular. E de manhã, o melhor pico por perto."
+  },
+  "f2a": {
+   "en": "The spot and the day, and Today with the nearby spots best to worst",
+   "pt": "O pico e o dia, e o Hoje com os picos por perto do melhor ao pior"
+  },
+  "f2b": {
+   "en": "Each hour's waves, in green, yellow or red",
+   "pt": "As ondas de cada hora, em verde, amarelo ou vermelho"
+  },
+  "f2c": {
+   "en": "Each hour's wind, with its direction",
+   "pt": "O vento de cada hora, com a direção"
+  },
+  "f2d": {
+   "en": "The day's tide",
+   "pt": "A maré do dia"
+  },
+  "f2e": {
+   "en": "Water and air",
+   "pt": "A água e o ar"
+  },
+  "nSess": {
+   "en": "Session",
+   "pt": "Sessão"
+  },
+  "pSess": {
+   "en": "Records your session, counts your waves by itself and takes you back to the take-off. You just surf.",
+   "pt": "Grava a sua sessão, conta as suas ondas sozinho e te leva de volta ao take-off. Você só surfa."
+  },
+  "kHome": {
+   "en": "Session · before you paddle out",
+   "pt": "Sessão · antes de entrar"
+  },
+  "hHome": {
+   "en": "How the sea is, right now.",
+   "pt": "Como está o mar, agora."
+  },
+  "pHome": {
+   "en": "Open Session on the beach and see your spot right now, and whether the watch is ready to record.",
+   "pt": "Abra o Sessão na praia e veja o seu pico neste momento, e se o relógio está pronto para gravar."
+  },
+  "f5a": {
+   "en": "The waves: from the average wave to the sets, and whether they reach your beach well",
+   "pt": "As ondas: da onda média às séries, e se entram bem na sua praia"
+  },
+  "f5b": {
+   "en": "The wind: offshore, cross-shore or onshore",
+   "pt": "O vento: terral, lateral ou maral"
+  },
+  "f5c": {
+   "en": "The tide now and the next high or low",
+   "pt": "A maré de agora e a próxima preamar ou baixa-mar"
+  },
+  "f5d": {
+   "en": "The water, and which wetsuit to wear",
+   "pt": "A água, e qual roupa usar"
+  },
+  "f5e": {
+   "en": "The board you're taking",
+   "pt": "A prancha que você leva"
+  },
+  "f5f": {
+   "en": "The GPS: once it's green, start and paddle out",
+   "pt": "O GPS: quando fica verde, é começar e ir para a água"
+  },
+  "f3a": {
+   "en": "Your waves, counted by themselves",
+   "pt": "Suas ondas, contadas sozinhas"
+  },
+  "f3b": {
+   "en": "Lefts and rights",
+   "pt": "Esquerdas e direitas"
+  },
+  "f3c": {
+   "en": "How long you surfed, paddled and waited, on the bezel too",
+   "pt": "Quanto você surfou, remou e esperou, também no bisel"
+  },
+  "f3d": {
+   "en": "The last wave: how long, how fast and how many meters",
+   "pt": "A última onda: quanto durou, a que velocidade e quantos metros"
+  },
+  "f3e": {
+   "en": "Your heart rate",
+   "pt": "Seu pulso"
+  },
+  "nWave": {
+   "en": "Waves and Wind",
+   "pt": "Ondas e vento"
+  },
+  "dWave": {
+   "en": "Offshore or onshore? See it in the water: the waves and wind right now inside your activity. In Garmin's Surf activity it also counts your waves.",
+   "pt": "Terral ou maral? Veja na água: as ondas e o vento de agora dentro da sua atividade. No Surf da Garmin, também conta as suas ondas."
+  },
+  "nTide": {
+   "en": "Tide",
+   "pt": "Maré"
+  },
+  "dTide": {
+   "en": "How long until low tide, without leaving your surf, SUP or swim session.",
+   "pt": "Quanto falta para a baixa-mar, sem sair da sua sessão de surf, SUP ou natação."
+  },
+  "nWater": {
+   "en": "Water Temp",
+   "pt": "Água"
+  },
+  "dWater": {
+   "en": "3/2 or 4/3 wetsuit? The water temperature your watch measures, inside your surf, SUP or swim session, and saved in your activity.",
+   "pt": "Roupa de 3/2 ou de 4/3? A temperatura da água que o seu relógio mede, dentro da sua sessão de surf, SUP ou natação, e guardada na sua atividade."
+  },
+  "nRing": {
+   "en": "Rings",
+   "pt": "Anéis"
+  },
+  "dRing": {
+   "en": "For the flat days: Body Battery, steps and intensity minutes in three rings.",
+   "pt": "Para os dias sem onda: Body Battery, passos e minutos de intensidade em três anéis."
+  },
+  "gCompat": {
+   "en": "The watch face, Forecast and Session run on 50 round 5-button Garmins (fēnix, epix, Forerunner and more). Rings and the data fields, on almost 100 watches.",
+   "pt": "O mostrador, a Previsão e o Sessão funcionam em 50 Garmin redondos de 5 botões (fēnix, epix, Forerunner e outros). Os Anéis e os campos de dados, em quase 100 relógios."
+  },
+  "aH": {
+   "en": "One app, with the Apple Watch inside.",
+   "pt": "Um só app, com o Apple Watch dentro."
+  },
+  "aLead": {
+   "en": "The iPhone app brings together your sessions from the Apple Watch and your Garmin, and carries the Apple Watch app inside.",
+   "pt": "O app do iPhone junta as suas sessões do Apple Watch e do seu Garmin, e traz dentro o app do Apple Watch."
+  },
+  "pPhoneH": {
+   "en": "Your session, wave by wave.",
+   "pt": "Sua sessão, onda por onda."
+  },
+  "f4a": {
+   "en": "Every wave on the satellite, with its number",
+   "pt": "Cada onda sobre o satélite, com o número"
+  },
+  "f4b": {
+   "en": "Where you paddled, as a heat map: from a little to a lot",
+   "pt": "Onde você remou, num mapa de calor: de pouco a muito"
+  },
+  "f4c": {
+   "en": "Waves caught, top speed and the best wave",
+   "pt": "As ondas pegas, a velocidade máxima e a melhor onda"
+  },
+  "f4d": {
+   "en": "Your time surfing, paddling and waiting",
+   "pt": "O seu tempo surfando, remando e esperando"
+  },
+  "f4e": {
+   "en": "Your waves one by one, to replay them in the order they came",
+   "pt": "As suas ondas uma por uma, para revê-las na ordem em que vieram"
+  },
+  "f4f": {
+   "en": "Rhythm and the best: how often you caught one, and the session's marks",
+   "pt": "Ritmo e o melhor: a cada quanto você pegou uma, e as marcas da sessão"
+  },
+  "f4g": {
+   "en": "Your stars and tags",
+   "pt": "Suas estrelas e etiquetas"
+  },
+  "t1": {
+   "en": "The week and the map",
+   "pt": "A semana e o mapa"
+  },
+  "t1p": {
+   "en": "Each spot, seven days, and others to discover",
+   "pt": "Cada pico, sete dias, e outros para descobrir"
+  },
+  "t2": {
+   "en": "The photos of your waves",
+   "pt": "As fotos das suas ondas"
+  },
+  "t2p": {
+   "en": "From your camera roll and from the beach's photographer",
+   "pt": "As do seu rolo da câmera e as do fotógrafo da praia"
+  },
+  "t3": {
+   "en": "Your numbers and records",
+   "pt": "Seus números e recordes"
+  },
+  "t3p": {
+   "en": "When you surf best, and your best marks",
+   "pt": "Quando você surfa melhor e as suas melhores marcas"
+  },
+  "t4": {
+   "en": "Train",
+   "pt": "Treinar"
+  },
+  "t4p": {
+   "en": "Routines before and after the water, and apnea",
+   "pt": "Rotinas antes e depois da água, e apneia"
+  },
+  "pWatchH": {
+   "en": "All on your wrist.",
+   "pt": "Tudo no pulso."
+  },
+  "pWatch": {
+   "en": "Forecast, Today and the morning alert, with complications and the Smart Stack. Session counts your waves and saves it to Health (on the Ultra, with the water the watch measures). And Train, without your phone.",
+   "pt": "Previsão, Hoje e o alerta da manhã, com complicações e o Smart Stack. O Sessão conta as suas ondas e salva no app Saúde (nos Ultra, com a água que o relógio mede). E o Treinar, sem o celular."
+  },
+  "aStore": {
+   "en": "Download on the App Store",
+   "pt": "Baixar na App Store"
+  },
+  "aFree": {
+   "en": "Free · No ads, no account",
+   "pt": "Grátis · Sem anúncios nem conta"
+  },
+  "ciqTop": {
+   "en": "For your Garmin, on",
+   "pt": "Para o seu Garmin, na"
+  },
+  "aReq": {
+   "en": "iPhone with iOS 17 or later; Apple Watch with watchOS 10 or later.",
+   "pt": "iPhone com iOS 17 ou mais recente; Apple Watch com watchOS 10 ou mais recente."
+  },
+  "nApple": {
+   "en": "iPhone and Apple Watch",
+   "pt": "iPhone e Apple Watch"
+  },
+  "eE": {
+   "en": "Train at home",
+   "pt": "Treinar em casa"
+  },
+  "eH": {
+   "en": "Surfing is trained on dry land too.",
+   "pt": "O surf também se treina em terra."
+  },
+  "eLead": {
+   "en": "Three short routines: one before you head out, one when you're back and apnea. Your watch or your phone takes you through each exercise, with a figure doing every move.",
+   "pt": "Três rotinas curtas: uma antes de sair, uma na volta e a apneia. O relógio ou o celular te guiam exercício por exercício, com uma figura que faz cada movimento."
+  },
+  "e1w": {
+   "en": "Before you head out · 5 min",
+   "pt": "Antes de sair · 5 min"
+  },
+  "e1h": {
+   "en": "Pre-surf",
+   "pt": "Pré-surf"
+  },
+  "why": {
+   "en": "What for",
+   "pt": "Para quê"
+  },
+  "e1p": {
+   "en": "Seven movement exercises, not long stretches: Cat Camel, Bird Dog, lunge with twist, arm circles, heel raises, a squat in your stance and the pop-up.",
+   "pt": "Sete exercícios de movimento, não alongamentos longos: Cat Camel, Bird Dog, avanço com giro, círculos de braços, elevação de calcanhar, agachamento na sua base e pop-up."
+  },
+  "e1y": {
+   "en": "Go in warm, with your hips, upper back and shoulders awake and the pop-up rehearsed: the first wave doesn't catch you cold.",
+   "pt": "Entrar aquecido, com o quadril, a parte alta das costas e os ombros despertos e o pop-up ensaiado: a primeira onda não te pega frio."
+  },
+  "e2w": {
+   "en": "Back from the water · 10 min",
+   "pt": "Na volta da água · 10 min"
+  },
+  "e2h": {
+   "en": "Post-surf",
+   "pt": "Pós-surf"
+  },
+  "e2p": {
+   "en": "Eleven exercises, mostly gentle stretches without bouncing: chest, lats, upper back, hips, legs and neck. It ends with a minute of slow breathing: in for 4 seconds, out for 6.",
+   "pt": "Onze exercícios, quase todos alongamentos suaves e sem balançar: peito, dorsais, parte alta das costas, quadril, pernas e pescoço. Termina com um minuto de respiração lenta: inspirar 4 segundos, expirar 6."
+  },
+  "e2y": {
+   "en": "Give back what paddling tightens (chest, lats and hips) and bring your heart rate down. It looks after your back: the lower back isn't stretched, it's moved gently.",
+   "pt": "Devolver o que a remada encurta (peito, dorsais e quadril) e baixar o pulso. Cuida das costas: a lombar não se alonga, se move suave."
+  },
+  "e3w": {
+   "en": "Always on dry land",
+   "pt": "Sempre em terra"
+  },
+  "e3h": {
+   "en": "Apnea",
+   "pt": "Apneia"
+  },
+  "e3p": {
+   "en": "The test measures your best and your easy part: how long you hold until the diaphragm's first contraction. The CO2 table strings short holds with ever shorter rests; the O2 table, holds that grow to near your best.",
+   "pt": "O teste mede seu recorde e sua parte fácil: quanto você segura até a primeira contração do diafragma. A Tabela CO2 encadeia retenções curtas com descansos cada vez mais curtos; a O2, retenções que crescem até perto do seu recorde."
+  },
+  "e3y": {
+   "en": "Get used to the urge to breathe, so you stay calm in a long hold-down (CO2) or under a set (O2). Test after test, the easy part grows.",
+   "pt": "Acostumar-se à vontade de respirar, para segurar com calma um caldo longo (CO2) ou ficar embaixo de uma série (O2). Teste a teste, a parte fácil cresce."
+  },
+  "safeH": {
+   "en": "Apnea: never in the water or while driving.",
+   "pt": "A apneia, nunca na água nem dirigindo."
+  },
+  "safeP": {
+   "en": "A long hold can end in a blackout without warning. Sitting or lying down, better with someone near, and no hyperventilating first: it gives you no more air and makes a blackout more likely.",
+   "pt": "Uma retenção longa pode terminar num desmaio sem aviso. Sentado ou deitado, melhor com alguém perto, e sem hiperventilar antes: não dá mais ar e deixa o desmaio mais provável."
+  },
+  "tv1": {
+   "en": "With voice",
+   "pt": "Com voz"
+  },
+  "tv1p": {
+   "en": "On the phone, every exercise explained: how it's done and what it's for in the water",
+   "pt": "No celular, cada exercício explicado: como se faz e para que serve na água"
+  },
+  "tv2": {
+   "en": "Tomorrow",
+   "pt": "Amanhã"
+  },
+  "tv2p": {
+   "en": "The phone reminds you of the Pre-surf 20 minutes before the best hour at the best spot",
+   "pt": "O celular te lembra do Pré-surf 20 minutos antes da melhor hora do melhor pico"
+  },
+  "tv3": {
+   "en": "Made to measure",
+   "pt": "Na sua medida"
+  },
+  "tv3p": {
+   "en": "The tables come from your best and adjust to how the last one went",
+   "pt": "As tabelas saem do seu recorde e se ajustam a como foi a última"
+  },
+  "tv4": {
+   "en": "On all your watches",
+   "pt": "Em todos os seus relógios"
+  },
+  "tv4p": {
+   "en": "On Garmin, Apple Watch and Wear OS, and on the phone; it's saved to Garmin Connect, Health or Health Connect",
+   "pt": "No Garmin, no Apple Watch e no Wear OS, e no celular; fica no Garmin Connect, no app Saúde ou no Health Connect"
+  },
+  "ecoE": {
+   "en": "The whole ecosystem",
+   "pt": "O ecossistema completo"
+  },
+  "ecoH": {
+   "en": "Your watch, your phone. All of Surf Dawn.",
+   "pt": "Seu relógio, seu celular. Todo o Surf Dawn."
+  },
+  "nodeG": {
+   "en": "Seven apps: the watch face, Forecast, Session and the data fields",
+   "pt": "Sete apps: o mostrador, a Previsão, o Sessão e os campos de dados"
+  },
+  "nodeI": {
+   "en": "Your spots' week, all your sessions from any watch and the photos of your waves",
+   "pt": "A semana dos seus picos, todas as suas sessões de qualquer relógio e as fotos das suas ondas"
+  },
+  "nodeA": {
+   "en": "Forecast, Session and Train in one app",
+   "pt": "Previsão, Sessão e Treinar num só app"
+  },
+  "qE": {
+   "en": "Questions",
+   "pt": "Perguntas"
+  },
+  "qH": {
+   "en": "What you're wondering.",
+   "pt": "O que você está se perguntando."
+  },
+  "q1": {
+   "en": "How much does it cost?",
+   "pt": "Quanto custa?"
+  },
+  "a1": {
+   "en": "Nothing. All the apps are free, with no ads and no accounts, in memory of Gonzalo Moratorio.",
+   "pt": "Nada. Todos os apps são grátis, sem anúncios e sem conta, em memória de Gonzalo Moratorio."
+  },
+  "memE": {
+   "en": "In memory of",
+   "pt": "Em memória de"
+  },
+  "memWhy": {
+   "en": "Surf Dawn is free in his memory.",
+   "pt": "O Surf Dawn é grátis em memória dele."
+  },
+  "memBio": {
+   "en": "Read his biography (in Spanish)",
+   "pt": "Ler a biografia dele (em espanhol)"
+  },
+  "q2": {
+   "en": "Which watch do I need?",
+   "pt": "Que relógio eu preciso?"
+  },
+  "a2": {
+   "en": "A round 5-button Garmin (fēnix, epix, Forerunner and more) for the watch face, Forecast and Session; Rings and the data fields run on almost 100 Garmin watches. Or an Apple Watch with watchOS 10 and an iPhone with iOS 17. Or a Wear OS 4 watch and an Android 9 phone, in beta. And with no watch at all, the phone app works on its own.",
+   "pt": "Um Garmin redondo de 5 botões (fēnix, epix, Forerunner e outros) para o mostrador, a Previsão e o Sessão; os Anéis e os campos de dados funcionam em quase 100 relógios Garmin. Ou um Apple Watch com watchOS 10 e um iPhone com iOS 17. Ou um relógio com Wear OS 4 e um Android 9, em beta. E sem relógio, o app do celular funciona sozinho."
+  },
+  "q7": {
+   "en": "Does it work with Android?",
+   "pt": "Funciona com Android?"
+  },
+  "a7": {
+   "en": "With a Garmin, yes: the watch apps work with Android or with an iPhone, because they talk to the Garmin Connect app on your phone. And the Android app and the Wear OS one are already in testing, before they reach Google Play: <a href=\"testers.html#en\">be one of the first</a>.",
+   "pt": "Com um Garmin, sim: os apps do relógio funcionam com Android ou com iPhone, porque conversam com o app Garmin Connect do celular. E o app de Android e o do relógio com Wear OS já estão em teste, antes de chegar ao Google Play: <a href=\"testers.html#pt\">seja um dos primeiros</a>."
+  },
+  "q8": {
+   "en": "Do I have to change my watch face?",
+   "pt": "Preciso trocar o meu mostrador?"
+  },
+  "a8": {
+   "en": "No. Forecast and Session open from any watch face, and Forecast's glance keeps the day's best spot in view. Forecast also puts three complications for your spot (the best hours, and the waves and wind right now) and Session two (your last session and your best window; very soon, the water and the next tide too) on Face It and on the Connect IQ watch faces that take them; Garmin's own faces don't show other apps' complications.",
+   "pt": "Não. A Previsão e o Sessão abrem de qualquer mostrador, e o glance da Previsão deixa à vista o melhor pico do dia. Além disso, a Previsão põe três complicações do seu pico (as melhores horas, as ondas e o vento de agora) e o Sessão duas (a sua última sessão e a sua melhor janela; muito em breve, também a água e a próxima maré) no Face It e nos mostradores da Connect IQ que as aceitam; os mostradores da Garmin não mostram complicações de outros apps."
+  },
+  "q9": {
+   "en": "Is there a manual?",
+   "pt": "Tem um manual?"
+  },
+  "a9": {
+   "en": "Yes, a PDF: how to install and use each app, on Garmin, the Apple Watch, the iPhone, Wear OS and Android. Its first page tells you where to start, depending on what you have.",
+   "pt": "Sim, em PDF: como instalar e usar cada app, no Garmin, no Apple Watch, no iPhone, no Wear OS e no Android. A primeira página diz por onde começar, conforme o que você tem."
+  },
+  "q3": {
+   "en": "Does it work at my beach?",
+   "pt": "Funciona na minha praia?"
+  },
+  "a3": {
+   "en": "There are more than 2,500 spots in 63 countries, and the app picks the nearest by itself, also when you travel. If yours is missing, tell us through Support and we'll add it.",
+   "pt": "São mais de 2.500 picos em 63 países, e o app escolhe sozinho o mais próximo, também quando você viaja. Se faltar o seu, avise pelo Suporte que a gente adiciona."
+  },
+  "q4": {
+   "en": "Where does the data come from?",
+   "pt": "De onde vêm os dados?"
+  },
+  "a4": {
+   "en": "Waves, wind and weather come from Open-Meteo, with the wave models that work best in each area; tides, from each port's tables.",
+   "pt": "As ondas, o vento e o tempo vêm do Open-Meteo, com os modelos de ondas que funcionam melhor em cada região; as marés, das tábuas de cada porto."
+  },
+  "q5": {
+   "en": "Do I need my phone in the water?",
+   "pt": "Preciso do celular na água?"
+  },
+  "a5": {
+   "en": "No. The watch downloads the forecast beforehand and works on its own in the water: Session records with the watch's GPS.",
+   "pt": "Não. O relógio baixa a previsão antes, e na água funciona sozinho: o Sessão grava com o GPS do relógio."
+  },
+  "q6": {
+   "en": "What about my data?",
+   "pt": "E os meus dados?"
+  },
+  "a6": {
+   "en": "It stays on your watch, on your phone and in your own cloud (iCloud, or your Google account's backup). We have no servers and no accounts.",
+   "pt": "Ficam no seu relógio, no seu celular e na sua própria nuvem (o iCloud ou o backup da sua conta do Google). Não temos servidores nem contas."
+  },
+  "privL": {
+   "en": "Privacy",
+   "pt": "Privacidade"
+  },
+  "iE": {
+   "en": "Install",
+   "pt": "Instalar"
+  },
+  "iH": {
+   "en": "Your next session starts here.",
+   "pt": "A sua próxima sessão começa aqui."
+  },
+  "iG": {
+   "en": "Search for “Surf Dawn” in the Connect IQ app on your phone, or go straight there:",
+   "pt": "Procure “Surf Dawn” no app Connect IQ do celular, ou entre direto:"
+  },
+  "iA": {
+   "en": "One app, with the Apple Watch one inside.",
+   "pt": "Um só app, com o do Apple Watch dentro."
+  },
+  "bH": {
+   "en": "Free. No ads. No accounts.",
+   "pt": "Grátis. Sem anúncios. Sem conta."
+  },
+  "bLead": {
+   "en": "Made in Uruguay by surfers. If it helps you catch better waves, leave a review on the store and pass it on to whoever surfs with you.",
+   "pt": "Feito no Uruguai por surfistas. Se ele te ajuda a pegar ondas melhores, deixe uma avaliação na loja e passe para quem surfa com você."
+  },
+  "mBtn": {
+   "en": "The manual (PDF)",
+   "pt": "O manual em PDF"
+  },
+  "mHow": {
+   "en": "How to use it: the manual (PDF)",
+   "pt": "Como se usa: o manual em PDF"
+  },
+  "sup": {
+   "en": "Support",
+   "pt": "Suporte"
+  },
+  "om": {
+   "en": "Forecasts from Open-Meteo",
+   "pt": "Previsões do Open-Meteo"
+  },
+  "andTm": {
+   "en": "Android is a trademark of Google LLC.",
+   "pt": "Android é uma marca da Google LLC."
+  },
+  "lFotos": {
+   "en": "Photos",
+   "pt": "Fotos"
+  },
+  "lTrain": {
+   "en": "Train",
+   "pt": "Treinar"
+  },
+  "lHome": {
+   "en": "Home",
+   "pt": "Início"
+  },
+  "lInst": {
+   "en": "Install",
+   "pt": "Instalar"
+  },
+  "menu": {
+   "en": "Menu",
+   "pt": "Menu"
+  },
+  "daysLead": {
+   "en": "Seven moments, from the night before to back home. Tap one and see what Surf Dawn does there, screen by screen.",
+   "pt": "Sete momentos, da noite anterior até em casa. Toque num e veja o que o Surf Dawn faz ali, tela por tela."
+  },
+  "howBtn": {
+   "en": "How it works, step by step",
+   "pt": "Como funciona, passo a passo"
+  },
+  "semOne": {
+   "en": "Every hour at your spot in one color: the waves, the wind and how the swell reaches your beach, together.",
+   "pt": "Cada hora do seu pico numa cor: as ondas, o vento e como o swell entra na sua praia, juntos."
+  },
+  "semMore": {
+   "en": "How to read it →",
+   "pt": "Como se lê →"
+  },
+  "foS1": {
+   "en": "The photo of the day",
+   "pt": "A foto do dia"
+  },
+  "foS1p": {
+   "en": "On top, the best one from each photographer in your area.",
+   "pt": "No topo, a melhor de cada fotógrafo da sua região."
+  },
+  "foS2": {
+   "en": "How the sea was",
+   "pt": "Como estava o mar"
+  },
+  "foS2p": {
+   "en": "Every album, with the waves, the wind and the tide of that time.",
+   "pt": "Cada álbum, com as ondas, o vento e a maré daquela hora."
+  },
+  "foS3": {
+   "en": "Is it you?",
+   "pt": "É você?"
+  },
+  "foS3p": {
+   "en": "If a photo may be yours, the app asks you, and you ask for it with a tap.",
+   "pt": "Se uma foto pode ser sua, o app pergunta, e você pede com um toque."
+  }
+ },
+ "fotografos": {
+  "e": {
+   "en": "For surf photographers",
+   "pt": "Para fotógrafos de surf"
+  },
+  "h1": {
+   "en": "Your photos, next to <em>every surfer's wave.</em>",
+   "pt": "Suas fotos, ao lado da <em>onda de cada surfista.</em>"
+  },
+  "lead": {
+   "en": "Surf Dawn shows your album to the people who were in the water, with the photos that fall in their waves. They ask you for them, on your WhatsApp or your Instagram.",
+   "pt": "O Surf Dawn mostra o seu álbum para quem estava na água, com as fotos que caem nas ondas de cada um. Eles pedem para você, no seu WhatsApp ou no seu Instagram."
+  },
+  "join": {
+   "en": "I want to join",
+   "pt": "Quero participar"
+  },
+  "how": {
+   "en": "How it works",
+   "pt": "Como funciona"
+  },
+  "credit": {
+   "en": "Uruguay · photo @vistaleste",
+   "pt": "Uruguai · foto @vistaleste"
+  },
+  "hE": {
+   "en": "How it works",
+   "pt": "Como funciona"
+  },
+  "hH": {
+   "en": "You upload samples. They ask you for the photo.",
+   "pt": "Você sobe amostras. Eles pedem a foto para você."
+  },
+  "k1": {
+   "en": "You export small samples with your watermark to a Google Drive folder, one album per day and spot: “2026-11-25 La Olla”.",
+   "pt": "Você exporta amostras pequenas com a sua marca para uma pasta do Google Drive, um álbum por dia e pico: «2026-11-25 La Olla»."
+  },
+  "k2": {
+   "en": "The app shows them to the surfers in that area, and marks for each one the photos that fall in their waves.",
+   "pt": "O app mostra as fotos para os surfistas daquela região e marca, para cada um, as que caem nas suas ondas."
+  },
+  "k3": {
+   "en": "The surfer taps “That's me” and messages you to ask for it. You set the price and the delivery.",
+   "pt": "O surfista toca em «Sou eu» e te escreve para pedir. O preço e a entrega são com você."
+  },
+  "k4": {
+   "en": "Every day, above the albums, goes your photo of the day. You choose it by putting DAY at the start of its name in your folder (“DAY 20261127-_FGR1300-12.jpg”); otherwise it's the middle one of your longest burst.",
+   "pt": "Todo dia, acima dos álbuns, vai a sua foto do dia. Você a escolhe pondo DIA no começo do nome dela na sua pasta («DIA 20261127-_FGR1300-12.jpg»); se não, vai a do meio da sua sequência mais longa."
+  },
+  "kNote": {
+   "en": "Surf Dawn doesn't sell photos, takes no commission and doesn't keep your originals.",
+   "pt": "O Surf Dawn não vende fotos, não cobra comissão e não guarda os seus originais."
+  },
+  "sE": {
+   "en": "To join",
+   "pt": "Para participar"
+  },
+  "sH": {
+   "en": "What you send us.",
+   "pt": "O que você nos manda."
+  },
+  "c1": {
+   "en": "Your logo <small>· square, 512 px or more</small>",
+   "pt": "O seu logo <small>· quadrado, de 512 px ou mais</small>"
+  },
+  "c2": {
+   "en": "A cover photo <small>· landscape, 1600 px or more</small>",
+   "pt": "Uma foto de apresentação <small>· horizontal, de 1600 px ou mais</small>"
+  },
+  "c3": {
+   "en": "Your name or @, your countries and your areas",
+   "pt": "O seu nome ou @, os seus países e as suas regiões"
+  },
+  "c4": {
+   "en": "Your WhatsApp or Instagram <small>· for requests</small>",
+   "pt": "O seu WhatsApp ou Instagram <small>· para os pedidos</small>"
+  },
+  "c5": {
+   "en": "The link to your samples folder on Google Drive",
+   "pt": "O link da sua pasta de amostras no Google Drive"
+  },
+  "r1": {
+   "en": "Samples only",
+   "pt": "Só amostras"
+  },
+  "r1p": {
+   "en": "Small, with your watermark across the photo. Never the originals.",
+   "pt": "Pequenas e com a sua marca atravessando a foto. Nunca os originais."
+  },
+  "r2": {
+   "en": "Your photos, your price",
+   "pt": "Suas fotos, seu preço"
+  },
+  "r2p": {
+   "en": "Requests go straight to you. Surf Dawn charges nothing.",
+   "pt": "O pedido vai direto para você. O Surf Dawn não cobra nada."
+  },
+  "r3": {
+   "en": "Minors, with permission",
+   "pt": "Menores, com permissão"
+  },
+  "r3p": {
+   "en": "Photos of minors only with their parents' permission.",
+   "pt": "Fotos de menores só com a permissão dos pais."
+  },
+  "r4": {
+   "en": "If someone asks you to take one down",
+   "pt": "Se alguém pedir para tirar"
+  },
+  "r4p": {
+   "en": "You remove it from the folder, and it stops showing in the app.",
+   "pt": "Você tira da pasta, e ela deixa de aparecer no app."
+  },
+  "write": {
+   "en": "Message us at @surfdawn.app",
+   "pt": "Escreva para @surfdawn.app"
+  },
+  "yE": {
+   "en": "Already here",
+   "pt": "Já estão"
+  },
+  "slot": {
+   "en": "Your spot here",
+   "pt": "O seu lugar aqui"
+  },
+  "slot1": {
+   "en": "Brazil · Peru · Chile",
+   "pt": "Brasil · Peru · Chile"
+  },
+  "slot2": {
+   "en": "Your beach, in any country",
+   "pt": "Sua praia, em qualquer país"
+  },
+  "lDay": {
+   "en": "How it works",
+   "pt": "Como funciona"
+  },
+  "lDoes": {
+   "en": "What it does",
+   "pt": "O que faz"
+  },
+  "lAll": {
+   "en": "Features",
+   "pt": "Funções"
+  },
+  "lFaq": {
+   "en": "Questions",
+   "pt": "Perguntas"
+  },
+  "lPhot": {
+   "en": "Photographers",
+   "pt": "Fotógrafos"
+  },
+  "lMan": {
+   "en": "Manual",
+   "pt": "Manual"
+  },
+  "install": {
+   "en": "Install for free",
+   "pt": "Instalar grátis"
+  },
+  "om": {
+   "en": "Forecasts from Open-Meteo",
+   "pt": "Previsões do Open-Meteo"
+  },
+  "sup": {
+   "en": "Support",
+   "pt": "Suporte"
+  },
+  "privL": {
+   "en": "Privacy",
+   "pt": "Privacidade"
+  },
+  "altFicha": {
+   "en": "@vistaleste's page in Surf Dawn: his photo, his logo, his Instagram and his albums",
+   "pt": "A página de @vistaleste no Surf Dawn: a foto, o logo, o Instagram e os álbuns dele"
+  },
+  "altAlb": {
+   "en": "Photos in Surf Dawn: the photo of the day on top and the day's albums, each with the photos that may be yours",
+   "pt": "Fotos no Surf Dawn: a foto do dia no topo e os álbuns do dia, cada um com as fotos que podem ser suas"
+  },
+  "fdE": {
+   "en": "The photo of the day",
+   "pt": "A foto do dia"
+  },
+  "fdH": {
+   "en": "Your best photo, on top of it all.",
+   "pt": "Sua melhor foto, lá em cima."
+  },
+  "fdP": {
+   "en": "Every day, on top of Photos, goes one photo from each photographer, full width, with your name and your logo. Everyone who surfs your area sees it, not only those who were in the water then.",
+   "pt": "Todo dia, no topo de Fotos, vai uma foto de cada fotógrafo, de ponta a ponta, com o seu nome e o seu logo. Todos que surfam na sua região a veem, não só quem estava na água naquela hora."
+  },
+  "fd1": {
+   "en": "You mark it: DIA or DAY at the start of its name in your folder (“DAY 20261127-_FGR1300-12.jpg”).",
+   "pt": "Você a marca: DIA no começo do nome dela na sua pasta («DIA 20261127-_FGR1300-12.jpg»)."
+  },
+  "fd2": {
+   "en": "If you mark none, it's the middle one of your longest burst.",
+   "pt": "Se você não marcar nenhuma, vai a do meio da sua sequência mais longa."
+  },
+  "fd3": {
+   "en": "A tap opens it, with its burst and the button to ask you for it.",
+   "pt": "Um toque a abre, com a sequência e o botão para pedir a você."
+  },
+  "altDia": {
+   "en": "@vistaleste's photo of the day open in Surf Dawn, with its burst and the button to ask for it",
+   "pt": "A foto do dia de @vistaleste aberta no Surf Dawn, com a sequência e o botão para pedir"
+  },
+  "faE": {
+   "en": "In every album",
+   "pt": "Em cada álbum"
+  },
+  "faH": {
+   "en": "The sea at that time, and “Is it you?”.",
+   "pt": "O mar daquela hora, e «É você?»."
+  },
+  "fa1": {
+   "en": "How the sea was",
+   "pt": "Como estava o mar"
+  },
+  "fa1p": {
+   "en": "On top of every album, the waves, the wind and the tide at that hour, from the app's own forecast. Below, your photos by time.",
+   "pt": "No topo de cada álbum, as ondas, o vento e a maré daquela hora, da mesma previsão do app. Embaixo, suas fotos por horário."
+  },
+  "fa2": {
+   "en": "Is it you?",
+   "pt": "É você?"
+  },
+  "fa2p": {
+   "en": "When a wave in the photo may be the viewer's, the app asks them. If they say yes, they ask you for the burst with the message already written.",
+   "pt": "Quando uma onda da foto pode ser de quem a vê, o app pergunta. Se a pessoa diz que sim, pede a sequência a você com a mensagem já escrita."
+  },
+  "altMar": {
+   "en": "An album by @vistaleste in Surf Dawn, with how the sea was and its photos by hour",
+   "pt": "Um álbum de @vistaleste no Surf Dawn, com como estava o mar e as fotos por hora"
+  },
+  "altEres": {
+   "en": "A photo with the question Is it you? in Surf Dawn",
+   "pt": "Uma foto com a pergunta É você? no Surf Dawn"
+  }
+ }
+}

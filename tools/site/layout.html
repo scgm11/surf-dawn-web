@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>$title</title>
+<meta name="description" content="$desc">
+<meta name="theme-color" content="#061317">
+<meta property="og:title" content="$ogtitle">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Surf Dawn">
+<meta property="og:url" content="https://surfdawn.app/$path">
+<meta property="og:locale" content="es_LA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:description" content="$desc">
+<meta property="og:image" content="https://surfdawn.app/$ogimage">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://surfdawn.app/$path">
+<link rel="icon" href="${root}web/icono.png">
+<link rel="apple-touch-icon" href="${root}web/apple-touch-icon.png">
+<!-- Written by tools/site_gen.py from tools/site/ (this layout, the pages, the words) and tools/como_funciona.py:
+     change those, not this file. -->
+$head
+<link rel="stylesheet" href="${root}web/site.css?v=$v">
+$css
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="$bodyclass">
+$sprite
+<nav class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="$home" data-in><img src="${root}web/icono.png" width="32" height="32" alt=""><span>Surf Dawn</span></a>
+  <div class="links">$links<a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a></div>
+  <div class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+  <a class="btn ghost small nav-man pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/></svg><span data-t="lMan">Manual</span></a>
+  <a class="btn small nav-cta" href="$install" data-in$installcur><span data-t="install">Instalar gratis</span></a>
+  <details class="menu"><summary aria-label="Menú" data-t-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <div class="panel">$menu</div>
+  </details>
+</div></nav>
+
+$body
+$dialog
+<footer>
+  <nav class="flinks" aria-label="Surf Dawn">$flinks</nav>
+  <p><span data-t="om">Pronósticos de Open-Meteo</span> · <a href="support.html#es" data-lh data-t="sup">Soporte</a> · <a href="privacy.html#es" data-lh data-t="privL">Privacidad</a> · <a href="https://www.instagram.com/surfdawn.app/" rel="noopener">Instagram</a></p>
+</footer>
+
+<script>window.PAGE = $page;</script>
+<script src="${root}web/site.js?v=$v"></script>
+$js
+</body>
+</html>
