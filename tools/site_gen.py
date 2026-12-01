@@ -40,15 +40,16 @@ LANGS = ("es", "en", "pt")
 PL = {"G": "Garmin", "A": "Apple Watch", "W": "Wear OS", "I": "iPhone", "D": "Android"}
 ORDER = "GAWID"
 PHONES = "ID"
-PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "preguntas", "instalar")
+PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "preguntas", "instalar", "contacto")
 TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple": "apple.html", "android": "android.html",
           "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "preguntas": "preguntas.html",
-          "instalar": "instalar.html"}
+          "instalar": "instalar.html", "contacto": "contacto.html"}
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
 # the bar: (page, word, Spanish); the menu on a phone adds Inicio, Fotógrafos (under Fotos) and Instalar
 NAV = [("como", "lDay", "Cómo funciona"), ("garmin", None, "Garmin"), ("apple", None, "Apple"), ("android", None, "Android"),
-       ("fotos", "lFotos", "Fotos"), ("entrenar", "lTrain", "Entrenar"), ("preguntas", "lFaq", "Preguntas")]
-FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:] + [("instalar", "lInst", "Instalar")]
+       ("fotos", "lFotos", "Fotos"), ("entrenar", "lTrain", "Entrenar"), ("preguntas", "lFaq", "Preguntas"),
+       ("contacto", "lContact", "Contacto")]
+FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:7] + [("instalar", "lInst", "Instalar")] + NAV[7:]
 
 
 def esc(s):
@@ -77,8 +78,19 @@ def links(s, cur):
             raise SystemExit("%s: no page @%s" % (cur, name))
         return 'href="%s%s" data-in' % (rel(TARGET[name], cur), frag)
     s = re.sub(r'href="@([a-z/]+)(#[\w-]+)?"', one, s)
+    s = manual_tab(s)
     # Support, Privacy and the testers' page take the language after the #
     return re.sub(r'(href="(?:\.\./)?(?:support|privacy|testers)\.html#es")(?! data-lh)', r"\1 data-lh", s)
+
+
+def manual_tab(s):
+    """the manual (its PDFs) opens in a tab of its own, wherever a link leads to it"""
+    def one(m):
+        tag = m.group(0)
+        if "target=" in tag:
+            return tag
+        return tag[:-1] + ' target="_blank"' + ("" if "rel=" in tag else ' rel="noopener"') + ">"
+    return re.sub(r'<a\b[^>]*href="https://scgm11\.github\.io/surf-dawn-data/manual/[^"]*"[^>]*>', one, s)
 
 
 def svg(path, cls="ic"):

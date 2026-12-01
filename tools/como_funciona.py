@@ -299,7 +299,8 @@ MOMENTS = [
      spot("GAW", ("Dónde entraste", "El pin marca la orilla de la que saliste."), ("Where you went in", "The pin marks the shore you left from."), ("Onde você entrou", "O pino marca a beira de onde você saiu.")),
     ]},
    {"id": "avisos", "name": T("Los avisos", "The alerts", "Os alertas"),
-    "devices": [("A", "web/aw-avisos-{l}.webp", AW, AWH, [(50, 30), (24, 46), (22, 75)]),
+    "devices": [("G", "web/g-avisos-{l}.webp", GW, GH, [(40, 31), (25, 46), (27, 62)]),
+                ("A", "web/aw-avisos-{l}.webp", AW, AWH, [(50, 30), (24, 46), (22, 75)]),
                 ("W", "web/wear-avisos-{l}.webp", WR, WR, [(50, 26), (30, 46), (25, 64)])],
     "spots": [
      spot("GAW", ("Vibra y te lo dice", "Una vibración larga y un cartel. La sesión sigue grabando."), ("It buzzes and tells you", "A long buzz and a banner. The session keeps recording."), ("Vibra e te diz", "Uma vibração longa e um aviso. A sessão continua gravando.")),

@@ -2,7 +2,7 @@
 
 La web de **Surf Dawn** en [surfdawn.app](https://surfdawn.app/), en páginas cortas, cada una con un tema: Inicio
 (`index.html`), Cómo funciona (`como-funciona/`: un día de surf en siete momentos, cada uno su página), Garmin,
-Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas e Instalar, más Soporte, Privacidad y la página de testers
+Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas, Instalar y Contacto, más Soporte, Privacidad y la página de testers
 de Android. Cada página, en español, inglés y portugués (`?lang=en`; Soporte, Privacidad, testers y las direcciones
 viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web en un minuto.
 
@@ -35,8 +35,13 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   Garmin del simulador de Connect IQ (`tools/demo.py`, las esferas con `tools/preview.py`), el iPhone y el Apple Watch
   de los simuladores de Xcode (`-screenshots -demo`, `-escenario el-emir`), Android y Wear OS de los emuladores; las
   de Fotos, del álbum de verdad de @vistaleste (la app sin demo), salvo «¿Eres tú?», que solo muestra el demo. Lo que
-  todavía no está en las tiendas se marca «Muy pronto». Los campos de datos, Anillos y las fotos salen de
-  `tools/web_images.py` (`python3 tools/web_images.py ../surf-dawn-web/web …`).
+  todavía no está en las tiendas se marca «Muy pronto». Los avisos de Sesión en el agua, los campos de datos (Marea,
+  Olas y viento, Agua) y Anillos también son del simulador de Connect IQ, con compilaciones temporales en una copia
+  (los avisos uno por uno; los campos en EL EMIR, con la posición dada; Anillos con un día de actividad escrito), en
+  los tres idiomas. Solo las fotos salen de `tools/web_images.py` (`python3 tools/web_images.py ../surf-dawn-web/web …`).
+- **Contacto** (`contacto.html`): el mail `surfdawnapp@gmail.com` y el chat de Instagram (`ig.me/m/surfdawn.app`);
+  Soporte sigue siendo el lugar para los errores (los issues de GitHub). Los enlaces al manual (PDF) abren en otra
+  pestaña: el generador les pone `target="_blank"` solo (Soporte, a mano).
 - Lo que todavía no está en las tiendas va con la píldora naranja «Muy pronto» (`.soon`, la palabra `soon`): se
   saca cuando sale la versión (en las páginas, en su fuente de `tools/site/pages/`; en Cómo funciona,
   `soon=True` en `tools/como_funciona.py`), y se vuelve a correr el generador.

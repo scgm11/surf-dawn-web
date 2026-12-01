@@ -1103,6 +1103,46 @@
   "foS3p": {
    "en": "If a photo may be yours, the app asks you, and you ask for it with a tap.",
    "pt": "Se uma foto pode ser sua, o app pergunta, e você pede com um toque."
+  },
+  "lContact": {
+   "en": "Contact",
+   "pt": "Contato"
+  },
+  "ctE": {
+   "en": "Contact",
+   "pt": "Contato"
+  },
+  "ctH": {
+   "en": "Write to us.",
+   "pt": "Escreva para nós."
+  },
+  "ctLead": {
+   "en": "A question, an idea or something that doesn't work? Email us or send us a message on Instagram.",
+   "pt": "Uma pergunta, uma ideia ou algo que não funciona? Mande um e-mail ou uma mensagem pelo Instagram."
+  },
+  "ctMail": {
+   "en": "By email",
+   "pt": "Por e-mail"
+  },
+  "ctMailBtn": {
+   "en": "Write an email",
+   "pt": "Escrever um e-mail"
+  },
+  "ctIg": {
+   "en": "On Instagram",
+   "pt": "Pelo Instagram"
+  },
+  "ctIgBtn": {
+   "en": "Send a message",
+   "pt": "Mandar uma mensagem"
+  },
+  "ctSup": {
+   "en": "Something wrong in the app, or your spot missing?",
+   "pt": "Algo errado no app ou falta o seu pico?"
+  },
+  "ctPhot": {
+   "en": "Do you shoot surf photos?",
+   "pt": "Você fotografa surf?"
   }
  },
  "fotografos": {

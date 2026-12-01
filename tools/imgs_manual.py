@@ -12,8 +12,7 @@ PNG 400 px tall, the iPhone's and Android's JPEG 900 px tall, Wear OS's PNG.
 The Fotos screens are the real ones of @vistaleste (the app without -demo: his Drive folder), not the demo's drawn
 photos, except «¿Eres tú?», which only the demo can show (a drawn photo, no photographer's name in sight).
 
-The data fields' and Anillos' pictures (g-marea, g-olas, g-agua, g-anillos) and the photos still come from
-tools/web_images.py itself. Nothing is written in the apps' repo."""
+The photos still come from tools/web_images.py itself. Nothing is written in the apps' repo."""
 import os
 import sys
 
@@ -35,8 +34,11 @@ SCREENS = os.path.join(REPO, "docs", "screens")
 # web name: the screen's file (without its extension)
 GARMIN = {"g-esfera": "esfera", "g-esfera-digital": "esfera_digital", "g-pronostico": "pronostico", "g-hoy": "hoy",
           "g-aviso": "aviso_dia", "g-inicio": "inicio", "g-sesion": "sesion_auto",
-          "g-ola": "ola", "g-takeoff": "takeoff", "g-calificar": "calificar", "g-resumen": "resumen_auto",
+          "g-ola": "ola", "g-takeoff": "takeoff", "g-avisos": "aviso_luz", "g-calificar": "calificar", "g-resumen": "resumen_auto",
           "g-historial": "historial", "g-pre": "rutina_pre", "g-apnea": "apnea_resultado"}
+# the data fields and the Anillos face, a little smaller on the page (radius 110), from the simulator too: the fields at a
+# spot with the activity's position given (a temporary build), Anillos with a day of activity typed in
+GARMIN_SMALL = {"g-marea": "marea", "g-olas": "olas_viento", "g-agua": "agua", "g-anillos": "anillos"}
 APPLE_WATCH = {"aw-pronostico": "pronostico", "aw-hoy": "hoy", "aw-sesion": "agua", "aw-post": "entrenar-post-lado",
                "aw-aviso": "aviso", "aw-inicio": "sesion", "aw-resumen": "resumen", "aw-ola": "ola", "aw-takeoff": "takeoff",
                "aw-avisos": "aviso-agua", "aw-calificar": "calificar", "aw-historial": "historial", "aw-esfera": "esfera"}
@@ -107,6 +109,7 @@ def main():
                     continue
                 WI.save(draw(p), out, "%s-%s" % (name, lang), **kw)
         each(GARMIN, "garmin", ".png", lambda p: WI.trim(WI.SI.garmin_watch(Image.open(p), 130)))
+        each(GARMIN_SMALL, "garmin", ".png", lambda p: WI.trim(WI.SI.garmin_watch(Image.open(p), 110)))
         each(APPLE_WATCH, "apple-watch", ".png", lambda p: WI.trim(WI.SC.watch_shot(p)), width=360)
         each(IPHONE, "iphone", ".jpg", WI.SC.phone_shot, width=440, quality=82)
         each(ANDROID, "android", ".jpg", android_phone, width=440, quality=82)
