@@ -65,7 +65,8 @@
     "Morning alert with the best spot of the day",
     "Wave counter and surf session tracking on the watch",
     "Pre-surf, post-surf and breath-hold training",
-    "Over 2,500 surf spots in 63 countries"
+    "Over 2,500 surf spots in 63 countries",
+    "The photos of your waves, from the surf photographers at your beach"
    ],
    "downloadUrl": [
     "https://apps.apple.com/app/id6829862130",
@@ -312,6 +313,9 @@
   .keys li.on { background: rgba(61, 214, 208, .08); }
   .soon { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 600 1rem var(--head);
     background: rgba(255, 146, 64, .14); color: var(--orange); border: 1px solid rgba(255, 146, 64, .32); }
+  /* what is out of the stores yet (in TestFlight, coming with the next versions): a line with the orange pill, under what is out */
+  .next { display: flex; gap: 10px; align-items: baseline; margin-top: 16px; color: var(--label); font-size: .97rem; text-wrap: pretty; }
+  .next .soon { flex: none; padding: 2px 9px; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
   .trio { display: grid; gap: 16px; margin-top: 18px; }
   @media (min-width: 760px) { .trio { grid-template-columns: repeat(2, 1fr); } }
@@ -538,7 +542,7 @@
 
 <nav class="bar" id="bar"><div class="wrap">
   <a class="brand" href="#"><img src="web/icono.png" width="32" height="32" alt=""><span>Surf Dawn</span></a>
-  <div class="links"><a href="#dia" data-t="lDay">Cómo funciona</a><a href="#funciones" data-t="lDoes">Qué hace</a><a href="#entrenar" data-t="t4">Entrenar</a><a href="#garmin">Garmin</a><a href="#apple">Apple</a><a href="#android">Android</a><a href="#preguntas" data-t="lFaq">Preguntas</a><a href="fotografos.html#es" data-t="lPhot">Fotógrafos</a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a></div>
+  <div class="links"><a href="#dia" data-t="lDay">Cómo funciona</a><a href="funciones.html#es" data-t="lDoes">Qué hace</a><a href="#entrenar" data-t="t4">Entrenar</a><a href="#garmin">Garmin</a><a href="#apple">Apple</a><a href="#android">Android</a><a href="#preguntas" data-t="lFaq">Preguntas</a><a href="fotografos.html#es" data-t="lPhot">Fotógrafos</a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a></div>
   <div class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
   <a class="btn ghost small nav-man pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/></svg><span data-t="lMan">Manual</span></a>
   <a class="btn small nav-cta" href="#instalar" data-t="install">Instalar gratis</a>
@@ -593,7 +597,7 @@
     </div>
     <div class="flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-t="linkAll">Las sesiones y Entrenar van al teléfono; tu nivel y tus tablas, al reloj.</span></div>
     <div class="tier phones">
-      <a class="node hub" href="#apple"><img data-img="web/iphone-pronostico-{l}.webp" src="web/iphone-pronostico-es.webp" width="440" height="930" alt="Pronóstico de surf de los picos cercanos en Surf Dawn para iPhone" loading="lazy"><h3>iPhone</h3><p data-t="nodeI">La semana de tus picos y todas tus sesiones, de cualquier reloj</p></a>
+      <a class="node hub" href="#apple"><img data-img="web/iphone-pronostico-{l}.webp" src="web/iphone-pronostico-es.webp" width="440" height="930" alt="Pronóstico de surf de los picos cercanos en Surf Dawn para iPhone" loading="lazy"><h3>iPhone</h3><p data-t="nodeI">La semana de tus picos, todas tus sesiones de cualquier reloj y las fotos de tus olas</p></a>
       <a class="node hub" href="#android"><img class="cutp" data-img="web/android-pronostico-{l}.webp" src="web/android-pronostico-es.webp" width="440" height="741" alt="Pronóstico de surf de los picos cercanos en Surf Dawn para Android" loading="lazy"><h3>Android<span class="beta">Beta</span></h3><p data-t="nodeD">Lo mismo que en el iPhone, con tu Wear OS o tu Garmin</p></a>
     </div>
   </div>
@@ -619,7 +623,7 @@
     <article class="step"><span class="time"><b>5</b>09:00</span><div class="pic"><img data-img="web/g-resumen.webp" data-g="web/g-resumen.webp" data-a="web/aw-resumen-{l}.webp" data-w="web/wear-olas-{l}.webp" src="web/g-resumen.webp" alt="Resumen de una sesión de surf en un Garmin" loading="lazy"></div>
       <h3 data-t="s5h">Sales con tus números</h3><p data-t="s5p">Cuántas olas, la mejor, la velocidad máxima. Todo queda en Garmin Connect, en Salud o en Health Connect.</p></article>
     <article class="step"><span class="time"><b>6</b><span data-t="s6t">En casa</span></span><div class="pic"><img data-img="web/iphone-sesion-{l}.webp" data-g="web/iphone-sesion-{l}.webp" data-a="web/iphone-sesion-{l}.webp" data-w="web/android-sesion-{l}.webp" data-cw="cutp" src="web/iphone-sesion-es.webp" alt="Una sesión de surf con cada ola en el mapa, en el iPhone" loading="lazy"></div>
-      <h3 data-t="s6h">Tus olas, en el mapa</h3><p data-t="s6p">En el teléfono, cada ola sobre el satélite, dónde remaste y las fotos de ese día.</p></article>
+      <h3 data-t="s6h">Tus olas, en el mapa</h3><p data-t="s6p">En el teléfono, cada ola sobre el satélite, dónde remaste y las fotos de tus olas: las de tu carrete y las del fotógrafo de la playa.</p></article>
   </div>
   <p class="swipe" data-t="swipe">Desliza para ver el día →</p>
 </section>
@@ -648,14 +652,14 @@
       <div class="legend" style="margin-top:22px">
         <div><i style="background:var(--green)"></i><div><b data-t="lg1">Verde: da</b><p data-t="lg1p">Tres estrellas o más: olas con energía y el viento a favor.</p></div></div>
         <div><i style="background:var(--yellow)"></i><div><b data-t="lg2">Amarillo: más o menos</b><p data-t="lg2p">Dos estrellas: se puede surfear, pero algo no acompaña.</p></div></div>
-        <div><i style="background:var(--red)"></i><div><b data-t="lg3">Rojo: no da</b><p data-t="lg3p">Menos de dos estrellas: muy pequeño, muy picado o el viento del mar.</p></div></div>
+        <div><i style="background:var(--red)"></i><div><b data-t="lg3">Rojo: no da</b><p data-t="lg3p">Menos de dos estrellas: poco mar, mucho viento o el swell no le entra a tu playa.</p></div></div>
       </div>
       <p class="scale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span data-h="scale"><b>Cada zona, su escala.</b> Lo grande depende de dónde surfeas: 2 m es un día enorme en Uruguay y uno normal en Nazaré. Por eso el verde de tu pico sale de un año de olas en tu zona.</span></p>
     </div>
   </div>
   <div class="ask">
     <h3 data-t="askH">Cómo se lee: tres preguntas</h3>
-    <p data-t="askLead">Todas las pantallas contestan lo mismo y en el mismo orden, cada pregunta con sus propios colores. Así un color nunca quiere decir dos cosas.</p>
+    <p data-t="askLead">Todas las pantallas contestan lo mismo y en el mismo orden, cada pregunta con sus propios colores. Así un color nunca quiere decir dos cosas. En la app del teléfono, Perfil trae la guía completa para leer el pronóstico y sus colores.</p>
     <div class="asks">
       <article>
         <div class="q"><span>1</span><b data-t="ask1">¿Da?</b></div>
@@ -706,6 +710,7 @@
   <span class="eyebrow" data-t="fE">Qué hace</span>
   <h2 id="f-h" data-t="fH">Lo mismo en cada reloj. Y todo junto en el teléfono.</h2>
   <p class="lead" data-t="fLead">Pronóstico para saber cuándo entrar, Sesión para contar tus olas y el teléfono para volver a verlas. En Garmin, Apple Watch y Wear OS; en iPhone y Android.</p>
+  <div class="actions"><a class="btn ghost small" href="funciones.html#es"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span data-t="allF">Todas las funciones, una por una</span></a></div>
 
   <article class="feature">
     <div class="shot tri">
@@ -744,6 +749,7 @@
         <li data-t="f3d">La última ola: cuánto duró, a qué velocidad y cuántos metros</li>
         <li data-t="f3e">Tu pulso</li>
       </ol>
+      <p class="next"><span class="soon" data-t="soon">Muy pronto</span><span data-t="nGoals">Objetivos para tu sesión (olas, tiempo en el agua, la ola más larga, metros surfeados y remada), con un aviso en el agua cuando cumples cada uno.</span></p>
     </div>
   </article>
 
@@ -771,7 +777,7 @@
   <article class="feature flip">
     <div class="shot duo">
       <figure><div class="spots" data-k="f4"><img data-img="web/iphone-sesion-{l}.webp" src="web/iphone-sesion-es.webp" width="440" height="930" alt="Una sesión de surf con cada ola en el mapa, en el iPhone" loading="lazy">
-        <span class="dot" style="left:38%;top:42%">1</span><span class="dot" style="left:56%;top:33%">2</span><span class="dot" style="left:15%;top:66%">3</span><span class="dot" style="left:52%;top:82%">4</span><span class="dot" style="left:24%;top:22%">5</span></div><figcaption><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10.6 5.4h2.8"/></svg>iPhone</figcaption></figure>
+        <span class="dot" style="left:40%;top:40%">1</span><span class="dot" style="left:52%;top:32%">2</span><span class="dot" style="left:50%;top:53%">3</span><span class="dot" style="left:44%;top:62%">4</span><span class="dot" style="left:11%;top:71%">5</span><span class="dot" style="left:11%;top:78%">6</span><span class="dot" style="left:20%;top:24%">7</span></div><figcaption><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10.6 5.4h2.8"/></svg>iPhone</figcaption></figure>
       <figure><img class="cutp" data-img="web/android-sesion-{l}.webp" src="web/android-sesion-es.webp" width="440" height="741" alt="Una sesión de surf con cada ola en el mapa, en Android" loading="lazy"><figcaption><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 18.5a9.5 9.5 0 0 1 19 0z"/><path d="M7.8 10.4 5.9 6.6M16.2 10.4l1.9-3.8"/><circle cx="8.6" cy="14.8" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.4" cy="14.8" r="1.25" fill="currentColor" stroke="none"/></svg>Android</figcaption></figure>
     </div>
     <div>
@@ -780,17 +786,20 @@
       <p class="pitch" data-t="pPhone">El teléfono junta las sesiones de cualquier reloj y las muestra ola por ola.</p>
       <ol class="keys" data-k="f4">
         <li data-t="f4a">Cada ola sobre el satélite, con su número</li>
-        <li data-t="f4b">Dónde remaste: más naranja, más tiempo</li>
-        <li data-t="f4c">Repasa la sesión en el orden en que vinieron</li>
-        <li data-t="f4d">Cada ola con su duración, su largo y su velocidad</li>
-        <li data-t="f4e">Tus estrellas y etiquetas</li>
+        <li data-t="f4b">Dónde remaste, en un mapa de calor: de poco a mucho</li>
+        <li data-t="f4c">Las agarradas, la velocidad máxima y la mejor ola</li>
+        <li data-t="f4d">Tu tiempo surfeando, remando y esperando</li>
+        <li data-t="f4e">Tus olas una por una, para repasarlas en el orden en que vinieron</li>
+        <li data-t="f4f">Ritmo y lo mejor: cada cuánto agarraste una y tus marcas de la sesión</li>
+        <li data-t="f4g">Tus estrellas y etiquetas</li>
       </ol>
       <div class="tiles">
         <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><b data-t="t1">La semana y el mapa</b><p data-t="t1p">Cada pico, siete días, y otros para descubrir</p></div>
-        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg><b data-t="t2">Las fotos de ese día</b><p data-t="t2p">Las de tu carrete, junto a sus olas</p></div>
-        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><b data-t="t3">Tus números</b><p data-t="t3p">Y cuándo surfeas mejor</p></div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg><b data-t="t2">Las fotos de tus olas</b><p data-t="t2p">Las de tu carrete y las del fotógrafo de la playa</p></div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><b data-t="t3">Tus números y récords</b><p data-t="t3p">Cuándo surfeas mejor y tus mejores marcas</p></div>
         <a class="tile" href="#entrenar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg><b data-t="t4">Entrenar</b><p data-t="t4p">Rutinas antes y después del agua, y apnea</p></a>
       </div>
+      <p class="next"><span class="soon" data-t="soon">Muy pronto</span><span data-t="nPhone">Tus picos en un mapa del mundo que acercas y alejas, tu racha de semanas seguidas, el festejo cuando bates un récord y Tu año en el agua, del 15 de diciembre al 15 de enero.</span></p>
     </div>
   </article>
 </section>
@@ -800,7 +809,7 @@
     <div>
       <span class="eyebrow"><span data-t="foE">Fotos</span><span class="new" data-t="foNew">Nuevo</span></span>
       <h2 id="fo-h" data-t="foH">Tu ola, en foto.</h2>
-      <p class="pitch" data-t="foP">Los fotógrafos de tu playa suben el álbum del día, y en tu sesión aparecen las fotos que caen en tus olas. Se las pides a ellos.</p>
+      <p class="pitch" data-t="foP">Los fotógrafos de tu playa suben el álbum del día, y en tu sesión aparecen las fotos que caen en tus olas. Arriba, la foto del día de cada uno; en cada álbum, cómo estaba el mar. ¿Entraste sin reloj? Anotas tu sesión y ves las fotos de tu horario. Las pides directo al fotógrafo.</p>
       <div class="actions"><a class="btn" href="#instalar" data-t="foCta">Descarga la app</a><a class="btn ghost small" href="fotografos.html#es" data-t="foJoin">¿Sacas fotos? Súmate →</a></div>
     </div>
     <div class="photo" style="background-image:url('web/foto-tubo.jpg')" role="img" aria-label="Una ola rompiendo en Uruguay, foto de @vistaleste" data-t-label="foAlt"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span data-t="credit">Uruguay · foto @vistaleste</span></span></div>
@@ -872,6 +881,7 @@
         <li data-t="f1d">El agua y el aire</li>
         <li data-t="f1e">El pico más cercano, elegido solo</li>
       </ol>
+      <p class="next"><span class="soon" data-t="soon">Muy pronto</span><span data-t="nFace">En la digital, la marea como un medidor que sube y baja, y los dos puntos de la hora en turquesa o naranja.</span></p>
       <div class="actions"><a class="btn" href="https://apps.garmin.com/apps/ae5d2deb-d3cd-4cac-9164-cecf6d3ec100"><span data-t="store">Instalar en Connect IQ</span></a></div>
     </div>
   </article>
@@ -928,7 +938,7 @@
     <div>
       <span class="kind">iPhone</span>
       <h3 data-t="iPhoneH">La semana, el mapa y tus números.</h3>
-      <p class="pitch" data-t="iPhoneP">El pronóstico de siete días de cada pico, el mapa para descubrir otros, tus sesiones de cualquier reloj y Entrenar con voz. Todo queda en tu iPhone y en tu iCloud.</p>
+      <p class="pitch" data-t="iPhoneP">El pronóstico de siete días de cada pico, el mapa para descubrir otros, tus sesiones de cualquier reloj, las fotos de tus olas y Entrenar con voz. Todo queda en tu iPhone y en tu iCloud.</p>
       <div class="actions"><a class="badge" href="https://apps.apple.com/app/apple-store/id6829862130?pt=118548910&amp;ct=web&amp;mt=8"><img data-img="web/app-store-{l}.svg" src="web/app-store-es.svg" width="162" height="54" alt=""><span class="sr" data-t="aStore">Descárgalo en el App Store</span></a></div>
     </div>
   </article>
@@ -942,7 +952,8 @@
     <div>
       <span class="kind">Apple Watch</span>
       <h3 data-t="pWatchH">Todo en la muñeca.</h3>
-      <p class="pitch" data-t="pWatch">Pronóstico, Hoy y el aviso de la mañana, con complicaciones y el Smart Stack. Sesión cuenta tus olas y la guarda en Salud. Y Entrenar, sin el teléfono.</p>
+      <p class="pitch" data-t="pWatch">Pronóstico, Hoy y el aviso de la mañana, con complicaciones y el Smart Stack. Sesión cuenta tus olas y la guarda en Salud (en los Ultra, con el agua que mide el reloj). Y Entrenar, sin el teléfono.</p>
+      <p class="next"><span class="soon" data-t="soon">Muy pronto</span><span data-t="nAw">Complicaciones como la esfera de Garmin (la marea con su curva, las olas, el viento y el agua) y una esfera de Apple ya armada con ellas: en el iPhone, Agregar esfera la suma al reloj con un toque.</span></p>
       <div class="actions"><a class="badge" href="https://apps.apple.com/app/apple-store/id6829862130?pt=118548910&amp;ct=web&amp;mt=8"><img data-img="web/app-store-{l}.svg" src="web/app-store-es.svg" width="162" height="54" alt=""><span class="sr" data-t="aStore">Descárgalo en el App Store</span></a></div>
     </div>
   </article>
@@ -960,7 +971,7 @@
     <div>
       <span class="kind">Android</span>
       <h3 data-t="andPhoneH">Tu semana y tus sesiones.</h3>
-      <p class="pitch" data-t="andPhone">El pronóstico de la semana de tus picos, tus sesiones ola por ola sobre el satélite, Entrenar y tus números. Junta las sesiones del reloj con Wear OS y las de tu Garmin.</p>
+      <p class="pitch" data-t="andPhone">El pronóstico de la semana de tus picos, tus sesiones ola por ola sobre el satélite, las fotos de tus olas, Entrenar y tus números. Junta las sesiones del reloj con Wear OS y las de tu Garmin.</p>
       <div class="actions"><a class="btn" href="testers.html#es"><span data-t="andCta">Súmate a la beta</span></a></div>
     </div>
   </article>
@@ -975,6 +986,7 @@
       <span class="kind">Wear OS</span>
       <h3 data-t="andWatchH">En tu reloj redondo.</h3>
       <p class="pitch" data-t="andWatch">Pronóstico, Hoy y el aviso de la mañana, con Tiles y complicaciones. Sesión cuenta tus olas, y Entrenar va sin el teléfono.</p>
+      <p class="next"><span class="soon" data-t="soon">Muy pronto</span><span data-t="nWear">La esfera Surf Dawn, con agujas o digital, como la de Garmin (con Wear OS 6).</span></p>
       <div class="actions"><a class="btn" href="testers.html#es"><span data-t="andCta">Súmate a la beta</span></a></div>
     </div>
   </article>
@@ -993,9 +1005,9 @@
     <details><summary data-t="q1">¿Cuánto cuesta?</summary><p data-t="a1">Nada. Todas las apps son gratis, sin publicidad y sin cuentas, en memoria de Gonzalo Moratorio.</p></details>
     <details><summary data-t="q2">¿Qué reloj necesito?</summary><p data-t="a2">Un Garmin redondo de 5 botones (fēnix, epix, Forerunner y otros) para la esfera, Pronóstico y Sesión; Anillos y los campos de datos andan en casi 100 relojes Garmin. O un Apple Watch con watchOS 10 y un iPhone con iOS 17. O un reloj con Wear OS 4 y un Android 9, en beta. Y sin reloj, la app del teléfono sirve sola.</p></details>
     <details><summary data-t="q7">¿Me sirve con Android?</summary><p data-h="a7">Con un Garmin, sí: las apps del reloj andan con Android o con iPhone, porque hablan con la app Garmin Connect del teléfono. Y la app de Android y la del reloj con Wear OS ya están en prueba, antes de salir en Google Play: <a href="testers.html#es">súmate a los primeros</a>.</p></details>
-    <details><summary data-t="q8">¿Tengo que cambiar mi esfera?</summary><p data-t="a8">No. Pronóstico y Sesión se abren desde cualquier esfera, y el glance de Pronóstico te deja a la vista el mejor pico del día. Además, Pronóstico pone tres complicaciones de tu pico (las mejores horas, las olas y el viento de ahora) y Sesión dos (tu última sesión y tu mejor ventana) en Face It y en las esferas de Connect IQ que las aceptan; las esferas de Garmin no muestran complicaciones de otras apps.</p></details>
+    <details><summary data-t="q8">¿Tengo que cambiar mi esfera?</summary><p data-t="a8">No. Pronóstico y Sesión se abren desde cualquier esfera, y el glance de Pronóstico te deja a la vista el mejor pico del día. Además, Pronóstico pone tres complicaciones de tu pico (las mejores horas, las olas y el viento de ahora) y Sesión dos (tu última sesión y tu mejor ventana; muy pronto, también el agua y la próxima marea) en Face It y en las esferas de Connect IQ que las aceptan; las esferas de Garmin no muestran complicaciones de otras apps.</p></details>
     <details><summary data-t="q9">¿Hay un manual?</summary><p><span data-t="a9">Sí, en PDF: cómo se instala y cómo se usa cada app, en Garmin, el Apple Watch, el iPhone, Wear OS y Android. La primera página te dice por dónde empezar según lo que tengas.</span> <a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="mBtn">El manual en PDF</a></p></details>
-    <details><summary data-t="q3">¿Funciona en mi playa?</summary><p data-t="a3">Hay más de 2.500 picos en 63 países, y la app elige sola el más cercano. Si falta el tuyo, avísanos desde Soporte y lo sumamos.</p></details>
+    <details><summary data-t="q3">¿Funciona en mi playa?</summary><p data-t="a3">Hay más de 2.500 picos en 63 países, y la app elige sola el más cercano, también cuando viajas. Si falta el tuyo, avísanos desde Soporte y lo sumamos.</p></details>
     <details><summary data-t="q4">¿De dónde salen los datos?</summary><p data-t="a4">Las olas, el viento y el tiempo vienen de Open-Meteo, con los modelos de olas que mejor andan en cada zona; las mareas, de las tablas de cada puerto.</p></details>
     <details><summary data-t="q5">¿Necesito el teléfono en el agua?</summary><p data-t="a5">No. El reloj baja el pronóstico antes, y en el agua funciona solo: Sesión graba con el GPS del reloj.</p></details>
     <details><summary data-t="q6">¿Qué pasa con mis datos?</summary><p><span data-t="a6">Quedan en tu reloj, en tu teléfono y en tu propia nube (iCloud o la copia de tu cuenta de Google). No tenemos servidores ni cuentas.</span> <a id="priv2" href="privacy.html#es" data-t="privL">Privacidad</a></p></details>
@@ -1053,7 +1065,10 @@
   </div>
 </section>
 
-<!-- hidden since 21/11/2026: App Review rejected the iPhone app (guideline 3.1.1) while its tips are not submitted; show it again when the three In-App Purchases are approved -->
+<!-- hidden since 21/11/2026: App Review rejected the iPhone app (guideline 3.1.1) while its tips are not submitted. The apps show
+     the tips again since 30/11/2026 (TestFlight 0.9.31 on; Android after 0.2.11): show this when the next iPhone and Android
+     versions are out, with the three In-App Purchases approved together with the iPhone's -->
+
 <section class="apoyo" id="apoyar" aria-labelledby="ap-h" hidden>
   <span class="eyebrow" data-t="apE">Apoya a Surf Dawn</span>
   <h2 id="ap-h" data-t="apH">¿Te sirve? Invita un café.</h2>
@@ -1063,7 +1078,7 @@
     <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h10v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M16 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M6 9a3 3 0 0 1 2.2-4.9a3.6 3.6 0 0 1 6.3.4A2.6 2.6 0 0 1 16 9"/><path d="M10 13v5M13 13v5"/></svg><b data-t="tipB">Una cerveza</b><span data-t="pr2">US$ 5,99</span></div>
     <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21L3.5 6.5c5.4-2.7 11.6-2.7 17 0z"/><path d="M5.3 9.6c4.3-1.9 9.1-1.9 13.4 0"/><path d="M10.5 12.5v.01M13.5 15.5v.01M12.8 11.2v.01"/></svg><b data-t="tipP">Una pizza</b><span data-t="pr3">US$ 9,99</span></div>
   </div>
-  <p class="note" data-t="apNote">Se invita desde la app del teléfono, en Perfil → Apoya a Surf Dawn, con tu cuenta del App Store o de Google Play y el precio en tu moneda. En Android ya está, con la beta; en el iPhone, muy pronto.</p>
+  <p class="note" data-t="apNote">Se invita desde la app del teléfono, en Perfil → Apoya a Surf Dawn, con tu cuenta del App Store o de Google Play y el precio en tu moneda.</p>
 </section>
 
 </div>
@@ -1092,7 +1107,7 @@
 </dialog>
 
 <footer>
-  <span data-t="om">Pronósticos de Open-Meteo</span> · <a id="sup2" href="support.html#es" data-t="sup">Soporte</a> · <a id="priv" href="privacy.html#es" data-t="privL">Privacidad</a> · <a href="https://www.instagram.com/surfdawn.app/" rel="noopener">Instagram</a>
+  <span data-t="om">Pronósticos de Open-Meteo</span> · <a href="funciones.html#es" data-t="lAll">Funciones</a> · <a id="sup2" href="support.html#es" data-t="sup">Soporte</a> · <a id="priv" href="privacy.html#es" data-t="privL">Privacidad</a> · <a href="https://www.instagram.com/surfdawn.app/" rel="noopener">Instagram</a>
   <p class="tm"><span data-t="andTm">Android es una marca de Google LLC.</span> The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">Creative Commons 3.0 Attribution License</a>.</p>
 </footer>
 
@@ -1100,9 +1115,14 @@
 const T = {
   en: {
     foAlt: "A wave breaking in Uruguay, photo by @vistaleste", foE: "Photos", foNew: "New", foH: "Your wave, in a photo.", foCta: "Get the app", foJoin: "Shoot surf? Join in →",
-    foP: "The photographers at your beach upload the day's album, and the photos that fall in your waves show up in your session. You ask them for the ones you want.",
+    foP: "The photographers at your beach upload the day's album, and the photos that fall in your waves show up in your session. On top, each one's photo of the day; in every album, how the sea was. Went in without a watch? Log your session and see the photos from your time in the water. You ask the photographer for them directly.",
     lPhot: "Photographers", lDay: "How it works", lFaq: "Questions", lMan: "Manual", install: "Install for free", how: "See how it works", vid: "Watch the film", vShort: "Watch it in 18 seconds", vDay: "Watch the whole day in 2 minutes", close: "Close",
-    lDoes: "What it does",
+    lDoes: "What it does", lAll: "Features", allF: "Every feature, one by one",
+    nGoals: "Goals for your session (waves, time in the water, the longest wave, meters surfed and paddling), with an alert in the water as you meet each one.",
+    nPhone: "Your spots on a world map you can zoom in and out, your streak of weeks in a row, a celebration when you beat a record, and Your year in the water, from December 15 to January 15.",
+    nFace: "On the digital face, the tide as a gauge that rises and falls, and the time's colon in teal or orange.",
+    nAw: "Complications like the Garmin face (the tide with its curve, the waves, the wind and the water) and an Apple watch face already set up with them: on the iPhone, Add watch face puts it on the watch with one tap.",
+    nWear: "The Surf Dawn watch face, analog or digital, like the Garmin one (with Wear OS 6).",
     platsL: "On your watch and on your phone:",
     ecoLead: "Each watch works on its own in the water, and with the phone it all comes together. The same forecast and the same Session on all of them, and free on every one.",
     nodeW: "Forecast, Session and Train, with Tiles and complications",
@@ -1121,7 +1141,7 @@ const T = {
     dFcst: "The day hour by hour in green, yellow or red, Today with the nearby spots, and the morning alert.",
     dSess: "Counts your waves by itself, takes you back to the take-off and brings Train along.",
     iPhoneH: "The week, the map and your numbers.",
-    iPhoneP: "Seven days of forecast for each spot, the map to discover others, your sessions from any watch and Train with voice. It all stays on your iPhone and in your iCloud.",
+    iPhoneP: "Seven days of forecast for each spot, the map to discover others, your sessions from any watch, the photos of your waves and Train with voice. It all stays on your iPhone and in your iCloud.",
     andFree: "Free · In closed testing",
     gpTop: "Android and Wear OS",
     apE: "Support Surf Dawn",
@@ -1133,8 +1153,8 @@ const T = {
     pr1: "US$ 2.99",
     pr2: "US$ 5.99",
     pr3: "US$ 9.99",
-    apNote: "You do it from the phone app, in Profile → Support Surf Dawn, with your App Store or Google Play account and the price in your currency. On Android it's already there, with the beta; on the iPhone, very soon.",
-    andH: "On Android too.", andLead: "The same app on your Android phone and on your Wear OS watch. It's in testing before it reaches Google Play, and you can already use it.", andPhoneH: "Your week and your sessions.", andPhone: "The week's forecast for your spots, your sessions wave by wave over the satellite view, Train and your numbers. It gathers the sessions from your Wear OS watch and from your Garmin.", andCta: "Join the beta", andWatchH: "On your round watch.", andWatch: "Forecast, Today and the morning alert, with Tiles and complications. Session counts your waves, and Train works without the phone.", andReq: "Android 9 or later; a watch with Wear OS 4 or later. In closed testing on Google Play: free, like all of Surf Dawn.", nAndroid: "Android and Wear OS", iAnd: "In testing before it reaches Google Play. You join in two steps and install it from Google Play.", andReqS: "Android 9 or later; a watch with Wear OS 4 or later.",
+    apNote: "You do it from the phone app, in Profile → Support Surf Dawn, with your App Store or Google Play account and the price in your currency.",
+    andH: "On Android too.", andLead: "The same app on your Android phone and on your Wear OS watch. It's in testing before it reaches Google Play, and you can already use it.", andPhoneH: "Your week and your sessions.", andPhone: "The week's forecast for your spots, your sessions wave by wave over the satellite view, the photos of your waves, Train and your numbers. It gathers the sessions from your Wear OS watch and from your Garmin.", andCta: "Join the beta", andWatchH: "On your round watch.", andWatch: "Forecast, Today and the morning alert, with Tiles and complications. Session counts your waves, and Train works without the phone.", andReq: "Android 9 or later; a watch with Wear OS 4 or later. In closed testing on Google Play: free, like all of Surf Dawn.", nAndroid: "Android and Wear OS", iAnd: "In testing before it reaches Google Play. You join in two steps and install it from Google Play.", andReqS: "Android 9 or later; a watch with Wear OS 4 or later.",
     pb1: 'Made by surfers, <em>in Uruguay.</em>', pb2: 'Your next good session <em>is already in the forecast.</em>', pb3: 'Less phone. <em>More waves.</em>',
     h1: 'The best waves of the day, <em>on your wrist.</em>',
     lead: "Surf Dawn works out the best hours at your spot from the waves, the wind and the tide, tells you in the morning where to go, and in the water counts every wave you catch.",
@@ -1146,14 +1166,14 @@ const T = {
     s3h: "Pick your hour", s3p: "The day hour by hour, in green, yellow or red, with the best hours marked.",
     s4h: "In the water, nothing to touch", s4p: "Session counts your waves by itself. If the current drifts you away, it tells you, and the compass takes you back to the take-off.",
     s5h: "Out with your numbers", s5p: "How many waves, the best one, top speed. It's all saved to Garmin Connect, Health or Health Connect.",
-    s6t: "At home", s6h: "Your waves, on the map", s6p: "On your phone, every wave on the satellite, where you paddled and that day's photos.",
+    s6t: "At home", s6h: "Your waves, on the map", s6p: "On your phone, every wave on the satellite, where you paddled and the photos of your waves: from your camera roll and from the beach's photographer.",
     swipe: "Swipe through the day →", today: "Today",
     semE: "We keep it simple", semH: "<span class=\"ln\"><span class=\"g\">Green</span>, paddle out.</span> <span class=\"ln\"><span class=\"r\">Red</span>, don't.</span>",
     semLead: "For every hour, Surf Dawn puts together the energy of the waves, the wind and how the swell reaches your beach. You're left with one thing to look at: the color.",
     lg1: "Green: it's on", lg1p: "Three stars or more: waves with energy and the wind on your side.",
     lg2: "Yellow: so-so", lg2p: "Two stars: surfable, but something isn't helping.",
-    lg3: "Red: not worth it", lg3p: "Under two stars: too small, too choppy or the wind onshore.",
-    askH: "How to read it: three questions", askLead: "Every screen answers the same things in the same order, each question with its own colors. So a color never means two things.",
+    lg3: "Red: not worth it", lg3p: "Under two stars: small, too windy or the swell doesn't reach your beach.",
+    askH: "How to read it: three questions", askLead: "Every screen answers the same things in the same order, each question with its own colors. So a color never means two things. In the phone app, Profile has the full guide to reading the forecast and its colors.",
     ask1: "Is it on?", ask1s: "Green, yellow and red", ask1p: "Each hour's color says whether it's on, just like the stars: green with 3 or more, yellow with 2 and a muted red if it falls short.",
     ask2: "How much sea is there?", ask2s: "From sky blue to fuchsia", ask2p: "The energy of the waves, their height and period together, in seven levels that stay away from the traffic-light colors. The stars come from it: LOW is enough for two, MEDIUM for three, HIGH for four and STRONG for five.",
     ask3: "How does it come in?", ask3s: "The rose and the arrows", ask3p: "Your beach from above, with the sea at the top and you on the shore. The thick arrow is the swell and the thin feathered one, the wind: green when they help, yellow halfway and red when they don't.",
@@ -1177,10 +1197,10 @@ const T = {
     gCompat: "The watch face, Forecast and Session run on 50 round 5-button Garmins (fēnix, epix, Forerunner and more). Rings and the data fields, on almost 100 watches.",
     aH: "One app, with the Apple Watch inside.", aLead: "The iPhone app brings together your sessions from the Apple Watch and your Garmin, and carries the Apple Watch app inside.",
     pPhoneH: "Your session, wave by wave.",
-    f4a: "Every wave on the satellite, with its number", f4b: "Where you paddled: the more orange, the longer", f4c: "Replay the session in the order the waves came", f4d: "Every wave with its duration, length and speed", f4e: "Your stars and tags",
-    t1: "The week and the map", t1p: "Each spot, seven days, and others to discover", t2: "That day's photos", t2p: "From your camera roll, next to their waves",
-    t3: "Your numbers", t3p: "And when you surf best", t4: "Train", t4p: "Routines before and after the water, and apnea",
-    pWatchH: "All on your wrist.", pWatch: "Forecast, Today and the morning alert, with complications and the Smart Stack. Session counts your waves and saves it to Health. And Train, without your phone.",
+    f4a: "Every wave on the satellite, with its number", f4b: "Where you paddled, as a heat map: from a little to a lot", f4c: "Waves caught, top speed and the best wave", f4d: "Your time surfing, paddling and waiting", f4e: "Your waves one by one, to replay them in the order they came", f4f: "Rhythm and the best: how often you caught one, and the session's marks", f4g: "Your stars and tags",
+    t1: "The week and the map", t1p: "Each spot, seven days, and others to discover", t2: "The photos of your waves", t2p: "From your camera roll and from the beach's photographer",
+    t3: "Your numbers and records", t3p: "When you surf best, and your best marks", t4: "Train", t4p: "Routines before and after the water, and apnea",
+    pWatchH: "All on your wrist.", pWatch: "Forecast, Today and the morning alert, with complications and the Smart Stack. Session counts your waves and saves it to Health (on the Ultra, with the water the watch measures). And Train, without your phone.",
     aStore: "Download on the App Store", aFree: "Free · No ads, no account", ciqTop: "For your Garmin, on", aReq: "iPhone with iOS 17 or later; Apple Watch with watchOS 10 or later.", nApple: "iPhone and Apple Watch",
     eE: "Train · at home", eH: "Surfing is trained on dry land too.",
     eLead: "Three short routines: one before you head out, one when you're back and apnea. Your watch or your phone takes you through each exercise, with a figure doing every move.",
@@ -1200,15 +1220,15 @@ const T = {
     tv3: "Made to measure", tv3p: "The tables come from your best and adjust to how the last one went",
     tv4: "On all your watches", tv4p: "On Garmin, Apple Watch and Wear OS, and on the phone; it's saved to Garmin Connect, Health or Health Connect",
     ecoE: "The whole ecosystem", ecoH: "Your watch, your phone. All of Surf Dawn.",
-    nodeG: "Seven apps: the watch face, Forecast, Session and the data fields", nodeI: "Your spots' week and all your sessions, from any watch", nodeA: "Forecast, Session and Train in one app",
+    nodeG: "Seven apps: the watch face, Forecast, Session and the data fields", nodeI: "Your spots' week, all your sessions from any watch and the photos of your waves", nodeA: "Forecast, Session and Train in one app",
     
     qE: "Questions", qH: "What you're wondering.",
     q1: "How much does it cost?", a1: "Nothing. All the apps are free, with no ads and no accounts, in memory of Gonzalo Moratorio.", memE: "In memory of", memWhy: "Surf Dawn is free in his memory.", memBio: "Read his biography (in Spanish)",
     q2: "Which watch do I need?", a2: "A round 5-button Garmin (fēnix, epix, Forerunner and more) for the watch face, Forecast and Session; Rings and the data fields run on almost 100 Garmin watches. Or an Apple Watch with watchOS 10 and an iPhone with iOS 17. Or a Wear OS 4 watch and an Android 9 phone, in beta. And with no watch at all, the phone app works on its own.",
     q7: "Does it work with Android?", a7: 'With a Garmin, yes: the watch apps work with Android or with an iPhone, because they talk to the Garmin Connect app on your phone. And the Android app and the Wear OS one are already in testing, before they reach Google Play: <a href="testers.html#en">be one of the first</a>.',
-    q8: "Do I have to change my watch face?", a8: "No. Forecast and Session open from any watch face, and Forecast's glance keeps the day's best spot in view. Forecast also puts three complications for your spot (the best hours, and the waves and wind right now) and Session two (your last session and your best window) on Face It and on the Connect IQ watch faces that take them; Garmin's own faces don't show other apps' complications.",
+    q8: "Do I have to change my watch face?", a8: "No. Forecast and Session open from any watch face, and Forecast's glance keeps the day's best spot in view. Forecast also puts three complications for your spot (the best hours, and the waves and wind right now) and Session two (your last session and your best window; very soon, the water and the next tide too) on Face It and on the Connect IQ watch faces that take them; Garmin's own faces don't show other apps' complications.",
     q9: "Is there a manual?", a9: "Yes, a PDF: how to install and use each app, on Garmin, the Apple Watch, the iPhone, Wear OS and Android. Its first page tells you where to start, depending on what you have.",
-    q3: "Does it work at my beach?", a3: "There are more than 2,500 spots in 63 countries, and the app picks the nearest by itself. If yours is missing, tell us through Support and we'll add it.",
+    q3: "Does it work at my beach?", a3: "There are more than 2,500 spots in 63 countries, and the app picks the nearest by itself, also when you travel. If yours is missing, tell us through Support and we'll add it.",
     q4: "Where does the data come from?", a4: "Waves, wind and weather come from Open-Meteo, with the wave models that work best in each area; tides, from each port's tables.",
     q5: "Do I need my phone in the water?", a5: "No. The watch downloads the forecast beforehand and works on its own in the water: Session records with the watch's GPS.",
     q6: "What about my data?", a6: "It stays on your watch, on your phone and in your own cloud (iCloud, or your Google account's backup). We have no servers and no accounts.", privL: "Privacy",
@@ -1221,9 +1241,14 @@ const T = {
   pt: {
     lPhot: "Fotógrafos",
     foAlt: "Uma onda quebrando no Uruguai, foto de @vistaleste", foE: "Fotos", foNew: "Novo", foH: "Sua onda, em foto.", foCta: "Baixe o app", foJoin: "Fotografa surf? Participe →",
-    foP: "Os fotógrafos da sua praia sobem o álbum do dia, e na sua sessão aparecem as fotos que caem nas suas ondas. Você pede para eles.",
+    foP: "Os fotógrafos da sua praia sobem o álbum do dia, e na sua sessão aparecem as fotos que caem nas suas ondas. No topo, a foto do dia de cada um; em cada álbum, como estava o mar. Entrou sem relógio? Você anota a sua sessão e vê as fotos do seu horário. E pede direto para o fotógrafo.",
     lDay: "Como funciona", lFaq: "Perguntas", lMan: "Manual", install: "Instalar grátis", how: "Ver como funciona", vid: "Ver o vídeo", vShort: "Veja em 18 segundos", vDay: "Veja o dia inteiro em 2 minutos", close: "Fechar",
-    lDoes: "O que faz",
+    lDoes: "O que faz", lAll: "Funções", allF: "Todas as funções, uma por uma",
+    nGoals: "Objetivos para a sua sessão (ondas, tempo na água, a onda mais longa, metros surfados e remada), com um alerta na água quando você cumpre cada um.",
+    nPhone: "Os seus picos num mapa do mundo que aproxima e afasta, a sua sequência de semanas seguidas, a comemoração quando você bate um recorde e Seu ano na água, de 15 de dezembro a 15 de janeiro.",
+    nFace: "No digital, a maré como um medidor que sobe e desce, e os dois-pontos da hora em turquesa ou laranja.",
+    nAw: "Complicações como o mostrador do Garmin (a maré com a curva, as ondas, o vento e a água) e um mostrador da Apple já montado com elas: no iPhone, Adicionar mostrador coloca no relógio com um toque.",
+    nWear: "O mostrador Surf Dawn, analógico ou digital, como o do Garmin (com Wear OS 6).",
     platsL: "No seu relógio e no seu celular:",
     ecoLead: "Cada relógio funciona sozinho na água, e com o celular tudo se junta. A mesma previsão e o mesmo Sessão em todos, e grátis em todos.",
     nodeW: "Previsão, Sessão e Treinar, com Tiles e complicações",
@@ -1239,10 +1264,10 @@ const T = {
     kAll: "Nos três relógios e no celular",
     kAll3: "Nos três relógios",
     pPhone: "O celular junta as sessões de qualquer relógio e mostra cada uma onda por onda.",
-    dFcst: "O dia hora a hora em verde, amarelo ou vermelho, o Hoje com os picos por perto e o aviso da manhã.",
+    dFcst: "O dia hora a hora em verde, amarelo ou vermelho, o Hoje com os picos por perto e o alerta da manhã.",
     dSess: "Conta as suas ondas sozinho, te leva de volta ao take-off e traz o Treinar.",
     iPhoneH: "A semana, o mapa e os seus números.",
-    iPhoneP: "Sete dias de previsão de cada pico, o mapa para descobrir outros, as suas sessões de qualquer relógio e o Treinar com voz. Tudo fica no seu iPhone e no seu iCloud.",
+    iPhoneP: "Sete dias de previsão de cada pico, o mapa para descobrir outros, as suas sessões de qualquer relógio, as fotos das suas ondas e o Treinar com voz. Tudo fica no seu iPhone e no seu iCloud.",
     andFree: "Grátis · Em teste fechado",
     gpTop: "Android e Wear OS",
     apE: "Apoie o Surf Dawn",
@@ -1254,27 +1279,27 @@ const T = {
     pr1: "US$ 2,99",
     pr2: "US$ 5,99",
     pr3: "US$ 9,99",
-    apNote: "É pelo app do celular, em Perfil → Apoie o Surf Dawn, com a sua conta da App Store ou do Google Play e o preço na sua moeda. No Android já está, com a beta; no iPhone, muito em breve.",
-    andH: "No Android também.", andLead: "O mesmo app no seu celular Android e no seu relógio com Wear OS. Está em teste antes de chegar ao Google Play, e você já pode usar.", andPhoneH: "A sua semana e as suas sessões.", andPhone: "A previsão da semana dos seus picos, as suas sessões onda por onda sobre o satélite, Treinar e os seus números. Reúne as sessões do relógio com Wear OS e as do seu Garmin.", andCta: "Entrar na beta", andWatchH: "No seu relógio redondo.", andWatch: "Previsão, Hoje e o aviso da manhã, com Tiles e complicações. Sessão conta as suas ondas, e Treinar funciona sem o celular.", andReq: "Android 9 ou mais; relógio com Wear OS 4 ou mais. Em teste fechado no Google Play: grátis, como todo o Surf Dawn.", nAndroid: "Android e Wear OS", iAnd: "Em teste antes de chegar ao Google Play. Você entra em dois passos e instala pelo Google Play.", andReqS: "Android 9 ou mais; relógio com Wear OS 4 ou mais.",
+    apNote: "É pelo app do celular, em Perfil → Apoie o Surf Dawn, com a sua conta da App Store ou do Google Play e o preço na sua moeda.",
+    andH: "No Android também.", andLead: "O mesmo app no seu celular Android e no seu relógio com Wear OS. Está em teste antes de chegar ao Google Play, e você já pode usar.", andPhoneH: "A sua semana e as suas sessões.", andPhone: "A previsão da semana dos seus picos, as suas sessões onda por onda sobre o satélite, as fotos das suas ondas, Treinar e os seus números. Reúne as sessões do relógio com Wear OS e as do seu Garmin.", andCta: "Entrar na beta", andWatchH: "No seu relógio redondo.", andWatch: "Previsão, Hoje e o alerta da manhã, com Tiles e complicações. Sessão conta as suas ondas, e Treinar funciona sem o celular.", andReq: "Android 9 ou mais; relógio com Wear OS 4 ou mais. Em teste fechado no Google Play: grátis, como todo o Surf Dawn.", nAndroid: "Android e Wear OS", iAnd: "Em teste antes de chegar ao Google Play. Você entra em dois passos e instala pelo Google Play.", andReqS: "Android 9 ou mais; relógio com Wear OS 4 ou mais.",
     pb1: 'Feito por surfistas, <em>no Uruguai.</em>', pb2: 'A sua próxima boa sessão <em>já está na previsão.</em>', pb3: 'Menos celular. <em>Mais ondas.</em>',
     h1: 'As melhores ondas do dia, <em>no seu pulso.</em>',
     lead: "O Surf Dawn calcula as melhores horas do seu pico com as ondas, o vento e a maré, avisa de manhã para onde ir, e na água conta cada onda que você pega.",
     tr1: "Grátis", tr2: "Sem anúncios", tr3: "Sem conta", credit: "Uruguai · foto @vistaleste",
     st1: "picos, e ele escolhe o mais próximo", st2: "países com a sua previsão", st3: "Garmin, Apple Watch, Wear OS, iPhone e Android", st4: "anúncios, contas e custo",
-    dE: "Como funciona", dH: "Um dia de surf com o Surf Dawn.", dLead: "Do aviso da manhã às suas ondas no mapa. Escolha o seu relógio: o dia é o mesmo nos três.",
+    dE: "Como funciona", dH: "Um dia de surf com o Surf Dawn.", dLead: "Do alerta da manhã às suas ondas no mapa. Escolha o seu relógio: o dia é o mesmo nos três.",
     s1h: "O melhor pico te acorda", s1p: "Antes de levantar, o relógio diz onde e a que horas vale a pena entrar hoje.",
     s2h: "Uma olhada no pulso", s2p: "As ondas, o vento e a maré do seu pico num relance, sem abrir o celular.",
     s3h: "Você escolhe a hora", s3p: "O dia hora a hora, em verde, amarelo ou vermelho, com as melhores horas marcadas.",
     s4h: "Na água, nada para tocar", s4p: "O Sessão conta as suas ondas sozinho. Se a corrente te afasta, ele avisa, e a bússola te leva de volta ao take-off.",
     s5h: "Você sai com os seus números", s5p: "Quantas ondas, a melhor, a velocidade máxima. Tudo fica no Garmin Connect, no app Saúde ou no Health Connect.",
-    s6t: "Em casa", s6h: "Suas ondas, no mapa", s6p: "No celular, cada onda sobre o satélite, onde você remou e as fotos daquele dia.",
+    s6t: "Em casa", s6h: "Suas ondas, no mapa", s6p: "No celular, cada onda sobre o satélite, onde você remou e as fotos das suas ondas: as do seu rolo da câmera e as do fotógrafo da praia.",
     swipe: "Deslize para ver o dia →", today: "Hoje",
     semE: "A gente simplifica", semH: "<span class=\"ln\"><span class=\"g\">Verde</span>, você entra.</span> <span class=\"ln\"><span class=\"r\">Vermelho</span>, não.</span>",
     semLead: "Para cada hora, o Surf Dawn junta a energia das ondas, o vento e como o swell entra na sua praia. Para você sobra uma coisa só para olhar: a cor.",
     lg1: "Verde: dá", lg1p: "Três estrelas ou mais: ondas com energia e o vento a favor.",
     lg2: "Amarelo: mais ou menos", lg2p: "Duas estrelas: dá para surfar, mas algo não ajuda.",
-    lg3: "Vermelho: não dá", lg3p: "Menos de duas estrelas: muito pequeno, muito mexido ou vento maral.",
-    askH: "Como ler: três perguntas", askLead: "Todas as telas respondem a mesma coisa e na mesma ordem, cada pergunta com as suas cores. Assim uma cor nunca quer dizer duas coisas.",
+    lg3: "Vermelho: não dá", lg3p: "Menos de duas estrelas: pouco mar, muito vento ou o swell não entra na sua praia.",
+    askH: "Como ler: três perguntas", askLead: "Todas as telas respondem a mesma coisa e na mesma ordem, cada pergunta com as suas cores. Assim uma cor nunca quer dizer duas coisas. No app do celular, o Perfil traz o guia completo para ler a previsão e as suas cores.",
     ask1: "Dá?", ask1s: "Verde, amarelo e vermelho", ask1p: "A cor de cada hora diz se dá, igual às estrelas: verde com 3 ou mais, amarelo com 2 e vermelho apagado se não chega.",
     ask2: "Quanto mar tem?", ask2s: "De azul-claro a fúcsia", ask2p: "A energia das ondas, a altura e o período juntos, em sete níveis que não usam as cores do semáforo. Daí saem as estrelas: POUCA dá para duas, MÉDIA para três, MUITA para quatro e FORTE para cinco.",
     ask3: "Como entra?", ask3s: "A rosa e as setas", ask3p: "A sua praia vista de cima, com o mar em cima e você na beira. A seta grossa é o swell e a fina com penas, o vento: verde se ajudam, amarelo mais ou menos e vermelho se não.",
@@ -1298,10 +1323,10 @@ const T = {
     gCompat: "O mostrador, a Previsão e o Sessão funcionam em 50 Garmin redondos de 5 botões (fēnix, epix, Forerunner e outros). Os Anéis e os campos de dados, em quase 100 relógios.",
     aH: "Um só app, com o Apple Watch dentro.", aLead: "O app do iPhone junta as suas sessões do Apple Watch e do seu Garmin, e traz dentro o app do Apple Watch.",
     pPhoneH: "Sua sessão, onda por onda.",
-    f4a: "Cada onda sobre o satélite, com o número", f4b: "Onde você remou: quanto mais laranja, mais tempo", f4c: "Reveja a sessão na ordem em que as ondas vieram", f4d: "Cada onda com a duração, a distância e a velocidade", f4e: "Suas estrelas e etiquetas",
-    t1: "A semana e o mapa", t1p: "Cada pico, sete dias, e outros para descobrir", t2: "As fotos daquele dia", t2p: "Do seu rolo da câmera, junto das ondas",
-    t3: "Seus números", t3p: "E quando você surfa melhor", t4: "Treinar", t4p: "Rotinas antes e depois da água, e apneia",
-    pWatchH: "Tudo no pulso.", pWatch: "Previsão, Hoje e o aviso da manhã, com complicações e o Smart Stack. O Sessão conta as suas ondas e salva no app Saúde. E o Treinar, sem o celular.",
+    f4a: "Cada onda sobre o satélite, com o número", f4b: "Onde você remou, num mapa de calor: de pouco a muito", f4c: "As ondas pegas, a velocidade máxima e a melhor onda", f4d: "O seu tempo surfando, remando e esperando", f4e: "As suas ondas uma por uma, para revê-las na ordem em que vieram", f4f: "Ritmo e o melhor: a cada quanto você pegou uma, e as marcas da sessão", f4g: "Suas estrelas e etiquetas",
+    t1: "A semana e o mapa", t1p: "Cada pico, sete dias, e outros para descobrir", t2: "As fotos das suas ondas", t2p: "As do seu rolo da câmera e as do fotógrafo da praia",
+    t3: "Seus números e recordes", t3p: "Quando você surfa melhor e as suas melhores marcas", t4: "Treinar", t4p: "Rotinas antes e depois da água, e apneia",
+    pWatchH: "Tudo no pulso.", pWatch: "Previsão, Hoje e o alerta da manhã, com complicações e o Smart Stack. O Sessão conta as suas ondas e salva no app Saúde (nos Ultra, com a água que o relógio mede). E o Treinar, sem o celular.",
     aStore: "Baixar na App Store", aFree: "Grátis · Sem anúncios nem conta", ciqTop: "Para o seu Garmin, na", aReq: "iPhone com iOS 17 ou mais recente; Apple Watch com watchOS 10 ou mais recente.", nApple: "iPhone e Apple Watch",
     eE: "Treinar · em casa", eH: "O surf também se treina em terra.",
     eLead: "Três rotinas curtas: uma antes de sair, uma na volta e a apneia. O relógio ou o celular te guiam exercício por exercício, com uma figura que faz cada movimento.",
@@ -1321,15 +1346,15 @@ const T = {
     tv3: "Na sua medida", tv3p: "As tabelas saem do seu recorde e se ajustam a como foi a última",
     tv4: "Em todos os seus relógios", tv4p: "No Garmin, no Apple Watch e no Wear OS, e no celular; fica no Garmin Connect, no app Saúde ou no Health Connect",
     ecoE: "O ecossistema completo", ecoH: "Seu relógio, seu celular. Todo o Surf Dawn.",
-    nodeG: "Sete apps: o mostrador, a Previsão, o Sessão e os campos de dados", nodeI: "A semana dos seus picos e todas as suas sessões, de qualquer relógio", nodeA: "Previsão, Sessão e Treinar num só app",
+    nodeG: "Sete apps: o mostrador, a Previsão, o Sessão e os campos de dados", nodeI: "A semana dos seus picos, todas as suas sessões de qualquer relógio e as fotos das suas ondas", nodeA: "Previsão, Sessão e Treinar num só app",
     
     qE: "Perguntas", qH: "O que você está se perguntando.",
     q1: "Quanto custa?", a1: "Nada. Todos os apps são grátis, sem anúncios e sem conta, em memória de Gonzalo Moratorio.", memE: "Em memória de", memWhy: "O Surf Dawn é grátis em memória dele.", memBio: "Ler a biografia dele (em espanhol)",
     q2: "Que relógio eu preciso?", a2: "Um Garmin redondo de 5 botões (fēnix, epix, Forerunner e outros) para o mostrador, a Previsão e o Sessão; os Anéis e os campos de dados funcionam em quase 100 relógios Garmin. Ou um Apple Watch com watchOS 10 e um iPhone com iOS 17. Ou um relógio com Wear OS 4 e um Android 9, em beta. E sem relógio, o app do celular funciona sozinho.",
     q7: "Funciona com Android?", a7: 'Com um Garmin, sim: os apps do relógio funcionam com Android ou com iPhone, porque conversam com o app Garmin Connect do celular. E o app de Android e o do relógio com Wear OS já estão em teste, antes de chegar ao Google Play: <a href="testers.html#pt">seja um dos primeiros</a>.',
-    q8: "Preciso trocar o meu mostrador?", a8: "Não. A Previsão e o Sessão abrem de qualquer mostrador, e o glance da Previsão deixa à vista o melhor pico do dia. Além disso, a Previsão põe três complicações do seu pico (as melhores horas, as ondas e o vento de agora) e o Sessão duas (a sua última sessão e a sua melhor janela) no Face It e nos mostradores da Connect IQ que as aceitam; os mostradores da Garmin não mostram complicações de outros apps.",
+    q8: "Preciso trocar o meu mostrador?", a8: "Não. A Previsão e o Sessão abrem de qualquer mostrador, e o glance da Previsão deixa à vista o melhor pico do dia. Além disso, a Previsão põe três complicações do seu pico (as melhores horas, as ondas e o vento de agora) e o Sessão duas (a sua última sessão e a sua melhor janela; muito em breve, também a água e a próxima maré) no Face It e nos mostradores da Connect IQ que as aceitam; os mostradores da Garmin não mostram complicações de outros apps.",
     q9: "Tem um manual?", a9: "Sim, em PDF: como instalar e usar cada app, no Garmin, no Apple Watch, no iPhone, no Wear OS e no Android. A primeira página diz por onde começar, conforme o que você tem.",
-    q3: "Funciona na minha praia?", a3: "São mais de 2.500 picos em 63 países, e o app escolhe sozinho o mais próximo. Se faltar o seu, avise pelo Suporte que a gente adiciona.",
+    q3: "Funciona na minha praia?", a3: "São mais de 2.500 picos em 63 países, e o app escolhe sozinho o mais próximo, também quando você viaja. Se faltar o seu, avise pelo Suporte que a gente adiciona.",
     q4: "De onde vêm os dados?", a4: "As ondas, o vento e o tempo vêm do Open-Meteo, com os modelos de ondas que funcionam melhor em cada região; as marés, das tábuas de cada porto.",
     q5: "Preciso do celular na água?", a5: "Não. O relógio baixa a previsão antes, e na água funciona sozinho: o Sessão grava com o GPS do relógio.",
     q6: "E os meus dados?", a6: "Ficam no seu relógio, no seu celular e na sua própria nuvem (o iCloud ou o backup da sua conta do Google). Não temos servidores nem contas.", privL: "Privacidade",
@@ -1371,6 +1396,7 @@ function setLang(l) {
   document.querySelectorAll("[data-img]").forEach(e => { e.src = e.dataset.img.replace("{l}", l); });
   document.querySelectorAll('a[href^="testers.html"]').forEach(a => { a.setAttribute("href", "testers.html" + d._hash); });
   document.querySelectorAll('a[href^="fotografos.html"]').forEach(a => { a.setAttribute("href", "fotografos.html" + d._hash); });
+  document.querySelectorAll('a[href^="funciones.html"]').forEach(a => { a.setAttribute("href", "funciones.html" + d._hash); });
   document.querySelectorAll(".pdf-link").forEach(a => { a.href = d._pdf; });
   ["sup", "sup2"].forEach(id => { document.getElementById(id).href = "support.html" + d._hash; });
   ["priv", "priv2"].forEach(id => { document.getElementById(id).href = "privacy.html" + d._hash; });
