@@ -495,3 +495,27 @@
   .trio figcaption b { display: block; font: 600 1.18rem var(--head); }
   .trio figcaption span { display: block; color: var(--label); margin-top: 4px; }
   details.menu:not([open]) .panel { display: none; }  /* closed: no box at all (it stuck out sideways at 320 px) */
+
+  /* the home page's seven: a card per moment with a few silent seconds of it over its poster (tools/clips.py);
+     they slide sideways on a phone, four columns from 900 px */
+  .clips7 { list-style: none; margin: 22px -20px 0; padding: 4px 20px 8px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .clips7::-webkit-scrollbar { display: none; }
+  .clips7 li { flex: 0 0 72%; max-width: 300px; scroll-snap-align: center; }
+  .clips7 a { display: flex; flex-direction: column; height: 100%; border-radius: 22px; overflow: hidden; color: var(--text); background: var(--card); border: 1px solid var(--hair); transition: border-color .15s; }
+  .clips7 a:hover { border-color: rgba(61, 214, 208, .5); }
+  .clips7 .media { position: relative; display: block; aspect-ratio: 4 / 5; background: #0B2530; overflow: hidden; }
+  .clips7 .media img, .clips7 .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .clips7 .media video { opacity: 0; transition: opacity .35s; }
+  .clips7 .media video.on { opacity: 1; }
+  .clips7 .n { position: absolute; left: 12px; top: 12px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #052226; font: 600 .9rem var(--head); box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }
+  .clips7 .txt { display: block; padding: 12px 16px 16px; }
+  .clips7 .when { display: block; font: 600 .74rem var(--head); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+  .clips7 b { display: block; font: 600 1.15rem/1.2 var(--head); margin-top: 2px; }
+  .clips7 small { display: block; color: var(--label); font-size: .93rem; line-height: 1.4; margin-top: 4px; }
+  .clips7 .go { display: block; margin-top: 10px; font: 600 .95rem var(--head); color: var(--teal); }
+  .swipe7 { color: var(--dim); font-size: .85rem; margin-top: 6px; }
+  @media (min-width: 900px) {
+    .clips7 { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 22px 0 0; padding: 0; }
+    .clips7 li { max-width: none; }
+    .swipe7 { display: none; }
+  }

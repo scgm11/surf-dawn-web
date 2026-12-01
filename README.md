@@ -39,6 +39,15 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   Olas y viento, Agua) y Anillos también son del simulador de Connect IQ, con compilaciones temporales en una copia
   (los avisos uno por uno; los campos en EL EMIR, con la posición dada; Anillos con un día de actividad escrito), en
   los tres idiomas. Solo las fotos salen de `tools/web_images.py` (`python3 tools/web_images.py ../surf-dawn-web/web …`).
+- **Los clips de Inicio** («Un día de surf con Surf Dawn»: una tarjeta por momento, que lleva a su página de Cómo
+  funciona): unos segundos mudos de cada momento, `video/pasos/<momento>_<es|en|pt>.mp4` con su poster `.jpg`
+  (360 x 450, 60–230 KB cada clip, ~20 KB el poster). Los corta `python3 tools/clips.py` (necesita ffmpeg) del video del
+  día de cada idioma (`video/dia_9x16_<idioma>.mp4`, porque sus pantallas y sus palabras están en ese idioma), en 4:5
+  por debajo de los títulos que el video escribe arriba. Cuándo empieza y cuánto dura cada uno está en `CLIPS`, y el
+  corte en `CROP_Y`. Cuando cambie el video del día (`tienda-video/` del repo de las apps escribe `video/dia_*`),
+  revisar que esos segundos sigan mostrando su momento y volver a correrlo. En la página, el poster es una imagen que
+  carga cuando se acerca, y el clip baja recién cuando la tarjeta está a la vista (`web/site.js`, `video[data-clip]`).
+  Con «reducir movimiento» o ahorro de datos no se baja nunca: queda el poster, y la tarjeta se lee igual.
 - **Contacto** (`contacto.html`): el mail `surfdawnapp@gmail.com` y el chat de Instagram (`ig.me/m/surfdawn.app`);
   Soporte sigue siendo el lugar para los errores (los issues de GitHub). Los enlaces al manual (PDF) abren en otra
   pestaña: el generador les pone `target="_blank"` solo (Soporte, a mano).

@@ -345,12 +345,18 @@ def moment_words():
 
 
 def home_strip():
-    o = ['<ol class="moments">']
+    """the seven on the home page, each card with a few silent seconds of its moment (video/pasos, tools/clips.py) over
+    its poster: the poster an image that loads lazily, the clip only once the card is on screen (web/site.js), never
+    with reduced motion or Save-Data; a slide sideways on a phone, four columns on a wide screen"""
+    o = ['<ol class="clips7">']
     for i, m in enumerate(MOMENTS):
-        o.append('<li><a href="@m/%s"><span class="ring">%s<i>%d</i></span><span class="when" data-t="m%dwhen">%s</span><b data-t="m%dtitle">%s</b>'
-                 '<small data-t="m%dline">%s</small></a></li>' % (m["id"], svg(ICONS.get(m["icon"], m["icon"])), i + 1, i + 1, esc(m["when"]["es"]),
-                                                                    i + 1, esc(m["title"]["es"]), i + 1, esc(m["line"]["es"])))
-    o.append('</ol>')
+        mid, n = m["id"], i + 1
+        o.append('<li><a href="@m/%s"><span class="media"><img src="video/pasos/%s_es.jpg" data-img="video/pasos/%s_{l}.jpg" width="360" height="450" '
+                 'alt="" loading="lazy"><video muted playsinline loop preload="none" data-clip="video/pasos/%s_{l}.mp4" aria-hidden="true" tabindex="-1">'
+                 '</video><span class="n">%d</span></span><span class="txt"><span class="when" data-t="m%dwhen">%s</span><b data-t="m%dtitle">%s</b>'
+                 '<small data-t="m%dline">%s</small><span class="go" data-t="seeHow">Ver cómo →</span></span></a></li>'
+                 % (mid, mid, mid, mid, n, n, esc(m["when"]["es"]), n, esc(m["title"]["es"]), n, esc(m["line"]["es"])))
+    o.append('</ol><p class="swipe7" data-t="swipe7">Desliza para ver los siete →</p>')
     return "".join(o)
 
 

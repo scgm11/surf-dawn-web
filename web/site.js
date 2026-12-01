@@ -102,7 +102,7 @@
     const stats = D.querySelector(".stats");
     if (stats) { counted = 0; drawNums(); }
     const count = () => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1400); counted = 1 - Math.pow(1 - k, 3); drawNums(); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
-    const rise = D.querySelectorAll("main > section > .eyebrow, main > section > h2, main > section > .lead, main > section > .actions, .stats, .step, .hours, .light > div:last-child, .ask h3, .ask > p, .asks article, .feature, .mini, .drill, .safe, .tiles.four .tile, .node, .flow, .faq details, .store, .memoria .card, .tip, .photoband p, .band .copy, .moments li");
+    const rise = D.querySelectorAll("main > section > .eyebrow, main > section > h2, main > section > .lead, main > section > .actions, .stats, .step, .hours, .light > div:last-child, .ask h3, .ask > p, .asks article, .feature, .mini, .drill, .safe, .tiles.four .tile, .node, .flow, .faq details, .store, .memoria .card, .tip, .photoband p, .band .copy, .moments li, .clips7 li");
     rise.forEach(e => e.classList.add("rv"));
     const io = new IntersectionObserver(seen => {
       let i = 0;
@@ -118,6 +118,29 @@
       });
     }, { rootMargin: "0px 0px -6% 0px", threshold: .06 });
     rise.forEach(e => io.observe(e));
+  }
+
+  // the home page's clips (video[data-clip], one per moment, in the page's language): nothing downloads until a card is
+  // on screen, then it plays muted and in a loop over its poster, and pauses when it leaves; with reduced motion or
+  // Save-Data they never load, and the poster stays
+  const clips = [...D.querySelectorAll("video[data-clip]")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+  if (clips.length && !calm && "IntersectionObserver" in window) {
+    const show = v => { v.classList.add("on"); };
+    clips.forEach(v => v.addEventListener("playing", () => show(v)));
+    const cio = new IntersectionObserver(seen => seen.forEach(s => {
+      const v = s.target;
+      if (s.isIntersecting) {
+        const want = v.dataset.clip.replace("{l}", H.lang);
+        if (v.dataset.on !== want) { v.classList.remove("on"); v.src = want; v.dataset.on = want; }
+        v.play().catch(() => {});
+      } else if (v.dataset.on) {
+        v.pause();
+      }
+    }), { threshold: .5 });
+    clips.forEach(v => cio.observe(v));
+    // another language: the clips on screen change to that language's (their words are in the picture)
+    D.addEventListener("sd-lang", () => clips.forEach(v => { if (v.dataset.on) { cio.unobserve(v); cio.observe(v); } }));
   }
 
   // an ad's campaign token: a link like surfdawn.app/?ct=meta-video-ios-es carries it to the App Store buttons

@@ -1143,6 +1143,14 @@
   "ctPhot": {
    "en": "Do you shoot surf photos?",
    "pt": "Você fotografa surf?"
+  },
+  "seeHow": {
+   "en": "See how →",
+   "pt": "Ver como →"
+  },
+  "swipe7": {
+   "en": "Swipe to see all seven →",
+   "pt": "Deslize para ver os sete →"
   }
  },
  "fotografos": {
