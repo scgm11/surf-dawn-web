@@ -519,3 +519,16 @@
     .clips7 li { max-width: none; }
     .swipe7 { display: none; }
   }
+
+  /* the top photo starts under the bar, so Punta del Este's skyline (the top quarter of the photo) shows whole: on a
+     phone, clear above the title and dark behind it; on a wide screen the text has its dark side on the left (1/12/2026) */
+  .hero { padding-top: 64px; background-origin: content-box; background-color: var(--bg); background-position: 62% top; }
+  .hero::before { background: linear-gradient(180deg, var(--bg) 0, var(--bg) 64px, rgba(6, 19, 23, .05) 64px, rgba(6, 19, 23, .12) 220px,
+                                              rgba(6, 19, 23, .8) 330px, rgba(6, 19, 23, .72) 72%, var(--bg) 100%); }
+  .hero .wrap { padding-top: 190px; }
+  @media (min-width: 940px) {
+    .hero { background-position: 72% top; }
+    .hero::before { background: linear-gradient(90deg, rgba(6, 19, 23, .95) 0%, rgba(6, 19, 23, .8) 40%, rgba(6, 19, 23, .18) 70%, rgba(6, 19, 23, .3) 100%),
+                                linear-gradient(180deg, var(--bg) 0, var(--bg) 64px, rgba(6, 19, 23, 0) 64px, rgba(6, 19, 23, 0) 60%, var(--bg) 100%); }
+    .hero .wrap { padding-top: 72px; }
+  }

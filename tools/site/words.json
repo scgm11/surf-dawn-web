@@ -953,8 +953,8 @@
    "pt": "Preciso trocar o meu mostrador?"
   },
   "a8": {
-   "en": "No. Forecast and Session open from any watch face, and Forecast's glance keeps the day's best spot in view. Forecast also puts three complications for your spot (the best hours, and the waves and wind right now) and Session two (your last session and your best window; very soon, the water and the next tide too) on Face It and on the Connect IQ watch faces that take them; Garmin's own faces don't show other apps' complications.",
-   "pt": "Não. A Previsão e o Sessão abrem de qualquer mostrador, e o glance da Previsão deixa à vista o melhor pico do dia. Além disso, a Previsão põe três complicações do seu pico (as melhores horas, as ondas e o vento de agora) e o Sessão duas (a sua última sessão e a sua melhor janela; muito em breve, também a água e a próxima maré) no Face It e nos mostradores da Connect IQ que as aceitam; os mostradores da Garmin não mostram complicações de outros apps."
+   "en": "No. On Garmin, Forecast and Session open from any watch face, and Forecast's glance keeps the day's best spot in view. Forecast puts three complications of your spot (the best hours, the waves and the wind right now) and Session two (your last session and your best window; coming soon, the water and the next tide too) on Face It and on the Connect IQ faces that take them; Garmin's own faces don't show other apps' complications. On the Apple Watch and Wear OS they go on your face, in the Smart Stack and in the Tiles. And if you want the Surf Dawn face: on Garmin, with hands or digital; coming soon on the Apple Watch too (ready-made, with Add watch face from the iPhone) and on Wear OS (with hands or digital).",
+   "pt": "Não. No Garmin, a Previsão e o Sessão abrem de qualquer mostrador, e o glance da Previsão deixa à vista o melhor pico do dia. A Previsão põe três complicações do seu pico (as melhores horas, as ondas e o vento de agora) e o Sessão duas (a sua última sessão e a sua melhor janela; em breve, também a água e a próxima maré) no Face It e nos mostradores da Connect IQ que as aceitam; os mostradores da Garmin não mostram complicações de outros apps. No Apple Watch e no Wear OS elas vão no seu mostrador, no Smart Stack e nos Blocos. E se quiser o mostrador Surf Dawn: no Garmin, com ponteiros ou digital; em breve também no Apple Watch (já montado, com Adicionar mostrador pelo iPhone) e no Wear OS (com ponteiros ou digital)."
   },
   "q9": {
    "en": "Is there a manual?",
@@ -977,8 +977,8 @@
    "pt": "De onde vêm os dados?"
   },
   "a4": {
-   "en": "Waves, wind and weather come from Open-Meteo, with the wave models that work best in each area; tides, from each port's tables.",
-   "pt": "As ondas, o vento e o tempo vêm do Open-Meteo, com os modelos de ondas que funcionam melhor em cada região; as marés, das tábuas de cada porto."
+   "en": "The waves, the wind and the weather come from Open-Meteo, with the wave models that work best in each area; the tides, from each port's tables. If Open-Meteo is down, the app says so and keeps showing the last forecast it saved (coming soon).",
+   "pt": "As ondas, o vento e o tempo vêm do Open-Meteo, com os modelos de ondas que funcionam melhor em cada região; as marés, das tábuas de cada porto. Se o Open-Meteo não responde, o app avisa e continua com a última previsão salva (em breve)."
   },
   "q5": {
    "en": "Do I need my phone in the water?",
@@ -1151,6 +1151,62 @@
   "swipe7": {
    "en": "Swipe to see all seven →",
    "pt": "Deslize para ver os sete →"
+  },
+  "q10": {
+   "en": "Can I log a session without a watch?",
+   "pt": "Posso anotar uma sessão sem relógio?"
+  },
+  "a10": {
+   "en": "Yes. On the phone, in Sessions, you log where, which day, what time and how it was: Surf Dawn adds the sea at that hour, shows you the photographers' photos of your time and counts it in your months and in Your spots. Coming soon, you see it come together as you log it, add tags and the board, edit it later, and it counts in Your records by its time in the water.",
+   "pt": "Sim. No celular, em Sessões, você anota onde, que dia, a que horas e como foi: o Surf Dawn põe o mar daquela hora, mostra as fotos dos fotógrafos do seu horário e a soma aos seus meses e aos Seus picos. Em breve, você a vê se montar enquanto anota, põe etiquetas e a prancha, a edita depois e ela conta nos Seus recordes pelo tempo na água."
+  },
+  "q11": {
+   "en": "How do I find the photos of my waves?",
+   "pt": "Como encontro as fotos das minhas ondas?"
+  },
+  "a11": {
+   "en": "In Photos, on the phone: the photographers at your beach upload the day's album, and each session shows the photos that fall on your waves, with how the sea was. On top goes each photographer's photo of the day. On a photo of you, “Is it you?” → Yes, it's me: the session keeps which ones they are and you see them in that session's Photos. You ask the photographer for them directly.",
+   "pt": "Em Fotos, no celular: os fotógrafos da sua praia sobem o álbum do dia, e em cada sessão aparecem as fotos que caem nas suas ondas, com como estava o mar. No topo vai a foto do dia de cada fotógrafo. Numa foto sua, «É você?» → Sim, sou eu: a sessão guarda quais são e você as vê em Fotos dessa sessão. Você pede direto ao fotógrafo."
+  },
+  "q12": {
+   "en": "Can I set a goal for the session?",
+   "pt": "Posso definir uma meta para a sessão?"
+  },
+  "a12": {
+   "en": "Coming soon: you choose on the watch or on the phone how many waves, how long or how much paddling, and the watch tells you in the water when you reach it. On Garmin, the Apple Watch and Wear OS.",
+   "pt": "Em breve: você escolhe no relógio ou no celular quantas ondas, quanto tempo ou quanto remar, e o relógio avisa na água quando você a cumpre. No Garmin, no Apple Watch e no Wear OS."
+  },
+  "q13": {
+   "en": "And if I surf while traveling?",
+   "pt": "E se eu surfar viajando?"
+  },
+  "a13": {
+   "en": "The app picks the nearest spot wherever you are, in any of the 63 countries. Coming soon, each session keeps the local time of the place you surfed (the watch and the face say which time zone it is), and Your spots shows you on a world map where you've surfed, to zoom in and out with your fingers.",
+   "pt": "O app escolhe sozinho o pico mais próximo de onde você estiver, em qualquer um dos 63 países. Em breve, cada sessão fica com a hora do lugar onde você surfou (o relógio e o mostrador dizem de que fuso é), e Seus picos mostra num mapa do mundo onde você surfou, para aproximar e afastar com os dedos."
+  },
+  "q14": {
+   "en": "Can I change the units?",
+   "pt": "Posso mudar as unidades?"
+  },
+  "a14": {
+   "en": "Yes: meters or feet, km/h or knots, on the watch and on the phone; coming soon, °C or °F too.",
+   "pt": "Sim: metros ou pés, km/h ou nós, no relógio e no celular; em breve, também °C ou °F."
+  },
+  "q15": {
+   "en": "What is Your year?",
+   "pt": "O que é Seu ano?"
+  },
+  "a15": {
+   "en": "Coming soon, from December 15 to January 15: on top of Sessions, on the phone, your year in the water to flip through and share. Your numbers, the year day by day, the month you went most, the biggest day of the year, your longest wave, your best day, your hour and your photos.",
+   "pt": "Em breve, de 15 de dezembro a 15 de janeiro: no topo de Sessões, no celular, o seu ano na água para passar um por um e compartilhar. Seus números, o ano dia a dia, o mês em que você mais foi, o maior dia do ano, sua onda mais longa, seu melhor dia, sua hora e suas fotos."
+  },
+  "q16": {
+   "en": "How do I contact you?",
+   "pt": "Como entro em contato?"
+  },
+  "a16": {
+   "en": "Write to us by email or on Instagram. If something's wrong in the app or your spot is missing, tell us in Support.",
+   "pt": "Escreva para nós por e-mail ou pelo Instagram. Se algo falha no app ou falta o seu pico, conte para nós no Suporte."
   }
  },
  "fotografos": {
