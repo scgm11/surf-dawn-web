@@ -1,24 +1,29 @@
-"""The site's Apple Watch, iPhone, Android and Wear OS pictures (web/aw-*, iphone-*, android-*, wear-*), drawn with the
-apps' repo's tools/web_images.py (the same watch, phone and round case) but from the manual's captures (docs/screens,
-es and en/ pt/), which are those of the versions in the stores, instead of the App Store and Play listings' captures:
+"""The site's screens in their devices (web/g-*, aw-*, iphone-*, android-*, androidf-*, wear-*), drawn with the apps'
+repo's tools/web_images.py (the same round Garmin, watch, phone and round case), in es, en and pt:
 
-    python3 tools/imgs_manual.py <the apps' repo> [out dir, web/ by default] [--esfera <folder>]
+    python3 tools/imgs_manual.py <the apps' repo> [out dir, web/ by default] [--capturas <folder>]
 
---esfera: the Surf Dawn watch face for the Apple Watch (aw-esfera-*), from its screen alone (esfera-modular-es.png and
--en.png in that folder; Portuguese takes the Spanish one) in the same watch, until the manual has a capture of its own.
+The screens come from the manual's captures (docs/screens of the apps' repo, es and en/ pt/; Garmin's only in Spanish)
+or, with --capturas, from a folder of fresh ones laid out <folder>/<es|en|pt>/<garmin|apple-watch|iphone|android|wear-os>/
+with the same names (the simulators' and emulators' -screenshots / demo captures of the apps' main: the 1/12/2026 ones
+were taken at EL EMIR, the demo morning, see the README). Garmin's are 454 x 454 PNG cut round, the Apple Watch's
+PNG 400 px tall, the iPhone's and Android's JPEG 900 px tall, Wear OS's PNG.
 
-Run it after the manual's captures are redone for a version. Garmin's pictures, the photos and the rest still come
-from tools/web_images.py itself (its README line). Nothing is written in the apps' repo."""
+The Fotos screens are the real ones of @vistaleste (the app without -demo: his Drive folder), not the demo's drawn
+photos, except «¿Eres tú?», which only the demo can show (a drawn photo, no photographer's name in sight).
+
+The data fields' and Anillos' pictures (g-marea, g-olas, g-agua, g-anillos) and the photos still come from
+tools/web_images.py itself. Nothing is written in the apps' repo."""
 import os
 import sys
 
 from PIL import Image, ImageDraw
 
 sys.dont_write_bytecode = True
-ESFERA = None
-if "--esfera" in sys.argv:
-    i = sys.argv.index("--esfera")
-    ESFERA = os.path.abspath(sys.argv[i + 1])
+CAPS = None
+if "--capturas" in sys.argv:
+    i = sys.argv.index("--capturas")
+    CAPS = os.path.abspath(sys.argv[i + 1])
     del sys.argv[i:i + 2]
 if len(sys.argv) < 2:
     sys.exit(__doc__)
@@ -27,26 +32,39 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 import web_images as WI  # noqa: E402
 
 SCREENS = os.path.join(REPO, "docs", "screens")
-IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesion": "session",
-          "iphone-records": "records", "iphone-outlook": "outlook",
-          # Funciones' screens too
-          "iphone-pico": "spot", "iphone-fotos": "fotos-dia", "iphone-entrenar": "train"}
-ANDROID = {"android-pronostico": "forecast", "android-sesion": "session"}
-# Funciones shows Android's whole screen, in a phone of its own (androidf-*: not cut like the home page's)
+# web name: the screen's file (without its extension)
+GARMIN = {"g-esfera": "esfera", "g-esfera-digital": "esfera_digital", "g-pronostico": "pronostico", "g-hoy": "hoy",
+          "g-aviso": "aviso_dia", "g-inicio": "inicio", "g-sesion": "sesion_auto",
+          "g-ola": "ola", "g-takeoff": "takeoff", "g-calificar": "calificar", "g-resumen": "resumen_auto",
+          "g-historial": "historial", "g-pre": "rutina_pre", "g-apnea": "apnea_resultado"}
+APPLE_WATCH = {"aw-pronostico": "pronostico", "aw-hoy": "hoy", "aw-sesion": "agua", "aw-post": "entrenar-post-lado",
+               "aw-aviso": "aviso", "aw-inicio": "sesion", "aw-resumen": "resumen", "aw-ola": "ola", "aw-takeoff": "takeoff",
+               "aw-avisos": "aviso-agua", "aw-calificar": "calificar", "aw-historial": "historial", "aw-esfera": "esfera"}
+IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesion": "session", "iphone-records": "records",
+          "iphone-outlook": "outlook", "iphone-pico": "spot", "iphone-entrenar": "train", "iphone-sesiones": "sessions", "iphone-pocomar": "spot-poco-mar",
+          # Fotos: @vistaleste's real ones; «¿Eres tú?» from the demo
+          "iphone-fotos": "fotos-vistaleste", "iphone-fotodia": "foto-dia-vistaleste", "iphone-fotografo": "fotografo-vistaleste",
+          "iphone-album": "album-vistaleste", "iphone-erestu": "foto-album"}
+ANDROID = {"android-pronostico": "forecast"}
+# the whole screen, in a phone of its own (androidf-*: not cut like the home page's)
 ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-pico": "spot", "androidf-mapa": "tiempo",
                 "androidf-outlook": "outlook", "androidf-sesion": "session", "androidf-fotos": "fotos-dia",
-                "androidf-records": "records", "androidf-entrenar": "train"}
-WEAR = {"wear-hoy": "hoy", "wear-pronostico": "pronostico", "wear-sesion": "agua", "wear-inicio": "sesion",
-        "wear-olas": "olas",
-        # Funciones' screens too
-        "wear-aviso": "aviso", "wear-ola": "ola", "wear-takeoff": "takeoff", "wear-avisos": "aviso-agua",
-        "wear-resumen": "resumen", "wear-calificar": "calificar", "wear-entrenar": "entrenar-pre"}
-# the Apple Watch's for Funciones (the rest are tools/web_images.py's APPLE_WATCH, the same names)
-APPLE_WATCH_MORE = {"aw-ola": "ola", "aw-takeoff": "takeoff", "aw-avisos": "aviso-agua", "aw-calificar": "calificar"}
+                "androidf-records": "records", "androidf-entrenar": "train", "androidf-sesiones": "sessions", "androidf-pocomar": "spot-poco-mar"}
+WEAR = {"wear-hoy": "hoy", "wear-pronostico": "pronostico", "wear-sesion": "agua", "wear-inicio": "sesion", "wear-aviso": "aviso", "wear-ola": "ola", "wear-takeoff": "takeoff", "wear-avisos": "aviso-agua",
+        "wear-resumen": "resumen", "wear-calificar": "calificar", "wear-entrenar": "entrenar-pre", "wear-historial": "historial"}
 
 
 def folder(lang, platform):
+    if CAPS:
+        return os.path.join(CAPS, lang, platform)
+    if platform == "garmin":
+        return SCREENS
     return os.path.join(SCREENS, "" if lang == "es" else lang, platform)
+
+
+def find(lang, platform, name, ext):
+    p = os.path.join(folder(lang, platform), name + ext)
+    return p if os.path.exists(p) else None
 
 
 def android_phone(path):
@@ -79,28 +97,23 @@ def android_full(path):
 def main():
     out = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
     os.makedirs(out, exist_ok=True)
+    missing = []
     for lang in WI.LANGS:
-        for name, src in WI.APPLE_WATCH.items():
-            WI.save(WI.trim(WI.SC.watch_shot(os.path.join(folder(lang, "apple-watch"), src + ".png"))), out,
-                    "%s-%s" % (name, lang), width=360)
-        for name, src in IPHONE.items():
-            WI.save(WI.SC.phone_shot(os.path.join(folder(lang, "iphone"), src + ".jpg")), out, "%s-%s" % (name, lang),
-                    width=440, quality=82)
-        for name, src in ANDROID.items():
-            WI.save(android_phone(os.path.join(folder(lang, "android"), src + ".jpg")), out, "%s-%s" % (name, lang),
-                    width=440, quality=82)
-        for name, src in APPLE_WATCH_MORE.items():
-            WI.save(WI.trim(WI.SC.watch_shot(os.path.join(folder(lang, "apple-watch"), src + ".png"))), out,
-                    "%s-%s" % (name, lang), width=360)
-        for name, src in ANDROID_FULL.items():
-            WI.save(android_full(os.path.join(folder(lang, "android"), src + ".jpg")), out, "%s-%s" % (name, lang),
-                    width=440, quality=82)
-        if ESFERA:
-            face = os.path.join(ESFERA, "esfera-modular-%s.png" % ("en" if lang == "en" else "es"))
-            WI.save(WI.trim(WI.SC.watch_shot(face)), out, "aw-esfera-%s" % lang, width=360)
-        for name, src in WEAR.items():
-            WI.save(WI.wear_watch(Image.open(os.path.join(folder(lang, "wear-os"), src + ".png")), 360), out,
-                    "%s-%s" % (name, lang))
+        def each(table, platform, ext, draw, **kw):
+            for name, src in table.items():
+                p = find(lang, platform, src, ext)
+                if not p:
+                    missing.append("%s/%s/%s%s" % (lang, platform, src, ext))
+                    continue
+                WI.save(draw(p), out, "%s-%s" % (name, lang), **kw)
+        each(GARMIN, "garmin", ".png", lambda p: WI.trim(WI.SI.garmin_watch(Image.open(p), 130)))
+        each(APPLE_WATCH, "apple-watch", ".png", lambda p: WI.trim(WI.SC.watch_shot(p)), width=360)
+        each(IPHONE, "iphone", ".jpg", WI.SC.phone_shot, width=440, quality=82)
+        each(ANDROID, "android", ".jpg", android_phone, width=440, quality=82)
+        each(ANDROID_FULL, "android", ".jpg", android_full, width=440, quality=82)
+        each(WEAR, "wear-os", ".png", lambda p: WI.wear_watch(Image.open(p), 360))
+    if missing:
+        print("missing:", " ".join(missing))
 
 
 if __name__ == "__main__":
