@@ -138,7 +138,7 @@
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
   .links { display: none; gap: 12px; font-weight: 500; }
   .links a { color: var(--label); white-space: nowrap; } .links a:hover { color: var(--text); }
-  @media (min-width: 1180px) { .links { display: flex; } }  /* from where the page is at its widest: nine links (Fotógrafos since 25/11/2026) */
+  @media (min-width: 1180px) { .links { display: flex; } }  /* from where the page is at its widest: eight links (Fotógrafos since 25/11/2026; Entrenar out, inside Qué hace, since 1/12/2026) */
   .langs { display: flex; gap: 2px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 3px; }
   .langs button { font: 600 .78rem/1 var(--head); letter-spacing: .06em; color: var(--label); background: none; border: 0; border-radius: 999px; padding: 7px 10px; cursor: pointer; }
   .langs button[aria-pressed="true"] { background: rgba(255, 255, 255, .16); color: var(--text); }
@@ -542,7 +542,7 @@
 
 <nav class="bar" id="bar"><div class="wrap">
   <a class="brand" href="#"><img src="web/icono.png" width="32" height="32" alt=""><span>Surf Dawn</span></a>
-  <div class="links"><a href="#dia" data-t="lDay">Cómo funciona</a><a href="funciones.html#es" data-t="lDoes">Qué hace</a><a href="#entrenar" data-t="t4">Entrenar</a><a href="#garmin">Garmin</a><a href="#apple">Apple</a><a href="#android">Android</a><a href="#preguntas" data-t="lFaq">Preguntas</a><a href="fotografos.html#es" data-t="lPhot">Fotógrafos</a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a></div>
+  <div class="links"><a href="#dia" data-t="lDay">Cómo funciona</a><a href="funciones.html#es" data-t="lDoes">Qué hace</a><a href="#garmin">Garmin</a><a href="#apple">Apple</a><a href="#android">Android</a><a href="#preguntas" data-t="lFaq">Preguntas</a><a href="fotografos.html#es" data-t="lPhot">Fotógrafos</a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a></div>
   <div class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
   <a class="btn ghost small nav-man pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/></svg><span data-t="lMan">Manual</span></a>
   <a class="btn small nav-cta" href="#instalar" data-t="install">Instalar gratis</a>
@@ -804,25 +804,9 @@
   </article>
 </section>
 
-<section id="fotos" aria-labelledby="fo-h">
-  <div class="teaser">
-    <div>
-      <span class="eyebrow"><span data-t="foE">Fotos</span><span class="new" data-t="foNew">Nuevo</span></span>
-      <h2 id="fo-h" data-t="foH">Tu ola, en foto.</h2>
-      <p class="pitch" data-t="foP">Los fotógrafos de tu playa suben el álbum del día, y en tu sesión aparecen las fotos que caen en tus olas. Arriba, la foto del día de cada uno; en cada álbum, cómo estaba el mar. ¿Entraste sin reloj? Anotas tu sesión y ves las fotos de tu horario. Las pides directo al fotógrafo.</p>
-      <div class="actions"><a class="btn" href="#instalar" data-t="foCta">Descarga la app</a><a class="btn ghost small" href="fotografos.html#es" data-t="foJoin">¿Sacas fotos? Súmate →</a></div>
-    </div>
-    <div class="photo" style="background-image:url('web/foto-tubo.jpg')" role="img" aria-label="Una ola rompiendo en Uruguay, foto de @vistaleste" data-t-label="foAlt"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span data-t="credit">Uruguay · foto @vistaleste</span></span></div>
-  </div>
-</section>
-
-<div class="photoband" style="background-image:url('web/foto-verde.jpg')">
-  <p data-h="pb2">Tu próxima buena sesión <em>ya está en el pronóstico.</em></p>
-  <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span data-t="credit">Uruguay · foto @vistaleste</span></span>
-</div>
-
+<!-- Train is a part of What it does (1/12/2026): no link of its own on top; #entrenar still lands here -->
 <section id="entrenar" aria-labelledby="e-h">
-  <span class="eyebrow" data-t="eE">Entrenar · en casa</span>
+  <span class="eyebrow" data-t="eE">Qué hace · Entrenar en casa</span>
   <h2 id="e-h" data-t="eH">El surf también se entrena en seco.</h2>
   <p class="lead" data-t="eLead">Tres rutinas cortas: una antes de salir, una al volver y la apnea. El reloj o el teléfono te llevan ejercicio por ejercicio, con una figura que hace cada movimiento.</p>
   <div class="drills">
@@ -857,6 +841,24 @@
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg><b data-t="tv4">En todos tus relojes</b><p data-t="tv4p">En Garmin, Apple Watch y Wear OS, y en el teléfono; queda en Garmin Connect, Salud o Health Connect</p></div>
   </div>
 </section>
+
+<section id="fotos" aria-labelledby="fo-h">
+  <div class="teaser">
+    <div>
+      <span class="eyebrow"><span data-t="foE">Fotos</span><span class="new" data-t="foNew">Nuevo</span></span>
+      <h2 id="fo-h" data-t="foH">Tu ola, en foto.</h2>
+      <p class="pitch" data-t="foP">Los fotógrafos de tu playa suben el álbum del día, y en tu sesión aparecen las fotos que caen en tus olas. Arriba, la foto del día de cada uno; en cada álbum, cómo estaba el mar. ¿Entraste sin reloj? Anotas tu sesión y ves las fotos de tu horario. Las pides directo al fotógrafo.</p>
+      <div class="actions"><a class="btn" href="#instalar" data-t="foCta">Descarga la app</a><a class="btn ghost small" href="fotografos.html#es" data-t="foJoin">¿Sacas fotos? Súmate →</a></div>
+    </div>
+    <div class="photo" style="background-image:url('web/foto-tubo.jpg')" role="img" aria-label="Una ola rompiendo en Uruguay, foto de @vistaleste" data-t-label="foAlt"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span data-t="credit">Uruguay · foto @vistaleste</span></span></div>
+  </div>
+</section>
+
+<div class="photoband" style="background-image:url('web/foto-verde.jpg')">
+  <p data-h="pb2">Tu próxima buena sesión <em>ya está en el pronóstico.</em></p>
+  <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span data-t="credit">Uruguay · foto @vistaleste</span></span>
+</div>
+
 
 <section id="garmin" aria-labelledby="g-h">
   <span class="eyebrow">Garmin · Connect IQ</span>
@@ -1202,7 +1204,7 @@ const T = {
     t3: "Your numbers and records", t3p: "When you surf best, and your best marks", t4: "Train", t4p: "Routines before and after the water, and apnea",
     pWatchH: "All on your wrist.", pWatch: "Forecast, Today and the morning alert, with complications and the Smart Stack. Session counts your waves and saves it to Health (on the Ultra, with the water the watch measures). And Train, without your phone.",
     aStore: "Download on the App Store", aFree: "Free · No ads, no account", ciqTop: "For your Garmin, on", aReq: "iPhone with iOS 17 or later; Apple Watch with watchOS 10 or later.", nApple: "iPhone and Apple Watch",
-    eE: "Train · at home", eH: "Surfing is trained on dry land too.",
+    eE: "What it does · Train at home", eH: "Surfing is trained on dry land too.",
     eLead: "Three short routines: one before you head out, one when you're back and apnea. Your watch or your phone takes you through each exercise, with a figure doing every move.",
     e1w: "Before you head out · 5 min", e1h: "Pre-surf", why: "What for",
     e1p: "Seven movement exercises, not long stretches: Cat Camel, Bird Dog, lunge with twist, arm circles, heel raises, a squat in your stance and the pop-up.",
@@ -1328,7 +1330,7 @@ const T = {
     t3: "Seus números e recordes", t3p: "Quando você surfa melhor e as suas melhores marcas", t4: "Treinar", t4p: "Rotinas antes e depois da água, e apneia",
     pWatchH: "Tudo no pulso.", pWatch: "Previsão, Hoje e o alerta da manhã, com complicações e o Smart Stack. O Sessão conta as suas ondas e salva no app Saúde (nos Ultra, com a água que o relógio mede). E o Treinar, sem o celular.",
     aStore: "Baixar na App Store", aFree: "Grátis · Sem anúncios nem conta", ciqTop: "Para o seu Garmin, na", aReq: "iPhone com iOS 17 ou mais recente; Apple Watch com watchOS 10 ou mais recente.", nApple: "iPhone e Apple Watch",
-    eE: "Treinar · em casa", eH: "O surf também se treina em terra.",
+    eE: "O que faz · Treinar em casa", eH: "O surf também se treina em terra.",
     eLead: "Três rotinas curtas: uma antes de sair, uma na volta e a apneia. O relógio ou o celular te guiam exercício por exercício, com uma figura que faz cada movimento.",
     e1w: "Antes de sair · 5 min", e1h: "Pré-surf", why: "Para quê",
     e1p: "Sete exercícios de movimento, não alongamentos longos: Cat Camel, Bird Dog, avanço com giro, círculos de braços, elevação de calcanhar, agachamento na sua base e pop-up.",
