@@ -1239,6 +1239,42 @@
   "viMore": {
    "en": "See how it looks →",
    "pt": "Veja como fica →"
+  },
+  "maE": {
+   "en": "The weather map",
+   "pt": "O mapa do tempo"
+  },
+  "maH": {
+   "en": "Watch the swell coming.",
+   "pt": "Veja o swell chegando."
+  },
+  "maLead": {
+   "en": "The waves and the wind on the move, on the map, up to 10 days ahead.",
+   "pt": "As ondas e o vento em movimento, no mapa, até 10 dias."
+  },
+  "maK": {
+   "en": "iPhone and Android",
+   "pt": "iPhone e Android"
+  },
+  "maH3": {
+   "en": "The waves, on the move.",
+   "pt": "As ondas, em movimento."
+  },
+  "maP": {
+   "en": "Streaks that flow where the waves are heading or the wind is blowing, over colors from green to violet: waves, swell, wind and period, hour by hour up to 10 days.",
+   "pt": "Tracinhos que fluem para onde vão as ondas ou sopra o vento, sobre cores do verde ao violeta: ondas, swell, vento e período, hora a hora até 10 dias."
+  },
+  "maSwell": {
+   "en": "<strong>The swell that's coming:</strong> when it reaches your spot, how big, what period, and how long to go. Tap it and the map goes to the storm and follows it to your beach.",
+   "pt": "<strong>O swell que vem:</strong> quando chega ao seu pico, de que tamanho e período, e quanto falta. Toque e o mapa vai até a tempestade e a segue até a sua praia."
+  },
+  "maMore": {
+   "en": "How to read it →",
+   "pt": "Como se lê →"
+  },
+  "maAlt": {
+   "en": "The waves off La Plage on Surf Dawn's weather map, with flowing streaks",
+   "pt": "As ondas em frente a La Plage no mapa do tempo do Surf Dawn, com tracinhos que fluem"
   }
  },
  "fotografos": {

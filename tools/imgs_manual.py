@@ -53,14 +53,18 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-album": "album-vistaleste", "iphone-erestu": "foto-album",
           # Tus picos with the demo's trips around the world (-screenshots -demo -mundo): the world (-page spots), Bali
           # (-page spots-zona -zona ID-BAL-BUK: the spots you're missing)
-          "iphone-viajes": "mundo", "iphone-porconocer": "bali"}
+          "iphone-viajes": "mundo", "iphone-porconocer": "bali",
+          # the weather map at La Plage, the real forecast (no -demo): -page tiempo -capa waves|wind -quieto, and «El swell
+          # que viene» (-page tiempo-swell -quieto)
+          "iphone-viento": "tiempo-viento", "iphone-swell": "tiempo-swell"}
 ANDROID = {"android-pronostico": "forecast"}
 # the whole screen, in a phone of its own (androidf-*: not cut like the home page's)
 ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-pico": "spot", "androidf-mapa": "tiempo",
                 "androidf-outlook": "outlook", "androidf-sesion": "session", "androidf-fotos": "fotos-dia",
                 "androidf-records": "records", "androidf-entrenar": "train", "androidf-sesiones": "sessions", "androidf-pocomar": "spot-poco-mar",
                 "androidf-anio": "anio-mes", "androidf-mispicos": "profile",
-                "androidf-viajes": "mundo", "androidf-porconocer": "bali"}
+                "androidf-viajes": "mundo", "androidf-porconocer": "bali",
+                "androidf-viento": "tiempo-viento", "androidf-swell": "tiempo-swell"}
 WEAR = {"wear-hoy": "hoy", "wear-pronostico": "pronostico", "wear-sesion": "agua", "wear-inicio": "sesion", "wear-aviso": "aviso", "wear-ola": "ola", "wear-takeoff": "takeoff", "wear-avisos": "aviso-agua",
         "wear-resumen": "resumen", "wear-calificar": "calificar", "wear-entrenar": "entrenar-pre", "wear-historial": "historial"}
 

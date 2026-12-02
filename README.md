@@ -38,7 +38,13 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   de Fotos, del álbum de verdad de @vistaleste (la app sin demo), salvo «¿Eres tú?», que solo muestra el demo. Las de viajes (`iphone-viajes`,
   `iphone-porconocer`, `androidf-viajes`, `androidf-porconocer`: Tus picos en el mapa del mundo y los picos por conocer de
   Bali), con el demo de viajes por el mundo: `-screenshots -demo -mundo -page spots` y `-page spots-zona -zona ID-BAL-BUK`
-  (en Android, `--ez mundo true --es zona ID-BAL-BUK`); en la carpeta de `--capturas` se llaman `mundo` y `bali`. Lo que
+  (en Android, `--ez mundo true --es zona ID-BAL-BUK`); en la carpeta de `--capturas` se llaman `mundo` y `bali`. Las del mapa del tiempo (`iphone-mapa`, `-viento`, `-swell` y
+  las `androidf-` iguales) son del pronóstico de verdad en La Plage, sin demo y a la hora real: `-screenshots -page tiempo
+  -capa waves|wind -quieto` y `-page tiempo-swell -quieto` (en Android `--es page tiempo --es capa waves --ez quieto true`,
+  con la ubicación de La Plage puesta antes y `pm clear`); en `--capturas`, `tiempo`, `tiempo-viento` y `tiempo-swell`.
+  El clip del mapa de Inicio (`video/mapa_<idioma>.mp4`, 480 x 600, ~230 KB, con su poster `.jpg`) es una grabación de
+  `-page tiempo -capa waves` (las rayitas en movimiento, `simctl io recordVideo`) recortada a 4:5 con ffmpeg; carga como
+  los de los momentos (`video[data-clip]`), nunca con reducir movimiento o ahorro de datos. Lo que
   todavía no está en las tiendas se marca «Muy pronto». Los avisos de Sesión en el agua, los campos de datos (Marea,
   Olas y viento, Agua) y Anillos también son del simulador de Connect IQ, con compilaciones temporales en una copia
   (los avisos uno por uno; los campos en EL EMIR, con la posición dada; Anillos con un día de actividad escrito), en
