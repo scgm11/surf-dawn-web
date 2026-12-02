@@ -1207,6 +1207,38 @@
   "a16": {
    "en": "Write to us by email or on Instagram. If something's wrong in the app or your spot is missing, tell us in Support.",
    "pt": "Escreva para nós por e-mail ou pelo Instagram. Se algo falha no app ou falta o seu pico, conte para nós no Suporte."
+  },
+  "viE": {
+   "en": "Traveling",
+   "pt": "Em viagem"
+  },
+  "viH": {
+   "en": "Surf all over the world.",
+   "pt": "Surfe no mundo todo."
+  },
+  "viLead": {
+   "en": "Every trip stays on your map, every session in the local time, and the forecast works in 63 countries.",
+   "pt": "Cada viagem fica no seu mapa, cada sessão na hora de lá, e a previsão funciona em 63 países."
+  },
+  "viK": {
+   "en": "Your spots",
+   "pt": "Seus picos"
+  },
+  "viH3": {
+   "en": "Your trips, on the world map.",
+   "pt": "Suas viagens, no mapa do mundo."
+  },
+  "viP": {
+   "en": "Every trip with its arc from your home and how many kilometers away it was. What would overlap goes together, like South America with its countries, and comes apart as you zoom in. Every trip session in the local time, with your home time in brackets.",
+   "pt": "Cada viagem com o seu arco desde a sua casa e a quantos quilômetros ficou. O que se sobreporia vai junto, como a América do Sul com os seus países, e se separa quando você aproxima. Cada sessão de viagem na hora de lá, com a daqui entre parênteses."
+  },
+  "viMiss": {
+   "en": "<strong>The spots you're missing:</strong> the ones in your areas where you haven't surfed yet, in dotted circles and in the «still to surf» list, so you go and get to know them.",
+   "pt": "<strong>Os picos que faltam:</strong> os das suas regiões onde você ainda não surfou, em círculos pontilhados e na lista «por conhecer», para ir conhecê-los."
+  },
+  "viMore": {
+   "en": "See how it looks →",
+   "pt": "Veja como fica →"
   }
  },
  "fotografos": {

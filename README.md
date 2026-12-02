@@ -35,7 +35,10 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   con los nombres del manual). Las del 1/12/2026 se sacaron así, todas en la mañana del modo demo (EL EMIR, 05:50):
   Garmin del simulador de Connect IQ (`tools/demo.py`, las esferas con `tools/preview.py`), el iPhone y el Apple Watch
   de los simuladores de Xcode (`-screenshots -demo`, `-escenario el-emir`), Android y Wear OS de los emuladores; las
-  de Fotos, del álbum de verdad de @vistaleste (la app sin demo), salvo «¿Eres tú?», que solo muestra el demo. Lo que
+  de Fotos, del álbum de verdad de @vistaleste (la app sin demo), salvo «¿Eres tú?», que solo muestra el demo. Las de viajes (`iphone-viajes`,
+  `iphone-porconocer`, `androidf-viajes`, `androidf-porconocer`: Tus picos en el mapa del mundo y los picos por conocer de
+  Bali), con el demo de viajes por el mundo: `-screenshots -demo -mundo -page spots` y `-page spots-zona -zona ID-BAL-BUK`
+  (en Android, `--ez mundo true --es zona ID-BAL-BUK`); en la carpeta de `--capturas` se llaman `mundo` y `bali`. Lo que
   todavía no está en las tiendas se marca «Muy pronto». Los avisos de Sesión en el agua, los campos de datos (Marea,
   Olas y viento, Agua) y Anillos también son del simulador de Connect IQ, con compilaciones temporales en una copia
   (los avisos uno por uno; los campos en EL EMIR, con la posición dada; Anillos con un día de actividad escrito), en
