@@ -246,7 +246,7 @@ MOMENTS = [
             "Abra o Sessão antes de entrar: como está o mar agora e se o relógio está pronto."),
   "screens": [
    {"id": "inicio", "name": T("Antes de entrar", "Before you go in", "Antes de entrar"),
-    "devices": [("A", "web/aw-inicio-{l}.webp", AW, AWH, [(30, 27), (80, 27), (30, 44), (78, 44), (63, 85), (50, 70)]),
+    "devices": [("A", "web/aw-inicio-{l}.webp", AW, AWH, [(30, 27), (80, 27), (30, 62), (76, 62), (17, 15), (47, 82)]),
                 ("G", "web/g-inicio-{l}.webp", GW, GH, [(20, 42), (80, 42), (62, 22), (62, 76), None, None]),
                 ("W", "web/wear-inicio-{l}.webp", WR, WR, [(15, 40), (84, 38), (62, 15), (60, 58), (20, 23), (57, 48)])],
     "spots": [
@@ -456,12 +456,12 @@ MOMENTS = [
             "No celular: as suas sessões onda por onda, as fotos que tiraram de você e os seus números."),
   "screens": [
   {"id": "sesiones", "name": T("Tus sesiones", "Your sessions", "As suas sessões"),
-   "devices": [("I", "web/iphone-sesiones-{l}.webp", IPW, IPH, [(60, 14), (16, 63), (70, 66)]),
-               ("D", "web/androidf-sesiones-{l}.webp", ADW, ADH, [(60, 7), (15, 54), (70, 62)])],
+   "devices": [("I", "web/iphone-sesiones-{l}.webp", IPW, IPH, [(60, 27), (10, 55), (70, 66)]),
+               ("D", "web/androidf-sesiones-{l}.webp", ADW, ADH, [(55, 18), (9, 44), (70, 62)])],
    "spots": [
-    spot("ID", ("Tu mes, en números", "Sesiones, olas, horas en el agua y estrellas; la rayita es el mes pasado entero."),
-               ("Your month, in numbers", "Sessions, waves, hours in the water and stars; the tick is all of last month."),
-               ("O seu mês, em números", "Sessões, ondas, horas na água e estrelas; o tracinho é o mês passado inteiro.")),
+    spot("ID", ("El mar que te tocó", "Cuánto mar tuviste en tus sesiones del mes, y cómo vino contra el mes pasado."),
+               ("The sea you got", "How much sea your sessions had this month, and how it compares with last month."),
+               ("O mar que você pegou", "Quanto mar as suas sessões do mês tiveram, e como veio em relação ao mês passado.")),
     spot("ID", ("Un trofeo en la foto", "Lo llevan las sesiones con uno de tus récords."), ("A trophy on the photo", "Sessions holding one of your records carry it."),
                ("Um troféu na foto", "As sessões com um dos seus recordes levam um.")),
     spot("ID", ("Cada sesión", "El lugar, el día con la hora de ahí, el reloj, las olas y tus estrellas."),
@@ -517,8 +517,8 @@ MOMENTS = [
      spot("ID", ("Compártelo", "Del 15 de diciembre al 15 de enero."), ("Share it", "From December 15 to January 15."), ("Compartilhe", "De 15 de dezembro a 15 de janeiro.")),
     ]},
    {"id": "perfil", "name": T("Tu perfil", "Your profile", "Seu perfil"),
-    "devices": [("I", "web/iphone-mispicos-{l}.webp", IPW, IPH, [(46, 23), (22, 53), (78, 45)]),
-                ("D", "web/androidf-mispicos-{l}.webp", ADW, ADH, [(49, 54), (22, 83), (55, 71)])],
+    "devices": [("I", "web/iphone-mispicos-{l}.webp", IPW, IPH, [(30, 53), (17, 79), (80, 72), (17, 29)]),
+                ("D", "web/androidf-mispicos-{l}.webp", ADW, ADH, [(49, 54), (20, 76), (76, 68), (29, 29)])],
     "spots": [
      spot("ID", ("Tu racha y tus récords", "Y dónde estás hoy más cerca de uno."), ("Your streak and your records", "And where you're closest to one today."),
                ("Sua sequência e seus recordes", "E onde você está hoje mais perto de um.")),
@@ -526,6 +526,9 @@ MOMENTS = [
                ("Your spots on the map", "The world in dots with your areas and your trips; zoom in and out with your fingers."),
                ("Seus picos no mapa", "O mundo em pontos com as suas zonas e as suas viagens; aproxima e afasta com os dedos.")),
      spot("ID", ("Cuántos picos y países", ""), ("How many spots and countries", ""), ("Quantos picos e países", "")),
+     spot("ID", ("Tus números", "En total, este mes y el anterior; adentro eliges cualquier mes o año."),
+               ("Your numbers", "In total, this month and last; inside, pick any month or year."),
+               ("Seus números", "No total, este mês e o anterior; lá dentro você escolhe qualquer mês ou ano.")),
     ]},
   ],
   "cards": [
