@@ -75,3 +75,4 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   redirigiría también los datos de los relojes.
 - Las páginas viejas de `scgm11.github.io/surf-dawn-data/` redirigen acá (con el idioma y la sección).
 - `lastmod` en `sitemap.xml`: el generador la pone en las páginas que cambian; Soporte, Privacidad y testers, a mano. Search Console tiene la propiedad de dominio `surfdawn.app` (registro TXT en GoDaddy) y Bing la verifica con `BingSiteAuth.xml`: no borrar ninguno de los dos.
+- **Las imágenes y los clips llevan su versión** (`?v=` con el hash de su contenido; los de `{l}`, de sus tres idiomas juntos), como el CSS y el JS: el generador se la pone sola (`stamped` en `tools/site_gen.py`). Sin eso, un navegador seguía mostrando un rato la captura vieja de una pantalla después de cambiarla.

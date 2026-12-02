@@ -154,6 +154,29 @@ def version():
 
 V = version()
 
+# Each image or clip of the pages carries its content's hash (?v=), as the CSS and the JS carry V: without it a
+# browser kept the old picture of a screen for a while after the site changed (1/12/2026, the weather map in
+# Cómo funciona). A name with {l} (data-img, filled by site.js) gets the hash of its three languages together.
+MEDIA = re.compile(r'((?:\.\./)*)((?:web|video)/[A-Za-z0-9_{}./-]+\.(?:webp|jpg|jpeg|png|gif|svg|mp4))(?![?\w])')
+_stamps = {}
+
+
+def stamp(name):
+    if name not in _stamps:
+        h = hashlib.sha1()
+        files = [name.replace("{l}", l) for l in ("es", "en", "pt")] if "{l}" in name else [name]
+        for f in files:
+            full = os.path.join(ROOT, f)
+            if os.path.exists(full):
+                h.update(open(full, "rb").read())
+        _stamps[name] = h.hexdigest()[:8]
+    return _stamps[name]
+
+
+def stamped(lay):
+    """Every web/ and video/ file the page names, with ?v= its hash."""
+    return MEDIA.sub(lambda m: m.group(1) + m.group(2) + "?v=" + stamp(m.group(2)), lay)
+
 
 def nav_links(cur, here):
     o = []
@@ -197,6 +220,7 @@ def write(path, meta, body, extra_words=None, css="", js="", head=""):
     page = {"root": root, "title": {l: meta["title"][l] for l in ("en", "pt")}, "desc": {l: meta["desc"][l] for l in ("en", "pt")},
             "words": words, "alts": page_alts(lay)}
     lay = lay.replace("window.PAGE = $page;", "window.PAGE = %s;" % json.dumps(page, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    lay = stamped(lay)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     old = open(full, encoding="utf-8").read() if os.path.exists(full) else None
