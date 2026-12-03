@@ -42,6 +42,10 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   las `androidf-` iguales) son del pronóstico de verdad en La Plage, sin demo y a la hora real: `-screenshots -page tiempo
   -capa waves|wind -quieto` y `-page tiempo-swell -quieto` (en Android `--es page tiempo --es capa waves --ez quieto true`,
   con la ubicación de La Plage puesta antes y `pm clear`); en `--capturas`, `tiempo`, `tiempo-viento` y `tiempo-swell`.
+  Las de Pronóstico (`iphone-pronostico`, `android-pronostico`, `androidf-pronostico`) y las de la hoja que abre el chip
+  «como tu ★★★★ del 7 feb» (`iphone-gemela`, `androidf-gemela`) se rehicieron el 3/12/2026 con las barras de la 0.9.38
+  y la 0.2.15, del mismo demo (EL EMIR, 05:50): `-page forecast` y `-page gemela` (en Android `--es page gemela`); en
+  `--capturas`, `forecast` y `gemela`.
   El clip del mapa de Inicio (`video/mapa_<idioma>.mp4`, 480 x 600, ~230 KB, con su poster `.jpg`) es una grabación de
   `-page tiempo -capa waves` (las rayitas en movimiento, `simctl io recordVideo`) recortada a 4:5 con ffmpeg; carga como
   los de los momentos (`video[data-clip]`), nunca con reducir movimiento o ahorro de datos. Lo que

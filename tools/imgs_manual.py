@@ -56,10 +56,12 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-viajes": "mundo", "iphone-porconocer": "bali",
           # the weather map at La Plage, the real forecast (no -demo): -page tiempo -capa waves|wind -quieto, and «El swell
           # que viene» (-page tiempo-swell -quieto)
-          "iphone-viento": "tiempo-viento", "iphone-swell": "tiempo-swell"}
+          "iphone-viento": "tiempo-viento", "iphone-swell": "tiempo-swell",
+          # the sheet the «como tu ★★★★ del 7 feb» chip opens, in the demo (-page gemela)
+          "iphone-gemela": "gemela"}
 ANDROID = {"android-pronostico": "forecast"}
 # the whole screen, in a phone of its own (androidf-*: not cut like the home page's)
-ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-pico": "spot", "androidf-mapa": "tiempo",
+ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-gemela": "gemela", "androidf-pico": "spot", "androidf-mapa": "tiempo",
                 "androidf-outlook": "outlook", "androidf-sesion": "session", "androidf-fotos": "fotos-dia",
                 "androidf-records": "records", "androidf-entrenar": "train", "androidf-sesiones": "sessions", "androidf-pocomar": "spot-poco-mar",
                 "androidf-anio": "anio-mes", "androidf-mispicos": "profile",
