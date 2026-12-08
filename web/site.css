@@ -33,8 +33,18 @@
   .links a { color: var(--label); white-space: nowrap; } .links a:hover { color: var(--text); }
   @media (min-width: 1180px) { .links { display: flex; } }  /* from where the page is at its widest: eight links (Fotógrafos since 25/11/2026; Entrenar out, inside Qué hace, since 1/12/2026) */
   .langs { display: flex; gap: 2px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 3px; }
-  .langs button { font: 600 .78rem/1 var(--head); letter-spacing: .06em; color: var(--label); background: none; border: 0; border-radius: 999px; padding: 7px 10px; cursor: pointer; }
-  .langs button[aria-pressed="true"] { background: rgba(255, 255, 255, .16); color: var(--text); }
+  .langs a { font: 600 .78rem/1 var(--head); letter-spacing: .06em; color: var(--label); border-radius: 999px; padding: 7px 10px; }
+  .langs a:hover { color: var(--text); }
+  .langs a[aria-current="true"] { background: rgba(255, 255, 255, .16); color: var(--text); }
+  /* the browser's language, offered (web/site.js): a line at the bottom, never the page switching by itself */
+  .langhint { position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 32px); padding: 4px 4px 4px 18px; border-radius: 999px;
+    background: rgba(15, 38, 45, .94); border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font: 600 .95rem/1.2 var(--head); }
+  .langhint a { color: var(--teal); white-space: nowrap; }
+  .langhint button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--label); cursor: pointer; }
+  .langhint button:hover { color: var(--text); background: rgba(255, 255, 255, .08); }
+  .langhint svg { width: 16px; height: 16px; }
   .btn.nav-cta { display: none; }
   @media (min-width: 560px) { .btn.nav-cta { display: inline-flex; } }
   /* the manual: in the links when they show, and as its own button (just the book, on a phone or a small tablet) when they don't */
@@ -461,7 +471,7 @@
   details.menu .panel .cta { margin-top: 10px; justify-content: center; background: var(--teal); color: #052226; border-radius: 999px; }
   @media (min-width: 1180px) { details.menu { display: none; } }
   nav.bar .wrap { position: relative; }
-  @media (max-width: 400px) { nav.bar .wrap { gap: 8px; } .langs button { padding: 7px 8px; } }
+  @media (max-width: 400px) { nav.bar .wrap { gap: 8px; } .langs a { padding: 7px 8px; } }
   footer .flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; max-width: 760px; margin: 0 auto 8px; }
   footer .flinks a { display: inline-block; padding: 10px 2px; }
   footer .flinks a[aria-current="page"] { color: var(--text); }

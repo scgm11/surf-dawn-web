@@ -9,7 +9,7 @@
   title and description in the three languages, the link of the bar it lights up (nav), its picture for the links
   shared (og), the words it takes (words: "site" or "fotografos") and, if any, its own styles (css) or head (head).
   A link to another page is written @<page>[#anchor] (@garmin, @como, @m/agua for a moment): this writes the relative
-  address, and web/site.js adds the language (?lang=en).
+  address, which stays inside the page's language.
 - tools/site/words.json: the English and Portuguese of every data-t / data-h / data-t-label / data-t-alt of the pages
   (each page gets only the ones it uses); tools/site/alts.json: the pictures' alt in the three languages.
 - tools/como_funciona.py: «Cómo funciona», a surf day in eight moments, each its own page (como-funciona/<moment>.html)
@@ -17,9 +17,17 @@
   each language (data-l blocks), straight from there.
 - web/site.css, web/site.js (every page), web/pasos.css, web/pasos.js (the moments) are edited by hand.
 
-It writes index.html, the pages, como-funciona/ and funciones.html (now a redirection to como-funciona/, with its old
-#es-agua addresses). Never edit those: change the sources and run it again. Support, Privacy and the testers' page are
-still standalone files, edited by hand."""
+Each language is a page of its own, with its words already in it: Spanish at the root (garmin.html), English in en/
+(en/garmin.html) and Portuguese in pt/, each its own canonical with hreflang to the other two (x-default: the Spanish
+one). Until 8/12/2026 one Spanish page switched its words in the browser (?lang=en, or the browser's language), so
+Google, which reads in English, saw garmin.html in English and the three ?lang= pointing to it as their canonical:
+«Duplicada: Google ha elegido una versión canónica diferente». A ?lang= or #en of an old link now goes to that
+language's page (the language picked is kept for the next visit), and nothing switches by the browser's language: a
+line offers the other page (web/site.js).
+
+It writes index.html, the pages, como-funciona/, the same in en/ and pt/, and funciones.html (now a redirection to
+como-funciona/, with its old #es-agua addresses). Never edit those: change the sources and run it again. Support,
+Privacy and the testers' page are still standalone files, edited by hand (their languages after the #)."""
 import hashlib
 import html
 import json
@@ -38,6 +46,9 @@ from como_funciona import MOMENTS, TX, ICONS, GLYPH, DAY  # noqa: E402
 from clips import CLIPS  # noqa: E402
 
 LANGS = ("es", "en", "pt")
+PREFIX = {"es": "", "en": "en/", "pt": "pt/"}  # where each language's pages are
+LOCALE = {"es": "es_LA", "en": "en_US", "pt": "pt_BR"}
+LANG_NAME = {"es": "Español", "en": "English", "pt": "Português"}
 PL = {"G": "Garmin", "A": "Apple Watch", "W": "Wear OS", "I": "iPhone", "D": "Android"}
 ORDER = "GAWID"
 PHONES = "ID"
@@ -201,52 +212,169 @@ def foot_links(here):
                     for p, w, es in FOOT)
 
 
+def url_of(path, l):
+    """a page's address in a language, from the site's root: index.html → "" or en/, como-funciona/index.html →
+    como-funciona/ or en/como-funciona/, garmin.html → garmin.html or en/garmin.html"""
+    return PREFIX[l] + ("" if path == "index.html" else path.replace("index.html", ""))
+
+
+# An old address with ?lang= or #en (the store listings, the ads, links shared before 8/12/2026) goes to the page of that
+# language, keeping the rest (?ct= of an ad, the #anchor); without one, the language picked before (the ES / EN / PT of
+# the bar, kept in this browser) if it is another. Never the browser's language: that is only offered (web/site.js),
+# so a search engine reads each page in its own language.
+GO = ('<script>(function () { var A = %s, L = "%s", q = new URLSearchParams(location.search), h = location.hash.match(/^#(es|en|pt)(?![a-z])/),\n'
+      '  w = q.get("lang") || (h && h[1]), asked = !!A[w];\n'
+      '  try { if (asked) localStorage.setItem("lang", w); else w = localStorage.getItem("lang"); } catch (e) {}\n'
+      '  q.delete("lang"); var r = q.toString(), rest = (r ? "?" + r : "") + (h ? "" : location.hash);\n'
+      '  if (A[w] && w !== L) { window.SDGO = 1; location.replace(A[w] + rest); }\n'
+      '  else if (asked || h) { try { history.replaceState(null, "", location.pathname + rest); } catch (e) {} } })();</script>')
+
+
+def lang_head(path, l):
+    """the parts of a page that say its language and where the others are"""
+    cur = PREFIX[l] + path
+    there = {m: rel(url_of(path, m), cur) for m in LANGS}
+    alternates = "\n".join('<link rel="alternate" hreflang="%s" href="https://surfdawn.app/%s">' % (m, url_of(path, m)) for m in LANGS)
+    alternates += '\n<link rel="alternate" hreflang="x-default" href="https://surfdawn.app/%s">' % url_of(path, "es")
+    langs = "".join('<a href="%s" hreflang="%s" lang="%s" title="%s"%s>%s</a>'
+                    % (there[m], m, m, LANG_NAME[m], ' aria-current="true"' if m == l else "", m.upper()) for m in LANGS)
+    return {"lang": l, "locale": LOCALE[l], "path": url_of(path, l), "alternates": alternates, "langs": langs,
+            "localealt": "\n".join('<meta property="og:locale:alternate" content="%s">' % LOCALE[m] for m in LANGS if m != l),
+            "langgo": GO % (json.dumps(there), l)}
+
+
+TAGS = re.compile(r"<(/?)([a-zA-Z][\w-]*)\b[^>]*>")
+
+
+def set_inner(s, name, value):
+    """every element with name="key" (data-t, data-h): what it holds becomes value(key)"""
+    find = re.compile(r'<([a-zA-Z][\w-]*)\b[^>]*\s%s="([\w-]+)"[^>]*>' % name)
+    out, pos = [], 0
+    while True:
+        m = find.search(s, pos)
+        if not m:
+            break
+        tag, depth = m.group(1).lower(), 1
+        for t in TAGS.finditer(s, m.end()):
+            if t.group(2).lower() != tag:
+                continue
+            depth += -1 if t.group(1) else (0 if t.group(0).endswith("/>") else 1)
+            if depth == 0:
+                break
+        else:
+            raise SystemExit("no </%s> after %s" % (tag, m.group(0)))
+        out += [s[pos:m.end()], value(m.group(2))]
+        pos = t.start()
+    return "".join(out) + s[pos:]
+
+
+def set_attr(tag, name, value):
+    v = attr(value)
+    if re.search(r'\s%s="[^"]*"' % name, tag):
+        return re.sub(r'(\s%s=")[^"]*"' % name, lambda m: m.group(1) + v + '"', tag, count=1)
+    return re.sub(r"\s*/?>$", ' %s="%s">' % (name, v), tag)
+
+
+# a file every language shares (web/, video/, the pages edited by hand), named from a page's attribute or its styles
+SHARED = re.compile(r"""(?:(?<==")|(?<==')|(?<=\()|(?<=\(")|(?<=\(')|(?<=, ))((?:\.\./)*)(?=(?:web|video)/|(?:support|privacy|testers)\.html)""")
+
+
+def translate(s, l, words, alts):
+    """the page (written in Spanish) in the language l: its words (data-t, data-h, data-t-label, data-t-alt), the pictures
+    of that language (data-img, data-clip: {l}) and their alt (tools/site/alts.json), the manual, the pages edited by hand
+    (their language after the #); in en/ and pt/, the shared files one folder up. What web/site.js did in the browser
+    until 8/12/2026."""
+    i = LANGS.index(l)
+    if l != "es":
+        w = words[l]
+        s = set_inner(s, "data-t", lambda k: esc(w[k]))
+        s = set_inner(s, "data-h", lambda k: w[k])
+        s = re.sub(r'<[a-zA-Z][^>]*\sdata-t-label="([\w-]+)"[^>]*>', lambda m: set_attr(m.group(0), "aria-label", w[m.group(1)]), s)
+        s = re.sub(r'<[a-zA-Z][^>]*\sdata-t-alt="([\w-]+)"[^>]*>', lambda m: set_attr(m.group(0), "alt", w[m.group(1)]), s)
+        s = s.replace("/manual/Surf-Dawn-manual.pdf", "/manual/Surf-Dawn-manual-%s.pdf" % l)
+        s = re.sub(r'((?:support|privacy|testers)\.html)#es"', r'\1#%s"' % l, s)
+
+    def img(m):
+        tag = m.group(0)
+        d = re.search(r'\sdata-img="([^"]*)"', tag)
+        if d:
+            tag = set_attr(tag, "src", d.group(1).replace("{l}", l))
+        n = re.search(r'\ssrc="[^"]*?web/([a-z0-9-]+?)(?:-(?:es|en|pt))?\.webp', tag)
+        if n and n.group(1) in alts and "data-t-alt=" not in tag:
+            tag = set_attr(tag, "alt", alts[n.group(1)][i])
+        return tag
+    s = re.sub(r"<img\b[^>]*>", img, s)
+    s = re.sub(r'(data-clip="[^"]*?)\{l\}', lambda m: m.group(1) + l, s)
+    s = re.sub(r'\sdata-(?:t|h|t-label|t-alt|img)="[^"]*"', "", s)
+    s = re.sub(r"\sdata-(?:in|lh)(?=[\s>])", "", s)
+    if PREFIX[l]:
+        s = SHARED.sub(lambda m: "../" + m.group(1), s)
+    return s
+
+
 def write(path, meta, body, extra_words=None, css="", js="", head=""):
-    """path: from the site's root; meta: the page's comment (title, desc, nav, og, words, body)"""
+    """path: from the site's root (the Spanish page; en/ and pt/ get theirs); meta: the page's comment (title, desc, nav,
+    og, words, body); body: the page's part, in Spanish with its data-t words, or already written in each language
+    ({"es": …, "en": …, "pt": …}, the moments)"""
     root = rel("", path) if "/" in path else ""
     root = "" if root == "./" else root
     here = meta.get("nav", "")
-    lay = LAYOUT.safe_substitute(
-        title=esc(meta["title"]["es"]), desc=attr(meta["desc"]["es"]), ogtitle=attr(meta.get("ogtitle", meta["title"]["es"])),
-        path="" if path == "index.html" else path.replace("index.html", ""), ogimage=meta.get("og", "web/foto-arriba.jpg"),
-        root=root, v=V, head=head + meta.get("head", ""), css=css + (("<style>\n" + meta["css"] + "</style>") if meta.get("css") else ""),
-        bodyclass=meta.get("body", "page"), sprite=sprite() if "#gl-" in body else "",
-        links=nav_links(path, here), menu=menu_links(here), flinks=foot_links(here),
-        home="@index", install="@instalar", installcur=' aria-current="page"' if here == "instalar" else "",
-        body=body, dialog=DIALOG if "data-video=" in body else "", js=js, page="$page")
-    lay = lay.replace('href="support.html', 'href="%ssupport.html' % root).replace('href="privacy.html', 'href="%sprivacy.html' % root)
-    lay = links(lay, path)
-    words = page_words(lay, meta.get("words", "site"), extra_words or {})
-    page = {"root": root, "title": {l: meta["title"][l] for l in ("en", "pt")}, "desc": {l: meta["desc"][l] for l in ("en", "pt")},
-            "words": words, "alts": page_alts(lay)}
-    lay = lay.replace("window.PAGE = $page;", "window.PAGE = %s;" % json.dumps(page, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-    lay = stamped(lay)
-    full = os.path.join(ROOT, path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    old = open(full, encoding="utf-8").read() if os.path.exists(full) else None
-    if old != lay:
-        CHANGED.add(path)
-    open(full, "w", encoding="utf-8").write(lay)
-    return len(lay)
+    words = alts = None
+    size = 0
+    for l in LANGS:
+        part = body[l] if isinstance(body, dict) else body
+        lay = LAYOUT.safe_substitute(
+            title=esc(meta["title"][l]), desc=attr(meta["desc"][l]),
+            ogtitle=attr(meta.get("ogtitle", meta["title"]["es"]) if l == "es" else meta["title"][l]),
+            ogimage=meta.get("og", "web/foto-arriba.jpg"),
+            root=root, v=V, head=head + meta.get("head", ""), css=css + (("<style>\n" + meta["css"] + "</style>") if meta.get("css") else ""),
+            bodyclass=meta.get("body", "page"), sprite=sprite() if "#gl-" in part else "",
+            links=nav_links(path, here), menu=menu_links(here), flinks=foot_links(here),
+            home="@index", install="@instalar", installcur=' aria-current="page"' if here == "instalar" else "",
+            body=part, dialog=DIALOG if "data-video=" in part else "", js=js, page="$page", **lang_head(path, l))
+        lay = lay.replace('href="support.html', 'href="%ssupport.html' % root).replace('href="privacy.html', 'href="%sprivacy.html' % root)
+        lay = links(lay, path)
+        if words is None:  # from the Spanish page: the words it uses and its pictures
+            words = page_words(lay, meta.get("words", "site"), extra_words or {})
+            alts = page_alts(lay)
+        lay = translate(lay, l, words, alts)
+        page = {"root": PREFIX[l] and "../" + root or root}
+        lay = lay.replace("window.PAGE = $page;", "window.PAGE = %s;" % json.dumps(page, ensure_ascii=False, separators=(",", ":")))
+        lay = stamped(lay)
+        out = PREFIX[l] + path
+        full = os.path.join(ROOT, out)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        old = open(full, encoding="utf-8").read() if os.path.exists(full) else None
+        if old != lay:
+            CHANGED.add(out)
+        open(full, "w", encoding="utf-8").write(lay)
+        size += len(lay)
+    return size
 
 
 CHANGED = set()  # the pages this run changed: their lastmod in the sitemap becomes today
 
 
 def sitemap(paths):
-    """sitemap.xml: every page, with the day it last changed (kept for the ones this run left as they were, and for
-    Support, Privacy and the testers' page, which are edited by hand: bump theirs when you change them)"""
+    """sitemap.xml: every page in its three languages, each with the other two (hreflang), and the day it last changed
+    (kept for the ones this run left as they were, and for Support, Privacy and the testers' page, which are edited by
+    hand: bump theirs when you change them)"""
     import datetime
     f = os.path.join(ROOT, "sitemap.xml")
     old = dict(re.findall(r"<loc>https://surfdawn\.app/([^<]*)</loc><lastmod>([^<]*)</lastmod>", open(f, encoding="utf-8").read())) if os.path.exists(f) else {}
     today = datetime.date.today().isoformat()
     rows = []
-    for p in paths + ["testers.html", "support.html", "privacy.html"]:
-        loc = "" if p == "index.html" else p.replace("index.html", "")
-        when = today if p in CHANGED or loc not in old else old[loc]
-        rows.append("  <url><loc>https://surfdawn.app/%s</loc><lastmod>%s</lastmod></url>" % (loc, when))
-    open(f, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                         + "\n".join(rows) + "\n</urlset>\n")
+    for p in paths:
+        others = "".join('<xhtml:link rel="alternate" hreflang="%s" href="https://surfdawn.app/%s"/>' % (m, url_of(p, m)) for m in LANGS)
+        others += '<xhtml:link rel="alternate" hreflang="x-default" href="https://surfdawn.app/%s"/>' % url_of(p, "es")
+        for l in LANGS:
+            loc = url_of(p, l)
+            when = today if PREFIX[l] + p in CHANGED or loc not in old else old[loc]
+            rows.append("  <url><loc>https://surfdawn.app/%s</loc><lastmod>%s</lastmod>%s</url>" % (loc, when, others))
+    for p in ["testers.html", "support.html", "privacy.html"]:
+        rows.append("  <url><loc>https://surfdawn.app/%s</loc><lastmod>%s</lastmod></url>" % (p, old.get(p, today)))
+    open(f, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 
 
 # ---- «Cómo funciona»: the moments of a surf day ----
@@ -368,7 +496,7 @@ def day_line(l, root):
 
 
 def moment_words():
-    """the home page's strip of the moments, in data-t words (the home page is one Spanish page that switches)"""
+    """the home page's strip of the moments, in data-t words (the home page is written in Spanish, then in each language)"""
     w = {}
     for i, m in enumerate(MOMENTS):
         for k in ("when", "title", "line"):
@@ -402,19 +530,19 @@ def moments_pages():
     n = 0
     for idx, m in enumerate(MOMENTS):
         path = "como-funciona/%s.html" % m["id"]
-        body = "\n".join('<div data-l="%s">%s</div>' % (l, moment(l, idx, m, path, "../")) for l in LANGS)
+        body = {l: links('<div data-l="%s">%s</div>' % (l, moment(l, idx, m, path, "../")), path) for l in LANGS}
         meta = {"nav": "como", "og": m.get("og", "web/foto-azul.jpg"),
                 "title": {l: "%s · %s: %s" % (TX[l]["eyeT"], m["when"][l], m["title"][l]) for l in LANGS},
                 "desc": {l: m["lead"][l] for l in LANGS}}
-        n += write(path, meta, links(body, path), css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V,
+        n += write(path, meta, body, css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V,
                    js='<script src="../web/pasos.js?v=%s"></script>' % V)
     # the way in: what it is, the moments to pick from, and how the colors read
     path = "como-funciona/index.html"
     _, sem = read_page("_semaforo")
-    o = []
+    o = {}
     for l in LANGS:
         t = TX[l]
-        o.append('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
+        o[l] = ('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
                  '<p class="legend2">%s<span><i class="b">beta</i> %s</span></p>%s'
                  '<div class="actions" style="margin-top:22px"><a class="btn" href="@m/%s">%s</a></div></section></main></div>'
                  % (l, esc(t["eye"]), t["h1"], esc(t["lead"]),
@@ -422,20 +550,21 @@ def moments_pages():
                     "<span>%s %s</span>" % (soon_tag(l), esc(t["soonL"])) if "'soon': True" in repr(MOMENTS) else "",
                     t["beta"].replace('href="testers.html#%s"' % l, 'href="../testers.html#es"'),
                     day_line(l, "../"), MOMENTS[0]["id"], esc(t["start"])))
-    body = "\n".join(o) + '\n<main class="wrap">\n' + sem + "\n</main>"
+    body = {l: links(o[l] + '\n<main class="wrap">\n' + sem + "\n</main>", path) for l in LANGS}
     meta = {"nav": "como", "og": "web/foto-azul.jpg", "title": {l: TX[l]["title"] for l in LANGS}, "desc": {l: TX[l]["desc"] for l in LANGS}}
-    n += write(path, meta, links(body, path), css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V)
+    n += write(path, meta, body, css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V)
     return n
 
 
 def redirect_funciones():
-    """funciones.html (1/12/2026 and before) now lives in como-funciona/: #es-agua → como-funciona/agua.html?lang=es"""
+    """funciones.html (1/12/2026 and before) now lives in como-funciona/: #es-agua → como-funciona/agua.html, #en-agua →
+    en/como-funciona/agua.html"""
     ids = [m["id"] for m in MOMENTS]
     s = ('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<title>Surf Dawn · Cómo funciona</title>\n'
          '<meta name="robots" content="noindex">\n<link rel="canonical" href="https://surfdawn.app/como-funciona/">\n'
          '<!-- Written by tools/site_gen.py: «Qué hace» (funciones.html) is now «Cómo funciona», one page per moment. -->\n'
          '<script>(function () { var h = location.hash.match(/^#(es|en|pt)(?:-([a-z]+))?/), ids = %s, m = h && (h[2] === "cuando" ? "entrenar" : h[2]);\n'
-         '  location.replace("como-funciona/" + (m && ids.indexOf(m) >= 0 ? m + ".html" : "") + (h ? "?lang=" + h[1] : "")); })();</script>\n'
+         '  location.replace((h && h[1] !== "es" ? h[1] + "/" : "") + "como-funciona/" + (m && ids.indexOf(m) >= 0 ? m + ".html" : "")); })();</script>\n'
          '<noscript><meta http-equiv="refresh" content="0; url=como-funciona/"></noscript>\n</head>\n<body>\n'
          '<p><a href="como-funciona/">Cómo funciona</a></p>\n</body>\n</html>\n' % json.dumps(ids))
     open(os.path.join(ROOT, "funciones.html"), "w", encoding="utf-8").write(s)
@@ -456,7 +585,7 @@ def main():
         head = ""
         if name == "index":
             body = body.replace("<!--MOMENTS-->", open(os.path.join(SITE, "pages", "_dia.html"), encoding="utf-8").read().replace("<!--LIST-->", home_strip()))
-            head = ('<script>(function () { var m = %s, h = location.hash.slice(1); if (m[h]) { var u = m[h].split("#");\n'
+            head = ('<script>(function () { var m = %s, h = location.hash.slice(1); if (m[h] && !window.SDGO) { var u = m[h].split("#");\n'
                     '  location.replace(u[0] + location.search + (u[1] ? "#" + u[1] : "")); } })();</script>\n' % json.dumps(HOME_MOVED))
         n += write(path, meta, links(body, path), extra_words=mw, head=head)
     n += moments_pages()

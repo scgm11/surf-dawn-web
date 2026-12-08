@@ -3,8 +3,18 @@
 La web de **Surf Dawn** en [surfdawn.app](https://surfdawn.app/), en páginas cortas, cada una con un tema: Inicio
 (`index.html`), Cómo funciona (`como-funciona/`: un día de surf en ocho momentos, cada uno su página), Garmin,
 Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas, Instalar y Contacto, más Soporte, Privacidad y la página de testers
-de Android. Cada página, en español, inglés y portugués (`?lang=en`; Soporte, Privacidad, testers y las direcciones
-viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web en un minuto.
+de Android. Cada página, en español, inglés y portugués, cada idioma con su dirección: el español en la raíz
+(`garmin.html`), el inglés en `en/` (`en/garmin.html`) y el portugués en `pt/`, ya escritas en su idioma, cada una su
+propia canónica con `hreflang` a las otras dos (`x-default`, la española) y las tres en el sitemap; Soporte, Privacidad
+y testers siguen siendo una página con el idioma después del `#` (`#en`). GitHub Pages la publica desde `main`: un push es
+la web en un minuto.
+- **Por qué cada idioma tiene su dirección** (desde el 8/12/2026): antes era una sola página en español que se traducía
+  en el navegador (`?lang=en`, o el idioma del navegador), y Google, que lee en inglés, veía `garmin.html` en inglés con
+  las tres `?lang=` apuntándole como canónica: Search Console la daba por «Duplicada: Google ha elegido una versión
+  canónica diferente a la del usuario». Ahora nada cambia de idioma solo: ES / EN / PT llevan a la misma página en el
+  otro idioma y queda elegido para la próxima visita (`localStorage`); si el navegador está en otro idioma y no se eligió
+  ninguno, una línea abajo lo ofrece («View this page in English»). Un enlace viejo con `?lang=xx` o `#xx` (las fichas de
+  las tiendas, los anuncios con `?ct=`) va desde la cabecera a la página de ese idioma, con el resto de la dirección.
 
 - **Las páginas no se editan a mano** (salvo Soporte, Privacidad y testers): `python3 tools/site_gen.py` las
   escribe todas desde `tools/site/` y `tools/como_funciona.py`, y pone al día `sitemap.xml` (la fecha de las que
@@ -12,9 +22,9 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   de cada página, en español, en `tools/site/pages/<página>.html`, con un comentario arriba que dice su título y su
   descripción en los tres idiomas, qué enlace de la cabecera se marca y su foto para cuando se comparte. Un enlace
   a otra página se escribe `@garmin`, `@como`, `@m/agua` (un momento) o `@fotografos#como`: el generador pone la
-  dirección y `web/site.js` le suma el idioma. El inglés y el portugués de cada `data-t` (el texto), `data-h` (con
-  HTML), `data-t-label` y `data-t-alt` están en `tools/site/words.json` (cada página lleva solo las suyas), y el alt
-  de cada imagen en `tools/site/alts.json`. Los estilos y el script, a mano: `web/site.css` y `web/site.js` (todas),
+  dirección, que queda dentro del idioma de la página. El inglés y el portugués de cada `data-t` (el texto), `data-h` (con
+  HTML), `data-t-label` y `data-t-alt` están en `tools/site/words.json`, y el alt de cada imagen en
+  `tools/site/alts.json`: el generador escribe con ellos `en/` y `pt/` (y la imagen de cada idioma, `data-img` con `{l}`). Los estilos y el script, a mano: `web/site.css` y `web/site.js` (todas),
   `web/pasos.css` y `web/pasos.js` (los momentos). `tools/` no entra en los buscadores (`robots.txt`).
 - **Cómo funciona** (`como-funciona/<momento>.html`: noche, despertar, playa, agua, salir, volviendo, casa, entrenar), pensado
   primero para el celular y para quien nunca abrió la app: arriba, fija, la tira de los ocho momentos con el actual
@@ -27,7 +37,8 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
 - **Direcciones viejas**: la portada era una sola página larga, y sus anclas (`#dia`, `#funciones`, `#semaforo`,
   `#entrenar`, `#fotos`, `#garmin`, `#apple`, `#android`, `#preguntas`, `#instalar`) llevan a su página con un
   script en `index.html` (`HOME_MOVED` en el generador); `funciones.html` («Qué hace», hasta el 1/12/2026) lleva a
-  `como-funciona/`, con `#es-agua` a `como-funciona/agua.html?lang=es`.
+  `como-funciona/`, con `#es-agua` a `como-funciona/agua.html` y `#en-agua` a `en/como-funciona/agua.html`. Las
+  `?lang=` de antes del 8/12/2026 llevan a `en/` o `pt/` (`GO` en el generador).
 - **Las imágenes** van en `web/`. Las pantallas en sus aparatos (`g-*-<idioma>`, `aw-*`, `iphone-*`, `android-*`,
   `androidf-*`, `wear-*`) las dibuja `python3 tools/imgs_manual.py ../surf-dawn [web/] [--capturas <carpeta>]` con
   los dibujos de `tools/web_images.py` del repo de las apps, desde las capturas del manual (`docs/screens`) o, con

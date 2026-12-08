@@ -1,83 +1,48 @@
-// Every page of surfdawn.app (tools/site_gen.py writes them): the language, the links that carry it, the menu, the films,
-// the numbers and the bits that rise into view. Each page brings window.PAGE = { root, title, desc, words }: its
-// title and description in English and Portuguese and the English and Portuguese of the words it uses (data-t: the
-// text, data-h: the inner HTML, data-t-label: the aria-label, data-t-alt: the alt); the Spanish is the page itself.
-// Whole blocks per language are [data-l] (the CSS shows the one of <html lang>).
+// Every page of surfdawn.app (tools/site_gen.py writes them): the language, the menu, the films, the numbers and the
+// bits that rise into view. Each language is a page of its own, already written in it (Spanish at the root, en/, pt/);
+// window.PAGE = { root } says where the site's files are from this page.
 (() => {
   const D = document, H = D.documentElement, P = window.PAGE || {};
-  const desc = D.querySelector('meta[name="description"]');
-  const T = { en: Object.assign({}, P.words && P.words.en), pt: Object.assign({}, P.words && P.words.pt), es: {} };
-  T.en._title = P.title && P.title.en; T.pt._title = P.title && P.title.pt;
-  T.en._desc = P.desc && P.desc.en; T.pt._desc = P.desc && P.desc.pt;
-  const ES = T.es;
-  D.querySelectorAll("[data-t]").forEach(e => { if (!(e.dataset.t in ES)) ES[e.dataset.t] = e.textContent; });
-  D.querySelectorAll("[data-h]").forEach(e => { ES[e.dataset.h] = e.innerHTML; });
-  D.querySelectorAll("[data-t-label]").forEach(e => { ES[e.dataset.tLabel] = e.getAttribute("aria-label"); });
-  D.querySelectorAll("[data-t-alt]").forEach(e => { ES[e.dataset.tAlt] = e.alt; });
-  Object.assign(ES, { _title: D.title, _desc: desc.content });
-  const PDF = { es: "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf",
-                en: "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-en.pdf",
-                pt: "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-pt.pdf" };
-  // the pictures' alt in each language (web/<name>[-es|-en|-pt].webp)
-  const ALTS = P.alts || {};
+  const L = H.lang;
 
-  // a link inside the site carries the language: garmin.html?lang=en#x
-  const withLang = (href, l) => {
-    const i = href.indexOf("#"), base = i < 0 ? href : href.slice(0, i), hash = i < 0 ? "" : href.slice(i);
-    const clean = base.replace(/([?&])lang=[a-z]+&?/, "$1").replace(/[?&]$/, "");
-    return clean + (clean.includes("?") ? "&" : "?") + "lang=" + l + hash;
-  };
-  const inLinks = [...D.querySelectorAll("a[data-in]")];
-  inLinks.forEach(a => { a.dataset.in = a.getAttribute("href"); });
-  // Support, Privacy and the testers' page take the language after the #
-  const hashLinks = [...D.querySelectorAll("a[data-lh]")];
-  hashLinks.forEach(a => { a.dataset.lh = a.getAttribute("href").replace(/#.*/, ""); });
-
-  function setAlts(l) {
-    const i = { es: 0, en: 1, pt: 2 }[l] || 0;
-    D.querySelectorAll("img").forEach(e => {
-      const m = (e.getAttribute("src") || "").match(/web\/([a-z0-9-]+?)(?:-(?:es|en|pt))?\.webp/);
-      if (m && ALTS[m[1]] && !e.dataset.tAlt) e.alt = ALTS[m[1]][i];
-    });
+  // the language: ES / EN / PT in the bar lead to this page in that language, and the pick is kept for the next visit
+  // (an old ?lang= link and the pick go to their page from the head, before anything shows). The browser's language
+  // only offers its page, in a line at the bottom: the page never switches by itself, so a search engine reading in
+  // English sees each page in its own language.
+  const keep = l => { try { localStorage.setItem("lang", l); } catch (e) {} };
+  const there = {};
+  D.querySelectorAll(".langs a[hreflang]").forEach(a => {
+    there[a.hreflang] = a;
+    a.addEventListener("click", () => keep(a.hreflang));
+  });
+  let picked = null;
+  try { picked = localStorage.getItem("lang"); } catch (e) {}
+  const nav = (navigator.languages && navigator.languages[0] || navigator.language || "").slice(0, 2).toLowerCase();
+  const want = nav === "pt" || nav === "es" ? nav : nav ? "en" : null;
+  if (!window.SDGO && !picked && want && want !== L && there[want]) {
+    const SAY = { es: ["Ver esta página en español", "Cerrar"], en: ["View this page in English", "Close"],
+                  pt: ["Ver esta página em português", "Fechar"] };
+    const hint = D.createElement("div");
+    hint.className = "langhint";
+    hint.lang = want;
+    const go = D.createElement("a");
+    go.href = there[want].getAttribute("href") + location.hash;
+    go.hreflang = want;
+    go.textContent = SAY[want][0];
+    go.addEventListener("click", () => keep(want));
+    const x = D.createElement("button");
+    x.type = "button";
+    x.setAttribute("aria-label", SAY[want][1]);
+    x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.addEventListener("click", () => { keep(L); hint.remove(); });
+    hint.append(go, x);
+    D.body.append(hint);
   }
+
   const nums = [...D.querySelectorAll("[data-n]")];
   let counted = 1;
-  const drawNums = () => nums.forEach(e => { e.textContent = Math.round(e.dataset.n * counted).toLocaleString(H.lang === "en" ? "en-US" : "de-DE"); });
-
-  function setLang(l) {
-    if (!T[l]) l = "es";
-    const d = T[l];
-    H.lang = l;
-    D.title = d._title || ES._title;
-    desc.content = d._desc || ES._desc;
-    D.querySelectorAll("[data-t]").forEach(e => { const s = d[e.dataset.t] || ES[e.dataset.t]; if (s) e.textContent = s; });
-    D.querySelectorAll("[data-h]").forEach(e => { const s = d[e.dataset.h] || ES[e.dataset.h]; if (s) e.innerHTML = s; });
-    D.querySelectorAll("[data-t-label]").forEach(e => { const s = d[e.dataset.tLabel] || ES[e.dataset.tLabel]; if (s) e.setAttribute("aria-label", s); });
-    D.querySelectorAll("[data-t-alt]").forEach(e => { const s = d[e.dataset.tAlt] || ES[e.dataset.tAlt]; if (s) e.alt = s; });
-    D.querySelectorAll("[data-img]").forEach(e => { e.src = e.dataset.img.replace("{l}", l); });
-    inLinks.forEach(a => { a.setAttribute("href", withLang(a.dataset.in, l)); });
-    hashLinks.forEach(a => { a.setAttribute("href", a.dataset.lh + "#" + l); });
-    D.querySelectorAll(".pdf-link").forEach(a => { a.href = PDF[l]; });
-    D.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-    setAlts(l);
-    drawNums();
-    try { localStorage.setItem("lang", l); } catch (e) {}
-    D.dispatchEvent(new CustomEvent("sd-lang", { detail: l }));
-  }
-  D.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
-    setLang(b.dataset.lang);
-    const keep = /^#(es|en|pt)(?![a-z])/.test(location.hash) ? "" : location.hash;
-    try { history.replaceState(null, "", withLang(location.pathname + location.search, b.dataset.lang) + keep); } catch (e) {}
-  }));
-  // the language: ?lang=, an old #es / #en / #pt, the one picked before, or the browser's
-  let lang = new URLSearchParams(location.search).get("lang");
-  if (!T[lang]) { const h = location.hash.match(/^#(es|en|pt)(?![a-z])/); lang = h && h[1]; }
-  if (!T[lang]) { try { lang = localStorage.getItem("lang"); } catch (e) { lang = null; } }
-  if (!T[lang]) {
-    const n = (navigator.languages && navigator.languages[0] || navigator.language || "es").slice(0, 2).toLowerCase();
-    lang = n === "pt" ? "pt" : n === "es" ? "es" : "en";
-  }
-  setLang(lang);
+  const drawNums = () => nums.forEach(e => { e.textContent = Math.round(e.dataset.n * counted).toLocaleString(L === "en" ? "en-US" : "de-DE"); });
+  drawNums();
 
   // the menu on a phone: it closes on a pick, outside it or with Escape
   const menu = D.querySelector("details.menu");
@@ -131,16 +96,14 @@
     const cio = new IntersectionObserver(seen => seen.forEach(s => {
       const v = s.target;
       if (s.isIntersecting) {
-        const want = v.dataset.clip.replace("{l}", H.lang);
-        if (v.dataset.on !== want) { v.classList.remove("on"); v.src = want; v.dataset.on = want; }
+        const clip = v.dataset.clip;
+        if (v.dataset.on !== clip) { v.classList.remove("on"); v.src = clip; v.dataset.on = clip; }
         v.play().catch(() => {});
       } else if (v.dataset.on) {
         v.pause();
       }
     }), { threshold: .5 });
     clips.forEach(v => cio.observe(v));
-    // another language: the clips on screen change to that language's (their words are in the picture)
-    D.addEventListener("sd-lang", () => clips.forEach(v => { if (v.dataset.on) { cio.unobserve(v); cio.observe(v); } }));
   }
 
   // an ad's campaign token: a link like surfdawn.app/?ct=meta-video-ios-es carries it to the App Store buttons
@@ -158,7 +121,7 @@
   if (dlg) {
     const film = dlg.querySelector("video"), root = P.root || "";
     const open = name => {
-      const l = H.lang, upright = matchMedia("(max-aspect-ratio: 4/5)").matches;
+      const l = L, upright = matchMedia("(max-aspect-ratio: 4/5)").matches;
       const both = name === "lanzamiento" || name === "dia";
       const file = both ? name + "_" + (upright ? "9x16_" : "16x9_") + l : "corto_" + name + "_" + l;
       dlg.classList.toggle("tall", !both || upright);

@@ -46,7 +46,6 @@
     const dev = e.target.closest(".devsel button");
     if (dev) { const scr = dev.closest(".scr"); setDevice(scr, dev.dataset.d); store("dev-" + kind(dev.dataset.d), dev.dataset.d); center(dev.parentElement, dev, true); }
   });
-  D.addEventListener("sd-lang", open);
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   open();
   // opened without a screen in the address: on top, on the title
