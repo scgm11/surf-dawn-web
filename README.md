@@ -35,7 +35,10 @@ viejas, también `#en`). GitHub Pages la publica desde `main`: un push es la web
   con los nombres del manual). Las del 1/12/2026 se sacaron así, todas en la mañana del modo demo (EL EMIR, 05:50):
   Garmin del simulador de Connect IQ (`tools/demo.py`, las esferas con `tools/preview.py`), el iPhone y el Apple Watch
   de los simuladores de Xcode (`-screenshots -demo`, `-escenario el-emir`), Android y Wear OS de los emuladores; las
-  de Fotos, del álbum de verdad de @vistaleste (la app sin demo), salvo «¿Eres tú?», que solo muestra el demo. Las de viajes (`iphone-viajes`,
+  de Fotos, del álbum de verdad de @vistaleste (la app sin demo), salvo «¿Eres tú?» (`iphone-erestu`), que solo sale en
+  el demo (`-page foto-album`): esa captura lleva encima una muestra de su álbum (BIKINI, 27/11/2026, FGR1633, una
+  derecha como la ola del demo), con el chip de la hora y «Usar de portada» redibujados sobre la foto; y
+  `iphone-sumarse` (Fotógrafos, «Desde la app»), que es `-page sumarse-listo`. Las de viajes (`iphone-viajes`,
   `iphone-porconocer`, `androidf-viajes`, `androidf-porconocer`: Tus picos en el mapa del mundo y los picos por conocer de
   Bali), con el demo de viajes por el mundo: `-screenshots -demo -mundo -page spots` y `-page spots-zona -zona ID-BAL-BUK`
   (en Android, `--ez mundo true --es zona ID-BAL-BUK`); en la carpeta de `--capturas` se llaman `mundo` y `bali`. Las del mapa del tiempo (`iphone-mapa`, `-viento`, `-swell` y

@@ -281,12 +281,12 @@
    "pt": "Menos celular. <em>Mais ondas.</em>"
   },
   "h1": {
-   "en": "The best waves of the day, <em>on your wrist.</em>",
-   "pt": "As melhores ondas do dia, <em>no seu pulso.</em>"
+   "en": "From the forecast <em>to the photo of your wave.</em>",
+   "pt": "Da previsão <em>à foto da sua onda.</em>"
   },
   "lead": {
-   "en": "Surf Dawn works out the best hours at your spot from the waves, the wind and the tide, tells you in the morning where to go, and in the water counts every wave you catch.",
-   "pt": "O Surf Dawn calcula as melhores horas do seu pico com as ondas, o vento e a maré, avisa de manhã para onde ir, e na água conta cada onda que você pega."
+   "en": "Before, Surf Dawn picks the best hours at your spot, tells you in the morning where to go and gets you ready to paddle out. In the water, it counts every wave you catch. After, it brings you the photos taken of you and keeps your sessions, your boards and your numbers.",
+   "pt": "Antes, o Surf Dawn escolhe as melhores horas do seu pico, avisa de manhã para onde ir e te prepara para entrar. Na água, conta cada onda que você pega. Depois, traz as fotos que tiraram de você e guarda as suas sessões, as suas pranchas e os seus números."
   },
   "tr1": {
    "en": "Free",
@@ -1277,8 +1277,32 @@
    "pt": "As ondas em frente a La Plage no mapa do tempo do Surf Dawn, com tracinhos que fluem"
   },
   "nGear": {
-   "en": "Your boards and your fins, each with its own page and the sea it works best in; Your board, the volume and length for your weight and height; and how much you float near a river mouth.",
-   "pt": "Suas pranchas e suas quilhas, cada uma com a sua página e com que mar ela rende; Sua prancha, o volume e o comprimento para o seu peso e a sua altura; e quanto você flutua perto da foz de um rio."
+   "en": "Your boards and your fins, each with its own page and the sea it works best in; Your board, the volume and length for your weight and height; how much you float near a river mouth; and if you shoot surf, you add your photos from the app.",
+   "pt": "Suas pranchas e suas quilhas, cada uma com a sua página e com que mar ela rende; Sua prancha, o volume e o comprimento para o seu peso e a sua altura; quanto você flutua perto da foz de um rio; e, se você fotografa surf, adiciona as suas fotos pelo app."
+  },
+  "foPhE": {
+   "en": "For photographers",
+   "pt": "Para fotógrafos"
+  },
+  "foPhH": {
+   "en": "Do you shoot surf?",
+   "pt": "Você fotografa surf?"
+  },
+  "foPhP": {
+   "en": "Your photos, next to every surfer's wave: the app shows your album to the people who were in the water, and they ask you for them. You set the price; Surf Dawn charges nothing.",
+   "pt": "Suas fotos, ao lado da onda de cada surfista: o app mostra o seu álbum para quem estava na água, e eles pedem as fotos para você. O preço é seu; o Surf Dawn não cobra nada."
+  },
+  "foPhApp": {
+   "en": "Join from the app: in Photos, «Are you a photographer? Add your photos» checks your Drive folder in four steps and writes the request.",
+   "pt": "Entre pelo app: em Fotos, «Você é fotógrafo? Adicione suas fotos» revisa a sua pasta do Drive em quatro passos e monta o pedido."
+  },
+  "foPhCta": {
+   "en": "How to join →",
+   "pt": "Como entrar →"
+  },
+  "foPhAlt": {
+   "en": "A surfer on the sand facing the sea, photo by @vistaleste",
+   "pt": "Um surfista na areia de frente para o mar, foto de @vistaleste"
   }
  },
  "fotografos": {
@@ -1526,9 +1550,41 @@
    "en": "Coming soon",
    "pt": "Em breve"
   },
-  "cApp": {
-   "en": "From the app: in Photos, «Are you a photographer? Add your photos» checks your folder in four steps and writes the request.",
-   "pt": "Pelo app: em Fotos, «Você é fotógrafo? Adicione suas fotos» revisa a sua pasta em quatro passos e monta o pedido."
+  "jE": {
+   "en": "From the app",
+   "pt": "Pelo app"
+  },
+  "jH": {
+   "en": "Join in four steps.",
+   "pt": "Você entra em quatro passos."
+  },
+  "jP": {
+   "en": "In Photos, «Are you a photographer? Add your photos»: the app checks your folder while you set it up and, with the four steps done, writes the request.",
+   "pt": "Em Fotos, «Você é fotógrafo? Adicione suas fotos»: o app revisa a sua pasta enquanto você a prepara e, com os quatro passos prontos, monta o pedido."
+  },
+  "j1": {
+   "en": "Your folder: you paste the link to your Google Drive samples folder, with an album for each day and spot.",
+   "pt": "Sua pasta: você cola o link da sua pasta de amostras no Google Drive, com um álbum por dia e pico."
+  },
+  "j2": {
+   "en": "Public and view-only: the app checks that anyone with the link can see it and that nobody else can add photos to it.",
+   "pt": "Pública e somente leitura: o app confere que qualquer pessoa com o link a vê e que ninguém mais pode adicionar fotos nela."
+  },
+  "j3": {
+   "en": "Prove it's yours: you create an empty folder in it with the name the app gives you, and it finds it on its own.",
+   "pt": "Prove que é sua: você cria dentro dela uma pasta vazia com o nome que o app te dá, e ele a encontra sozinho."
+  },
+  "j4": {
+   "en": "You: your Instagram, where you shoot and, if you like, your WhatsApp. You agree that Surf Dawn shows your samples and send the request by email.",
+   "pt": "Você: o seu Instagram, onde você fotografa e, se quiser, o seu WhatsApp. Você aceita que o Surf Dawn mostre as suas amostras e envia o pedido por e-mail."
+  },
+  "jNote": {
+   "en": "We'll message your Instagram from @surfdawn.app to confirm. With your yes, you show up in Photos without waiting for a new version of the app.",
+   "pt": "Escrevemos para o seu Instagram de @surfdawn.app para confirmar. Com o seu sim, você aparece em Fotos sem esperar uma versão nova do app."
+  },
+  "altSuma": {
+   "en": "Add your photos in Surf Dawn, with the four steps done: your folder, public and view-only, it's yours and you",
+   "pt": "Adicione suas fotos no Surf Dawn, com os quatro passos prontos: sua pasta, pública e somente leitura, é sua e você"
   }
  }
 }

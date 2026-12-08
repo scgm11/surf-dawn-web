@@ -10,7 +10,8 @@ were taken at EL EMIR, the demo morning, see the README). Garmin's are 454 x 454
 PNG 400 px tall, the iPhone's and Android's JPEG 900 px tall, Wear OS's PNG.
 
 The Fotos screens are the real ones of @vistaleste (the app without -demo: his Drive folder), not the demo's drawn
-photos, except «¿Eres tú?», which only the demo can show (a drawn photo, no photographer's name in sight).
+photos. «¿Eres tú?» only the demo can show: its capture carries a sample of his album (BIKINI, 27/11/2026, FGR1633, a
+right like the demo's wave) where the demo draws its photo, with the time and «Usar de portada» drawn again over it.
 
 The photos still come from tools/web_images.py itself. Nothing is written in the apps' repo."""
 import os
@@ -48,9 +49,12 @@ APPLE_WATCH = {"aw-pronostico": "pronostico", "aw-hoy": "hoy", "aw-sesion": "agu
 IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesion": "session", "iphone-records": "records",
           "iphone-outlook": "outlook", "iphone-pico": "spot", "iphone-entrenar": "train", "iphone-sesiones": "sessions", "iphone-pocomar": "spot-poco-mar",
           "iphone-anio": "anio-mes", "iphone-mispicos": "profile-spots",
-          # Fotos: @vistaleste's real ones; «¿Eres tú?» from the demo
+          # Fotos: @vistaleste's real ones; «¿Eres tú?» from the demo (-page foto-album) with a sample of his album
+          # in place of the drawn photo
           "iphone-fotos": "fotos-vistaleste", "iphone-fotodia": "foto-dia-vistaleste", "iphone-fotografo": "fotografo-vistaleste",
           "iphone-album": "album-vistaleste", "iphone-erestu": "foto-album",
+          # «Suma tus fotos» with its four steps done (-page sumarse-listo), on Fotógrafos
+          "iphone-sumarse": "sumarse-listo",
           # Tus picos with the demo's trips around the world (-screenshots -demo -mundo): the world (-page spots), Bali
           # (-page spots-zona -zona ID-BAL-BUK: the spots you're missing)
           "iphone-viajes": "mundo", "iphone-porconocer": "bali",
