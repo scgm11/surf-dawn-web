@@ -1275,6 +1275,10 @@
   "maAlt": {
    "en": "The waves off La Plage on Surf Dawn's weather map, with flowing streaks",
    "pt": "As ondas em frente a La Plage no mapa do tempo do Surf Dawn, com tracinhos que fluem"
+  },
+  "nGear": {
+   "en": "Your boards and your fins, each with its own page and the sea it works best in; Your board, the volume and length for your weight and height; and how much you float near a river mouth.",
+   "pt": "Suas pranchas e suas quilhas, cada uma com a sua página e com que mar ela rende; Sua prancha, o volume e o comprimento para o seu peso e a sua altura; e quanto você flutua perto da foz de um rio."
   }
  },
  "fotografos": {
@@ -1517,6 +1521,14 @@
   "altEres": {
    "en": "A photo with the question Is it you? in Surf Dawn",
    "pt": "Uma foto com a pergunta É você? no Surf Dawn"
+  },
+  "soon": {
+   "en": "Coming soon",
+   "pt": "Em breve"
+  },
+  "cApp": {
+   "en": "From the app: in Photos, «Are you a photographer? Add your photos» checks your folder in four steps and writes the request.",
+   "pt": "Pelo app: em Fotos, «Você é fotógrafo? Adicione suas fotos» revisa a sua pasta em quatro passos e monta o pedido."
   }
  }
 }
