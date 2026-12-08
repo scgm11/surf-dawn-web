@@ -126,21 +126,24 @@
   .hours { border-radius: var(--r); padding: 26px 22px 22px; background: radial-gradient(120% 120% at 20% 0%, #17404A, var(--card) 60%); border: 1px solid var(--hair); }
   .hours .head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--head); font-weight: 600; }
   .hours .head span { color: var(--label); font-weight: 500; font-size: .95rem; }
-  .cells { position: relative; display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; margin: 34px 0 8px; }
-  .cells i { height: 68px; border-radius: 7px; display: block; }
+  .cells { position: relative; display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: 88px; align-items: end; gap: 5px; margin: 34px 0 8px; }
+  .cells i { height: 100%; border-radius: 7px; display: block; }  /* each one as tall as its sea (style="height:…") */
   .hours.wait .cells i { transform: scaleY(.12); opacity: .3; }
   .hours.wait .best { opacity: 0; transform: scale(.9); }
   .hours .cells i { transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 45ms), opacity .4s calc(var(--i, 0) * 45ms); }
   .hours .best { transition: opacity .45s .85s, transform .45s .85s; }
   h2 .g { color: var(--green); } h2 .r { color: var(--red); } h2 .ln { display: inline-block; }  /* a line breaks between the two sentences, not inside one */
   .cells .best { position: absolute; top: -12px; bottom: -12px; border: 2px solid var(--text); border-radius: 11px; }
-  .cells .best::before { content: attr(data-l); position: absolute; top: -26px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 .8rem var(--head); color: var(--text); background: var(--teal); color: #052226; padding: 3px 9px; border-radius: 999px; }
+  .cells .best::before { content: attr(data-w); position: absolute; top: -26px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 .8rem var(--head); color: var(--text); background: var(--teal); color: #052226; padding: 3px 9px; border-radius: 999px; }
   .ticks-h { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; color: var(--dim); font: 500 .78rem var(--head); text-align: center; }
   .legend { display: grid; gap: 14px; }
   .legend > div { display: flex; gap: 14px; align-items: flex-start; }
   .legend i { flex: none; width: 34px; height: 34px; border-radius: 10px; margin-top: 2px; }
   .legend b { font-family: var(--head); font-size: 1.15rem; display: block; }
   .legend p { color: var(--label); font-size: .97rem; }
+  .legend i.tall { display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding: 4px 3px 2px; }  /* the bars' height, not a colour */
+  .legend i.tall span { width: 7px; border-radius: 3px; background: var(--label); }
+  .legend i.tall span:nth-child(1) { height: 35%; } .legend i.tall span:nth-child(2) { height: 100%; } .legend i.tall span:nth-child(3) { height: 62%; }
   .scale { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; padding: 14px 16px; border-radius: 16px;
     background: rgba(61, 214, 208, .07); border: 1px solid rgba(61, 214, 208, .25); color: var(--label); font-size: .97rem; }
   .scale svg { flex: none; width: 22px; height: 22px; color: var(--teal); margin-top: 2px; }

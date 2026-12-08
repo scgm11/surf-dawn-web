@@ -401,8 +401,8 @@
    "pt": "<span class=\"ln\"><span class=\"g\">Verde</span>, você entra.</span> <span class=\"ln\"><span class=\"r\">Vermelho</span>, não.</span>"
   },
   "semLead": {
-   "en": "For every hour, Surf Dawn puts together the energy of the waves, the wind and how the swell reaches your beach. You're left with one thing to look at: the color.",
-   "pt": "Para cada hora, o Surf Dawn junta a energia das ondas, o vento e como o swell entra na sua praia. Para você sobra uma coisa só para olhar: a cor."
+   "en": "For every hour, Surf Dawn puts together the energy of the waves, the wind and how the swell reaches your beach. The color tells you whether it's on; the height of the bar, how much sea it brings.",
+   "pt": "Para cada hora, o Surf Dawn junta a energia das ondas, o vento e como o swell entra na sua praia. A cor diz se dá; a altura da barra, quanto mar ela traz."
   },
   "lg1": {
    "en": "Green: it's on",
@@ -427,6 +427,14 @@
   "lg3p": {
    "en": "Under two stars: small, too windy or the swell doesn't reach your beach.",
    "pt": "Menos de duas estrelas: pouco mar, muito vento ou o swell não entra na sua praia."
+  },
+  "lg4": {
+   "en": "Height: how much sea",
+   "pt": "A altura: quanto mar"
+  },
+  "lg4p": {
+   "en": "On the phone, each bar grows with the energy of that hour's waves: the tallest is the day's biggest sea and, on a small day, none reaches the top.",
+   "pt": "No celular, cada barra cresce com a energia das ondas daquela hora: a mais alta é a de mais mar do dia e, num dia pequeno, nenhuma chega ao topo."
   },
   "askH": {
    "en": "How to read it: three questions",
