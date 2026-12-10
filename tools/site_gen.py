@@ -7,7 +7,8 @@
   footer and the scripts).
 - tools/site/pages/<page>.html: each page's own part, in Spanish, with a comment on top (<!--page {json} -->) with its
   title and description in the three languages, the link of the bar it lights up (nav), its picture for the links
-  shared (og), the words it takes (words: "site" or "fotografos") and, if any, its own styles (css) or head (head).
+  shared (og), the words it takes (words: "site" or "fotografos") and, if any, its own styles (css), head (head) or
+  schema.org data (ld: written once, a {"es", "en", "pt"} field in each language, {l} and {url} for the page's).
   A link to another page is written @<page>[#anchor] (@garmin, @como, @m/agua for a moment): this writes the relative
   address, which stays inside the page's language.
 - tools/site/words.json: the English and Portuguese of every data-t / data-h / data-t-label / data-t-alt of the pages
@@ -312,6 +313,29 @@ def translate(s, l, words, alts):
     return s
 
 
+def localized(v, l, url):
+    """a value of the page's structured data in language l: {"es": …, "en": …, "pt": …} takes l's, and in a text {l}
+    becomes l and {url} the page's address in l"""
+    if isinstance(v, dict) and set(v) == set(LANGS):
+        return v[l]
+    if isinstance(v, dict):
+        return {k: localized(x, l, url) for k, x in v.items()}
+    if isinstance(v, list):
+        return [localized(x, l, url) for x in v]
+    if isinstance(v, str):
+        return v.replace("{l}", l).replace("{url}", url)
+    return v
+
+
+def structured(meta, path, l):
+    """the page's schema.org data (ld in its comment), in the page's language: each page with a video describes the one
+    it plays, in its words (until 10/12/2026 en/ and pt/ described the Spanish one, with inLanguage es)"""
+    if not meta.get("ld"):
+        return ""
+    data = {"@context": "https://schema.org", "@graph": localized(meta["ld"], l, "https://surfdawn.app/" + url_of(path, l))}
+    return '<script type="application/ld+json">\n%s\n</script>' % json.dumps(data, indent=1, ensure_ascii=False)
+
+
 def write(path, meta, body, extra_words=None, css="", js="", head=""):
     """path: from the site's root (the Spanish page; en/ and pt/ get theirs); meta: the page's comment (title, desc, nav,
     og, words, body); body: the page's part, in Spanish with its data-t words, or already written in each language
@@ -327,7 +351,7 @@ def write(path, meta, body, extra_words=None, css="", js="", head=""):
             title=esc(meta["title"][l]), desc=attr(meta["desc"][l]),
             ogtitle=attr(meta.get("ogtitle", meta["title"]["es"]) if l == "es" else meta["title"][l]),
             ogimage=meta.get("og", "web/foto-arriba.jpg"),
-            root=root, v=V, head=head + meta.get("head", ""), css=css + (("<style>\n" + meta["css"] + "</style>") if meta.get("css") else ""),
+            root=root, v=V, head=head + meta.get("head", "") + structured(meta, path, l), css=css + (("<style>\n" + meta["css"] + "</style>") if meta.get("css") else ""),
             bodyclass=meta.get("body", "page"), sprite=sprite() if "#gl-" in part else "",
             links=nav_links(path, here), menu=menu_links(here), flinks=foot_links(here),
             home="@index", install="@instalar", installcur=' aria-current="page"' if here == "instalar" else "",
