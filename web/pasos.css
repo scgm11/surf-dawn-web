@@ -209,12 +209,10 @@ html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [d
 .intro h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.02; margin: 0 0 12px; letter-spacing: -.02em; text-wrap: balance; }
 .intro h1 em { font-style: normal; color: var(--teal); }
 .legend2 { display: grid; gap: 6px; margin-top: 14px; color: var(--dim); font-size: .95rem; max-width: 42rem; }
-.legend2 .soon { margin: 0 4px 0 0; }
 
 /* the «Muy pronto» pill, small inside a moment */
-.mom .soon, .legend2 .soon { display: inline-block; vertical-align: 2px; margin: 0 0 0 8px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 146, 64, .14); color: var(--orange);
+.mom .soon { display: inline-block; vertical-align: 2px; margin: 0 0 0 8px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 146, 64, .14); color: var(--orange);
   border: 1px solid rgba(255, 146, 64, .38); font: 600 .7rem var(--head); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; box-shadow: none; }
-.legend2 .soon { margin: 0 4px 0 0; }
 .tl ol { position: relative; }
 
 /* the way in: the day as a line, from the night before to home (site_gen.day_line); down the left on a phone, down the

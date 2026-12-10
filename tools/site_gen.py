@@ -614,11 +614,11 @@ def moments_pages():
     for l in LANGS:
         t = TX[l]
         o[l] = ('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
-                 '<p class="legend2">%s<span><i class="b">beta</i> %s</span></p>%s'
+                 '<p class="legend2"><span><i class="b">beta</i> %s</span></p>%s'
                  '<div class="actions" style="margin-top:22px"><a class="btn" href="@m/%s">%s</a></div></section></main></div>'
                  % (l, esc(t["eye"]), t["h1"], esc(t["lead"]),
-                    # «Muy pronto» in the legend only while some screen or line still carries it
-                    "<span>%s %s</span>" % (soon_tag(l), esc(t["soonL"])) if "'soon': True" in repr(MOMENTS) else "",
+                    # no «Muy pronto» here (10/12/2026, «no parece ir»): nothing on this page carries it, and on a
+                    # moment's page it is on the picture itself
                     t["beta"].replace('href="testers.html#%s"' % l, 'href="../testers.html#es"'),
                     day_line(l, "../"), MOMENTS[0]["id"], esc(t["start"])))
     body = {l: links(o[l] + '\n<main class="wrap">\n' + sem + "\n</main>", path) for l in LANGS}
