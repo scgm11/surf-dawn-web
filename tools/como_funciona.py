@@ -714,7 +714,8 @@ TX = {
            "beta": "Android y Wear OS están en prueba antes de salir en Google Play (<a href=\"testers.html#es\">súmate</a>).",
            "step": "Paso %d de %d", "moments": "Los ocho momentos", "screens": "Pantallas", "device": "Aparato",
            "more": "Además", "only": "Solo en", "usual": "Salvo que diga otra cosa:", "prev": "Antes", "next": "Después",
-           "endH": "¿Lo pruebas?", "inst": "Instalar gratis"},
+           "endH": "¿Lo pruebas?", "inst": "Instalar gratis",
+           "day8": "El día, en ocho momentos", "of": "%d de %d", "close": "Cerrar", "moreN": "Ver %d más"},
     "en": {"eye": "How it works", "eyeT": "Surf Dawn · How it works", "h1": "How it works, <em>step by step.</em>",
            "title": "How Surf Dawn works, step by step",
            "desc": "A surf day in eight moments: the night before, when you wake up, on the beach, in the water, when you come out, on the way back, at home and to train. Every screen explained, on Garmin, Apple Watch, Wear OS, iPhone and Android.",
@@ -724,7 +725,8 @@ TX = {
            "beta": "Android and Wear OS are in testing before they reach Google Play (<a href=\"testers.html#en\">join</a>).",
            "step": "Step %d of %d", "moments": "The eight moments", "screens": "Screens", "device": "Device",
            "more": "Also", "only": "Only on", "usual": "Unless it says otherwise:", "prev": "Before", "next": "After",
-           "endH": "Want to try it?", "inst": "Install for free"},
+           "endH": "Want to try it?", "inst": "Install for free",
+           "day8": "The day, in eight moments", "of": "%d of %d", "close": "Close", "moreN": "See %d more"},
     "pt": {"eye": "Como funciona", "eyeT": "Surf Dawn · Como funciona", "h1": "Como funciona, <em>passo a passo.</em>",
            "title": "Como o Surf Dawn funciona, passo a passo",
            "desc": "Um dia de surf em oito momentos: na noite anterior, ao acordar, na praia, na água, ao sair, voltando, em casa e para treinar. Cada tela explicada, no Garmin, Apple Watch, Wear OS, iPhone e Android.",
@@ -734,7 +736,8 @@ TX = {
            "beta": "Android e Wear OS estão em teste antes de chegar ao Google Play (<a href=\"testers.html#pt\">participe</a>).",
            "step": "Passo %d de %d", "moments": "Os oito momentos", "screens": "Telas", "device": "Aparelho",
            "more": "Também", "only": "Só no", "usual": "Se não disser outra coisa:", "prev": "Antes", "next": "Depois",
-           "endH": "Vamos testar?", "inst": "Instalar grátis"},
+           "endH": "Vamos testar?", "inst": "Instalar grátis",
+           "day8": "O dia, em oito momentos", "of": "%d de %d", "close": "Fechar", "moreN": "Ver mais %d"},
 }
 
 GLYPH = {  # the web's own glyphs (index.html), not the brands' logos

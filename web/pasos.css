@@ -102,16 +102,106 @@ html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [d
 .pl { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 6px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
   font: 600 .8rem var(--head); color: var(--text); white-space: nowrap; }
 .pl .gl { width: 15px; height: 15px; color: var(--teal); }
-/* before and after: at the bottom of the phone */
-.pn { display: flex; justify-content: space-between; gap: 10px; margin: 24px -20px 0; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 5;
-  background: rgba(6, 19, 23, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--hair); }
-.pn a { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 4px 14px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); color: var(--text); }
+/* before and after, at the end of the moment: on a phone the next one as a big card with its icon and what it answers,
+   and before as a line under it (nothing fixed at the bottom but the round button); side by side on a wide screen */
+.pn { display: flex; flex-direction: column-reverse; gap: 6px; margin: 28px 0 0; }
+.pn a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 4px 14px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); color: var(--text); }
 .pn a span { color: var(--dim); font: 600 .76rem var(--head); letter-spacing: .08em; text-transform: uppercase; }
 .pn a b { font: 600 1.02rem/1.2 var(--head); }
 .pn .nx { text-align: right; background: var(--teal); border-color: var(--teal); color: #052226; }
 .pn .nx span { color: rgba(5, 34, 38, .7); }
-.pn > span { flex: 1; }
-@media (min-width: 900px) { .pn { position: static; margin: 28px 0 0; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; } .pn a { flex: 0 1 280px; } }
+.pn .nic, .pn .nt { display: none; }
+@media (max-width: 899px) {
+  .pn .pv { min-height: 44px; padding: 0 4px; background: none; border: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; }
+  .pn .pv span, .pn .pv b { font: 600 .95rem var(--head); color: var(--label); letter-spacing: 0; text-transform: none; }
+  /* «DESPUÉS → · EN LA PLAYA» on one line and what the next moment answers in big, its icon at the left */
+  .pn .nx { position: relative; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; align-content: center; column-gap: 6px; text-align: left; min-height: 82px;
+    padding: 14px 16px 14px 78px; border-radius: 22px; background: radial-gradient(120% 120% at 0% 0%, #17404A 0%, var(--card) 60%); border-color: var(--teal); color: var(--text); }
+  .pn .nx .nic { display: grid; place-items: center; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%;
+    background: var(--teal); color: #052226; font-style: normal; }
+  .pn .nx .nic .ic { width: 24px; height: 24px; }
+  .pn .nx span, .pn .nx b { color: var(--teal); font: 600 .76rem var(--head); letter-spacing: .08em; text-transform: uppercase; }
+  .pn .nx b::before { content: "· "; }
+  .pn .nx .nt { display: block; flex-basis: 100%; color: var(--text); font: 600 1.2rem/1.2 var(--head); margin-top: 3px; }
+  /* the last moment: install, without an icon */
+  .pn .nx.end { padding-left: 18px; }
+  .pn .nx.end b { flex-basis: 100%; color: var(--text); font: 600 1.2rem/1.2 var(--head); letter-spacing: 0; text-transform: none; margin-top: 3px; }
+  .pn .nx.end b::before { content: none; }
+}
+@media (min-width: 900px) { .pn { flex-direction: row; justify-content: space-between; gap: 10px; } .pn a { flex: 0 1 280px; } }
+
+/* a moment on a phone («Una lista que se abre»): no strip of the moments and nothing fixed but a round button
+   with how far along the day, which opens the eight; the bar on top away going down and back going up (web/pasos.js);
+   the screens a row each (site_gen.row), opening in place, where a wide screen has the tabs; «Además», four and the
+   rest behind «Ver N más» */
+.crow, .cmore, .cfab { display: none; }
+@media (max-width: 899px) {
+  .tl { display: none; }
+  body.page nav.bar { transition: transform .2s ease; }
+  body.page nav.bar.hid { transform: translateY(-100%); }
+  body.page footer { padding-bottom: 92px; }
+  .langhint { bottom: calc(90px + env(safe-area-inset-bottom)); }
+
+  .js .mom .tabs { display: none; }
+  .js .crow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; margin-top: 8px; padding: 6px 10px 6px 8px; border-radius: 18px; cursor: pointer;
+    background: rgba(255, 255, 255, .04); border: 1px solid var(--hair); color: var(--text); text-align: left; font: inherit; }
+  .js .tabs + .crow { margin-top: 16px; }
+  .crow > i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(61, 214, 208, .16); color: var(--teal); font: 600 .95rem var(--head); font-style: normal; }
+  .crow .tx { flex: 1; min-width: 0; }
+  .crow .tx b { display: block; font: 600 1.04rem/1.2 var(--head); }
+  .crow .tx small { display: block; color: var(--dim); font-size: .82rem; margin-top: 1px; }
+  .crow .th { flex: none; width: 46px; height: 50px; object-fit: contain; }
+  .crow .cv { flex: none; width: 22px; height: 22px; color: var(--teal); transition: transform .15s; }
+  .crow[aria-expanded="true"] { border-color: var(--teal); background: rgba(61, 214, 208, .1); border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; }
+  .crow[aria-expanded="true"] > i { background: var(--teal); color: #052226; }
+  .crow[aria-expanded="true"] .th { display: none; }
+  .crow[aria-expanded="true"] .cv { transform: rotate(180deg); }
+  .js .crow + .scr { margin-top: 4px; border-top-left-radius: 6px; border-top-right-radius: 6px; }
+  /* the devices: all in sight, without sliding */
+  .scr .devsel { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; overflow: visible; margin: 0 0 4px; padding: 0; }
+  .scr .devsel button { justify-content: center; padding: 0 4px; min-height: 44px; font-size: .84rem; gap: 4px; }
+  .scr .devsel button .gl { width: 15px; height: 15px; }
+  .scr .devsel button i { font-size: .5rem; }
+
+  .js .mcards.fold > .extra { display: none; }
+  .js .cmore { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 50px; margin-top: 8px; border-radius: 16px; cursor: pointer;
+    background: none; border: 1px dashed rgba(61, 214, 208, .5); color: var(--teal); font: 600 1rem var(--head); }
+  .cmore .cv { width: 20px; height: 20px; }
+
+  .cfab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+    background: rgba(12, 31, 37, .96); border: 1px solid rgba(61, 214, 208, .5); color: var(--text); box-shadow: 0 10px 26px rgba(0, 0, 0, .55); }
+  .cfab svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .cfab .tr { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 4; }
+  .cfab .pg { fill: none; stroke: var(--teal); stroke-width: 4; stroke-linecap: round; }
+  .cfab b { position: relative; font: 600 1.2rem/1 var(--head); }
+  .cfab small { font-size: .7rem; color: var(--dim); }
+}
+/* the eight moments, a sheet from the bottom (site_gen.day_sheet) */
+.msheet { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--text); }
+.msheet::backdrop { background: rgba(0, 0, 0, .6); }
+.msheet .pan { position: absolute; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; max-height: 88vh; overflow: auto; padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+  background: #0C1F25; border-radius: 26px 26px 0 0; border-top: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 -20px 40px rgba(0, 0, 0, .5); }
+.msheet .grab { width: 40px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .25); margin: 0 auto 12px; }
+.msheet h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 12px; font: 600 1.15rem var(--head); }
+.msheet h2 small { color: var(--dim); font: 600 .8rem var(--head); letter-spacing: .1em; text-transform: uppercase; }
+.mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mlist a { display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 6px 12px 6px 6px; border-radius: 16px; color: var(--text); background: rgba(255, 255, 255, .03); border: 1px solid var(--hair); }
+.mlist a[aria-current="page"] { border-color: var(--teal); background: rgba(61, 214, 208, .12); }
+.mlist .ring { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--card2); color: var(--teal); flex: none; }
+.mlist [aria-current="page"] .ring { background: var(--teal); color: #052226; }
+.mlist .ring .ic { width: 22px; height: 22px; }
+.mlist .tx { flex: 1; min-width: 0; }
+.mlist .tx small { display: block; color: var(--teal); font: 600 .72rem var(--head); letter-spacing: .1em; text-transform: uppercase; }
+.mlist .tx b { display: block; font: 600 1.02rem/1.2 var(--head); }
+.mclose { display: block; width: 100%; min-height: 48px; margin-top: 10px; border-radius: 16px; cursor: pointer; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
+  color: var(--text); font: 600 1rem var(--head); }
+
+/* a number on the picture and its line, together: touching one marks the other (web/pasos.js) */
+.fdot { cursor: pointer; transition: transform .15s; }
+.fdot.hl { transform: scale(1.3); background: #fff; box-shadow: 0 0 0 6px rgba(61, 214, 208, .45), 0 4px 14px rgba(0, 0, 0, .5); z-index: 2; }
+.calls li { cursor: pointer; border-radius: 14px; padding: 4px 6px; margin: -4px -6px; transition: background .15s; }
+.calls li.hl { background: rgba(61, 214, 208, .13); box-shadow: inset 0 0 0 1px rgba(61, 214, 208, .6); }
+.calls li.hl > i { background: #fff; }
 
 /* the way in (como-funciona/): what it is, the seven to pick from, and how the colors read */
 .intro { padding: 30px 0 0; }

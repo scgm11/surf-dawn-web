@@ -27,10 +27,14 @@ la web en un minuto.
   `tools/site/alts.json`: el generador escribe con ellos `en/` y `pt/` (y la imagen de cada idioma, `data-img` con `{l}`). Los estilos y el script, a mano: `web/site.css` y `web/site.js` (todas),
   `web/pasos.css` y `web/pasos.js` (los momentos). `tools/` no entra en los buscadores (`robots.txt`).
 - **Cómo funciona** (`como-funciona/<momento>.html`: noche, despertar, playa, agua, salir, volviendo, casa, entrenar), pensado
-  primero para el celular y para quien nunca abrió la app: arriba, fija, la tira de los ocho momentos con el actual
-  marcado; en cada momento, una pantalla por vez (sus pestañas), Garmin primero, la imagen de cada aparato con
-  puntos numerados y la explicación de cada número, y tarjetas chicas para lo que no tiene pantalla; abajo, anterior
-  y siguiente. La entrada (`como-funciona/`) muestra los ocho como una línea del día (la hora de la mañana del demo, el ícono y la
+  primero para el celular y para quien nunca abrió la app. En cada momento, una pantalla por vez, Garmin primero, la
+  imagen de cada aparato con puntos numerados y la explicación de cada número (tocar uno marca el otro), y tarjetas
+  chicas para lo que no tiene pantalla. En una pantalla ancha: arriba, fija, la tira de los ocho momentos con el
+  actual marcado, las pantallas en pestañas y, abajo, anterior y siguiente. En el celular (menos de 900 px, desde el 9/12/2026),
+  nada fijo salvo un botón redondo abajo a la derecha con lo que va del día, que abre los ocho en una hoja (`day_sheet`, un
+  `<dialog>`). La cabecera se va al bajar y vuelve al subir; cada pantalla es una fila (`row`) que se abre en su
+  lugar, y puede no haber ninguna abierta. «Además» muestra cuatro tarjetas y el resto atrás de «Ver N más» cuando
+  son más de seis (`FOLD`), y al final va el momento siguiente en una tarjeta grande, con su ícono y lo que contesta. La entrada (`como-funciona/`) muestra los ocho como una línea del día (la hora de la mañana del demo, el ícono y la
   pantalla real, Garmin primero: `DAY` en `tools/como_funciona.py`) y cómo se leen los colores (el semáforo). Los textos,
   las pantallas, dónde cae cada número sobre cada imagen (`devices`, en % del ancho y del alto) y las tarjetas están
   en `tools/como_funciona.py`, escritos enteros en cada idioma. Si cambia una imagen, revisar sus números.

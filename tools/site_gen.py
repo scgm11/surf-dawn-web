@@ -441,6 +441,45 @@ def strip(l, cur, path):
     return "".join(o)
 
 
+CHEV = '<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+FOLD = 6   # «Además» with more cards than this shows the first four on a phone, the rest behind «Ver N más»
+
+
+def row(l, m, s, n, root):
+    """a screen as a row on a phone («Una lista que se abre»): its number, its name, the devices it is on and its
+    picture, small; it opens the screen right under it (web/pasos.js), where the tabs are on a wide screen"""
+    devices = sorted(s["devices"], key=lambda d: ORDER.index(d[0]))
+    soon = soon_tag(l) if all(later(d) for d in devices) else ""
+    return ('<button type="button" class="crow" data-s="%s" aria-controls="%s-%s" aria-expanded="false"><i>%d</i><span class="tx"><b>%s%s</b>'
+            '<small>%s</small></span><img class="th" src="%s%s" alt="" loading="lazy">%s</button>'
+            % (s["id"], l, s["id"], n, esc(s["name"][l]), soon, " · ".join(PL[d[0]] for d in devices), root, devices[0][1].replace("{l}", l), CHEV))
+
+
+def day_sheet(l, idx):
+    """the eight moments, from the round button on a phone: each with its hour in the demo morning, its icon and what it
+    answers, the one on screen marked; a <dialog> that web/pasos.js opens (without it, the button leads to the way in)"""
+    t = TX[l]
+    o = ['<dialog class="msheet" id="%s-ocho" aria-labelledby="%s-ocho-h"><div class="pan"><div class="grab"></div>'
+         '<h2 id="%s-ocho-h">%s<small>%s</small></h2><ol class="mlist">' % (l, l, l, esc(t["day8"]), esc(t["of"] % (idx + 1, len(MOMENTS))))]
+    for i, m in enumerate(MOMENTS):
+        hour = DAY[m["id"]][0]
+        o.append('<li><a href="@m/%s"%s><span class="ring">%s</span><span class="tx"><small>%d · %s%s</small><b>%s</b></span></a></li>'
+                 % (m["id"], ' aria-current="page"' if i == idx else "", svg(ICONS.get(m["icon"], m["icon"])), i + 1,
+                    (hour + " · ") if hour else "", esc(m["when"][l]), esc(m["title"][l])))
+    o.append('</ol><button type="button" class="mclose">%s</button></div></dialog>' % esc(t["close"]))
+    return "".join(o)
+
+
+def fab(l, idx):
+    """the round button at the bottom right of a phone: how far along the day (7/8, its ring filled as much), the eight
+    in a sheet"""
+    r = 25
+    full = 2 * 3.14159 * r
+    return ('<a class="cfab" href="@como" aria-haspopup="dialog" data-dia="%s-ocho" aria-label="%s"><svg viewBox="0 0 60 60" aria-hidden="true">'
+            '<circle cx="30" cy="30" r="%d" class="tr"/><circle cx="30" cy="30" r="%d" class="pg" stroke-dasharray="%.1f %.1f"/></svg>'
+            '<b>%d<small>/%d</small></b></a>' % (l, attr(TX[l]["moments"]), r, r, full * (idx + 1) / len(MOMENTS), full, idx + 1, len(MOMENTS)))
+
+
 def moment(l, idx, m, path, root):
     t = TX[l]
     o = [strip(l, m["id"], path), '<main class="wrap"><section class="mom" data-m="%s" aria-labelledby="%s-h">' % (m["id"], l)]
@@ -451,6 +490,8 @@ def moment(l, idx, m, path, root):
             '<button type="button" role="tab" data-s="%s"><i>%d</i>%s</button>' % (s["id"], i + 1, esc(s["name"][l]))
             for i, s in enumerate(m["screens"]))))
     for i, s in enumerate(m["screens"]):
+        if len(m["screens"]) > 1:
+            o.append(row(l, m, s, i + 1, root))
         o.append(screen(l, m, s, i == 0, root))
     if m["cards"]:
         # the devices most cards are on, said once; a card on others says its own
@@ -461,20 +502,26 @@ def moment(l, idx, m, path, root):
         o.append('<h2 class="mmore">%s</h2>' % esc(t["more"]))
         if usual:
             o.append('<p class="usual"><span>%s</span>%s</p>' % (esc(t["usual"]), chips(usual)))
-        o.append('<ul class="mcards">')
-        for c in m["cards"]:
+        fold = len(m["cards"]) > FOLD
+        o.append('<ul class="mcards%s">' % (" fold" if fold else ""))
+        for k, c in enumerate(m["cards"]):
             title, line = c[l]
-            o.append('<li class="mcard%s">%s<b>%s%s</b><p>%s</p>%s</li>' % (" later" if c["soon"] else "", svg(ICONS[c["icon"]]),
-                     esc(title), soon_tag(l) if c["soon"] else "", esc(line), "" if c["p"] == usual else chips(c["p"])))
+            o.append('<li class="mcard%s%s">%s<b>%s%s</b><p>%s</p>%s</li>' % (" later" if c["soon"] else "", " extra" if fold and k >= 4 else "",
+                     svg(ICONS[c["icon"]]), esc(title), soon_tag(l) if c["soon"] else "", esc(line), "" if c["p"] == usual else chips(c["p"])))
         o.append('</ul>')
+        if fold:
+            o.append('<button type="button" class="cmore">%s%s</button>' % (esc(t["moreN"] % (len(m["cards"]) - 4)), CHEV))
     prev = MOMENTS[idx - 1] if idx > 0 else None
     nxt = MOMENTS[idx + 1] if idx + 1 < len(MOMENTS) else None
     o.append('<nav class="pn" aria-label="%s">' % attr(t["moments"]))
     o.append(('<a class="pv" href="@m/%s"><span>← %s</span><b>%s</b></a>' % (prev["id"], esc(t["prev"]), esc(prev["when"][l]))) if prev
              else ('<a class="pv" href="@como"><span>← %s</span><b>%s</b></a>' % (esc(t["prev"]), esc(t["eye"]))))
-    o.append(('<a class="nx" href="@m/%s"><span>%s →</span><b>%s</b></a>' % (nxt["id"], esc(t["next"]), esc(nxt["when"][l]))) if nxt
-             else ('<a class="nx" href="@instalar"><span>%s →</span><b>%s</b></a>' % (esc(t["endH"]), esc(t["inst"]))))
+    # after: on a phone a big card at the end, with the next moment's icon and what it answers
+    o.append(('<a class="nx" href="@m/%s"><i class="nic">%s</i><span>%s →</span><b>%s</b><small class="nt">%s</small></a>'
+              % (nxt["id"], svg(ICONS.get(nxt["icon"], nxt["icon"])), esc(t["next"]), esc(nxt["when"][l]), esc(nxt["title"][l]))) if nxt
+             else ('<a class="nx end" href="@instalar"><span>%s →</span><b>%s</b></a>' % (esc(t["endH"]), esc(t["inst"]))))
     o.append('</nav></section></main>')
+    o.append(fab(l, idx) + day_sheet(l, idx))
     return "".join(o)
 
 
