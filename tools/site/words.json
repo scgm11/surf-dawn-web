@@ -797,8 +797,8 @@
    "pt": "O surf também se treina em terra."
   },
   "eLead": {
-   "en": "Three short routines: one before you head out, one when you're back and apnea. Your watch or your phone takes you through each exercise, with a figure doing every move.",
-   "pt": "Três rotinas curtas: uma antes de sair, uma na volta e a apneia. O relógio ou o celular te guiam exercício por exercício, com uma figura que faz cada movimento."
+   "en": "5- and 10-minute routines and apnea, and a coach that looks at your sessions.",
+   "pt": "Rotinas de 5 e 10 minutos e a apneia, e um coach que olha as suas sessões."
   },
   "e1w": {
    "en": "Before you head out · 5 min",
@@ -1321,44 +1321,36 @@
    "pt": "Melhore a cada sessão."
   },
   "coLead": {
-   "en": "Your coach looks at the numbers of every session, tells you in one line what to change next time, and answers whatever you ask about your surfing.",
-   "pt": "O seu coach olha os números de cada sessão, diz numa frase o que mudar na próxima e responde o que você perguntar sobre o seu surf."
-  },
-  "coAlt1": {
-   "en": "Asking the Surf Dawn coach how to paddle less for each wave, on Android",
-   "pt": "Perguntando ao coach do Surf Dawn como remar menos por cada onda, no Android"
+   "en": "It looks at the numbers of every session, tells you what to change, and answers whatever you ask.",
+   "pt": "Olha os números de cada sessão, diz o que mudar e responde o que você perguntar."
   },
   "coAlt2": {
    "en": "What the Surf Dawn coach found in a session: what to work on, against your normal, on the iPhone",
    "pt": "O que o coach do Surf Dawn encontrou numa sessão: o que melhorar, contra o seu normal, no iPhone"
-  },
-  "coK": {
-   "en": "On iPhone and Android",
-   "pt": "No iPhone e no Android"
   },
   "co1h": {
    "en": "What to work on",
    "pt": "O que melhorar"
   },
   "co1p": {
-   "en": "A slow pop-up, too much paddling, waves that got away: it tells you in plain words, against your normal.",
-   "pt": "Se demorou para ficar de pé, remou demais ou deixou ondas escaparem: diz em palavras simples, contra o seu normal."
+   "en": "What strayed furthest from your normal, in one line.",
+   "pt": "O que mais se afastou do seu normal, numa frase."
   },
   "co2h": {
    "en": "Ask it",
    "pt": "Pergunte"
   },
   "co2p": {
-   "en": "“How do I paddle less for each wave?”, “What should I practice this week?”: it answers with your sessions, your spots and the forecast for the next days.",
-   "pt": "“Como remo menos por cada onda?”, “O que eu pratico esta semana?”: responde com as suas sessões, os seus picos e a previsão dos próximos dias."
+   "en": "It answers with your sessions, your spots and the forecast.",
+   "pt": "Responde com as suas sessões, os seus picos e a previsão."
   },
   "co3h": {
    "en": "What to practice",
    "pt": "O que praticar"
   },
   "co3p": {
-   "en": "The 5-minute exercise that trains it, and how you're doing toward your goal.",
-   "pt": "O exercício de 5 minutos que treina isso, e como você vai rumo à sua meta."
+   "en": "The 5-minute exercise that trains it, and your goal.",
+   "pt": "O exercício de 5 minutos que treina isso, e a sua meta."
   },
   "coFree": {
    "en": "<strong>Free.</strong> The notes come from your numbers, offline. To chat, your phone's own AI if it has one, or your Claude, OpenAI or Gemini key.",
@@ -1367,6 +1359,26 @@
   "coMore": {
    "en": "How it works →",
    "pt": "Como funciona →"
+  },
+  "eRh": {
+   "en": "Three short routines",
+   "pt": "Três rotinas curtas"
+  },
+  "eRp": {
+   "en": "Your watch or your phone takes you through each exercise.",
+   "pt": "O relógio ou o celular levam você exercício por exercício."
+  },
+  "e1s": {
+   "en": "Seven moves: you go in warm, with your pop-up rehearsed.",
+   "pt": "Sete movimentos: você entra aquecido e com o pop-up ensaiado."
+  },
+  "e2s": {
+   "en": "Eleven gentle stretches and a minute of slow breathing.",
+   "pt": "Onze alongamentos suaves e um minuto de respiração lenta."
+  },
+  "e3s": {
+   "en": "Never in the water or while driving",
+   "pt": "Nunca na água nem dirigindo"
   }
  },
  "fotografos": {

@@ -33,7 +33,7 @@
   if (A[w] && w !== L) { window.SDGO = 1; location.replace(A[w] + rest); }
   else if (asked || h) { try { history.replaceState(null, "", location.pathname + rest); } catch (e) {} } })();</script>
 
-<link rel="stylesheet" href="../web/site.css?v=16b47536">
+<link rel="stylesheet" href="../web/site.css?v=55de6fb8">
 
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -54,56 +54,53 @@
 <section id="entrenar" aria-labelledby="e-h">
   <span class="eyebrow">Train at home</span>
   <h1 id="e-h">Surfing is trained on dry land too.</h1>
-  <p class="lead">Three short routines: one before you head out, one when you're back and apnea. Your watch or your phone takes you through each exercise, with a figure doing every move.</p>
+  <p class="lead">5- and 10-minute routines and apnea, and a coach that looks at your sessions.</p>
   <section id="coach" class="coachsec" aria-labelledby="coach-h">
     <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.2-6.1-2.1 6.1-2.1zM19 15.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg><span>Your AI coach</span><span class="soon">Coming soon</span></span>
     <h2 id="coach-h">Get better every session.</h2>
-    <p class="lead">Your coach looks at the numbers of every session, tells you in one line what to change next time, and answers whatever you ask about your surfing.</p>
+    <p class="lead">It looks at the numbers of every session, tells you what to change, and answers whatever you ask.</p>
     <article class="feature coach">
-      <div class="shot duo">
-        <figure><img src="../web/androidf-chat-en.webp?v=23c7836a" width="440" height="966" alt="Asking the Surf Dawn coach how to paddle less for each wave, on Android" loading="lazy"></figure>
-        <figure><img src="../web/iphone-coach-en.webp?v=2f593799" width="440" height="930" alt="What the Surf Dawn coach found in a session: what to work on, against your normal, on the iPhone" loading="lazy"></figure>
-      </div>
-      <div>
-        <span class="kind">On iPhone and Android</span>
+      <figure class="coachshot"><img src="../web/iphone-coach-en.webp?v=2f593799" width="440" height="930" alt="What the Surf Dawn coach found in a session: what to work on, against your normal, on the iPhone" loading="lazy"></figure>
+      <div class="copy">
         <ul class="helps">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-            <div><b>What to work on</b><p>A slow pop-up, too much paddling, waves that got away: it tells you in plain words, against your normal.</p></div></li>
+            <div><b>What to work on</b><p>What strayed furthest from your normal, in one line.</p></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
-            <div><b>Ask it</b><p>“How do I paddle less for each wave?”, “What should I practice this week?”: it answers with your sessions, your spots and the forecast for the next days.</p></div></li>
+            <div><b>Ask it</b><p>It answers with your sessions, your spots and the forecast.</p></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-            <div><b>What to practice</b><p>The 5-minute exercise that trains it, and how you're doing toward your goal.</p></div></li>
+            <div><b>What to practice</b><p>The 5-minute exercise that trains it, and your goal.</p></div></li>
         </ul>
         <p class="pitch"><strong>Free.</strong> The notes come from your numbers, offline. To chat, your phone's own AI if it has one, or your Claude, OpenAI or Gemini key.</p>
         <div class="actions"><a class="btn ghost small" href="como-funciona/entrenar.html">How it works →</a></div>
       </div>
     </article>
   </section>
+  <div class="xhead"><h2>Three short routines</h2><p>Your watch or your phone takes you through each exercise.</p></div>
   <div class="drills">
     <article class="drill">
-      <div class="pic"><img src="../web/g-pre-en.webp?v=fd200d4e" width="753" height="751" alt="Pre-surf warm-up routine on a Garmin" loading="lazy"></div>
-      <span class="when">Before you head out · 5 min</span>
-      <h3>Pre-surf</h3>
+      <h3 class="dhead"><button type="button" aria-expanded="false" aria-controls="d-pre"><span class="pic"><img src="../web/g-pre-en.webp?v=fd200d4e" width="753" height="751" alt="Pre-surf warm-up routine on a Garmin" loading="lazy"></span><span class="dtx"><span class="when">Before you head out · 5 min</span><span class="nm">Pre-surf</span><span class="sub">Seven moves: you go in warm, with your pop-up rehearsed.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="dbody" id="d-pre">
       <p>Seven movement exercises, not long stretches: Cat Camel, Bird Dog, lunge with twist, arm circles, heel raises, a squat in your stance and the pop-up.</p>
       <div class="why"><div><b>What for</b><p>Go in warm, with your hips, upper back and shoulders awake and the pop-up rehearsed: the first wave doesn't catch you cold.</p></div></div>
+      </div>
     </article>
     <article class="drill post">
-      <div class="pic"><img src="../web/aw-post-en.webp?v=0120bd62" width="360" height="409" alt="Post-surf stretching routine on the Apple Watch" loading="lazy"></div>
-      <span class="when">Back from the water · 10 min</span>
-      <h3>Post-surf</h3>
+      <h3 class="dhead"><button type="button" aria-expanded="false" aria-controls="d-post"><span class="pic"><img src="../web/aw-post-en.webp?v=0120bd62" width="360" height="409" alt="Post-surf stretching routine on the Apple Watch" loading="lazy"></span><span class="dtx"><span class="when">Back from the water · 10 min</span><span class="nm">Post-surf</span><span class="sub">Eleven gentle stretches and a minute of slow breathing.</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="dbody" id="d-post">
       <p>Eleven exercises, mostly gentle stretches without bouncing: chest, lats, upper back, hips, legs and neck. It ends with a minute of slow breathing: in for 4 seconds, out for 6.</p>
       <div class="why"><div><b>What for</b><p>Give back what paddling tightens (chest, lats and hips) and bring your heart rate down. It looks after your back: the lower back isn't stretched, it's moved gently.</p></div></div>
+      </div>
     </article>
     <article class="drill apnea">
-      <div class="pic"><img src="../web/g-apnea-en.webp?v=e69be882" width="753" height="751" alt="Breath-hold training on a Garmin" loading="lazy"></div>
-      <span class="when">Always on dry land</span>
-      <h3>Apnea</h3>
+      <h3 class="dhead"><button type="button" aria-expanded="false" aria-controls="d-apnea"><span class="pic"><img src="../web/g-apnea-en.webp?v=e69be882" width="753" height="751" alt="Breath-hold training on a Garmin" loading="lazy"></span><span class="dtx"><span class="when">Always on dry land</span><span class="nm">Apnea</span><span class="sub warn">Never in the water or while driving</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="dbody" id="d-apnea">
       <p>The test measures your best and your easy part: how long you hold until the diaphragm's first contraction. The CO2 table strings short holds with ever shorter rests; the O2 table, holds that grow to near your best.</p>
       <div class="why"><div><b>What for</b><p>Get used to the urge to breathe, so you stay calm in a long hold-down (CO2) or under a set (O2). Test after test, the easy part grows.</p></div></div>
+      <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></svg>
+        <p><b>Apnea: never in the water or while driving.</b> <span>A long hold can end in a blackout without warning. Sitting or lying down, better with someone near, and no hyperventilating first: it gives you no more air and makes a blackout more likely.</span></p></div>
+      </div>
     </article>
   </div>
-  <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></svg>
-    <p><b>Apnea: never in the water or while driving.</b> <span>A long hold can end in a blackout without warning. Sitting or lying down, better with someone near, and no hyperventilating first: it gives you no more air and makes a blackout more likely.</span></p></div>
   <div class="tiles four">
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><b>With voice</b><p>On the phone, every exercise explained: how it's done and what it's for in the water</p></div>
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>Tomorrow</b><p>The phone reminds you of the Pre-surf 20 minutes before the best hour at the best spot</p></div>
@@ -121,7 +118,7 @@
 </footer>
 
 <script>window.PAGE = {"root":"../"};</script>
-<script src="../web/site.js?v=16b47536"></script>
+<script src="../web/site.js?v=55de6fb8"></script>
 
 </body>
 </html>

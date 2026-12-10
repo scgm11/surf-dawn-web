@@ -52,6 +52,13 @@
     D.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
   }
 
+  // Entrenar on a phone: each exercise a row that opens in its place (from 900 px wide the three are open, side by side)
+  D.querySelectorAll(".dhead button").forEach(b => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", on);
+    b.closest(".drill").classList.toggle("on", on);
+  }));
+
   // over a page's top photo (the home page, Fotógrafos) the bar is see-through and turns solid once it scrolls
   const bar = D.getElementById("bar");
   if (!D.body.classList.contains("page")) {
