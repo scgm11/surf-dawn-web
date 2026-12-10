@@ -26,6 +26,9 @@ la web en un minuto.
   HTML), `data-t-label` y `data-t-alt` están en `tools/site/words.json`, y el alt de cada imagen en
   `tools/site/alts.json`: el generador escribe con ellos `en/` y `pt/` (y la imagen de cada idioma, `data-img` con `{l}`). Los estilos y el script, a mano: `web/site.css` y `web/site.js` (todas),
   `web/pasos.css` y `web/pasos.js` (los momentos). `tools/` no entra en los buscadores (`robots.txt`).
+  Las partes aparte están en `tools/site/pages/_<nombre>.html`, y la página las pone con un comentario que el
+  generador cambia: `<!--MOMENTS-->` (`_dia.html`, en Inicio) y `<!--COACH-->` (`_coach.html`, la sección del
+  coach con IA, una sola vez para Inicio y Entrenar).
 - **Cómo funciona** (`como-funciona/<momento>.html`: noche, despertar, playa, agua, salir, volviendo, casa, entrenar), pensado
   primero para el celular y para quien nunca abrió la app. En cada momento, una pantalla por vez, Garmin primero, la
   imagen de cada aparato con puntos numerados y la explicación de cada número (tocar uno marca el otro), y tarjetas
@@ -87,7 +90,7 @@ la web en un minuto.
   pestaña: el generador les pone `target="_blank"` solo (Soporte, a mano).
 - Lo que todavía no está en las tiendas va con la píldora naranja «Muy pronto» (`.soon`, la palabra `soon`): se
   saca cuando sale la versión (en las páginas, en su fuente de `tools/site/pages/`; en Cómo funciona,
-  `soon=True` en `tools/como_funciona.py`), y se vuelve a correr el generador.
+  `soon=True` en `tools/como_funciona.py`, o `SOON` en la imagen de un aparato), y se vuelve a correr el generador.
 - Los videos van en `video/`: el lanzamiento (`lanzamiento_16x9_*` para pantallas anchas, `lanzamiento_9x16_*` en el teléfono) y un corto por plataforma (`corto_garmin|apple|android_*`), en es/en/pt, con su portada `.jpg`. Los arma `tienda-video/` del repo de las apps (`montaje.py`, y `montaje.py web` hace estas copias livianas); los másteres y las tomas de Runway quedan fuera de git, en `~/Desktop/SURFDAWN/SurfDawn-tienda/video/`. El lanzamiento y el día de surf están también en los datos estructurados de Inicio (`VideoObject` en el `head` de `tools/site/pages/index.html`): su `uploadDate` lleva hora y zona horaria (`2026-11-23T10:40:22-03:00`, la del commit que subió el video), porque Search Console da por no válida una fecha sola; un video nuevo ahí, igual.
 - Los manuales en PDF siguen en [`surf-dawn-data/manual/`](https://github.com/scgm11/surf-dawn-data/tree/main/manual),
   donde se publican con cada versión de las apps; la web los enlaza ahí.

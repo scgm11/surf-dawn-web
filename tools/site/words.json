@@ -1311,6 +1311,62 @@
   "foPhAlt": {
    "en": "A surfer on the sand facing the sea, photo by @vistaleste",
    "pt": "Um surfista na areia de frente para o mar, foto de @vistaleste"
+  },
+  "coE": {
+   "en": "Your AI coach",
+   "pt": "O seu coach com IA"
+  },
+  "coH": {
+   "en": "Get better every session.",
+   "pt": "Melhore a cada sessão."
+  },
+  "coLead": {
+   "en": "Your coach looks at the numbers of every session, tells you in one line what to change next time, and answers whatever you ask about your surfing.",
+   "pt": "O seu coach olha os números de cada sessão, diz numa frase o que mudar na próxima e responde o que você perguntar sobre o seu surf."
+  },
+  "coAlt1": {
+   "en": "Asking the Surf Dawn coach how to paddle less for each wave, on Android",
+   "pt": "Perguntando ao coach do Surf Dawn como remar menos por cada onda, no Android"
+  },
+  "coAlt2": {
+   "en": "What the Surf Dawn coach found in a session: what to work on, against your normal, on the iPhone",
+   "pt": "O que o coach do Surf Dawn encontrou numa sessão: o que melhorar, contra o seu normal, no iPhone"
+  },
+  "coK": {
+   "en": "On iPhone and Android",
+   "pt": "No iPhone e no Android"
+  },
+  "co1h": {
+   "en": "What to work on",
+   "pt": "O que melhorar"
+  },
+  "co1p": {
+   "en": "A slow pop-up, too much paddling, waves that got away: it tells you in plain words, against your normal.",
+   "pt": "Se demorou para ficar de pé, remou demais ou deixou ondas escaparem: diz em palavras simples, contra o seu normal."
+  },
+  "co2h": {
+   "en": "Ask it",
+   "pt": "Pergunte"
+  },
+  "co2p": {
+   "en": "“How do I paddle less for each wave?”, “What should I practice this week?”: it answers with your sessions.",
+   "pt": "“Como remo menos por cada onda?”, “O que eu pratico esta semana?”: responde com as suas sessões."
+  },
+  "co3h": {
+   "en": "What to practice",
+   "pt": "O que praticar"
+  },
+  "co3p": {
+   "en": "The 5-minute exercise that trains it, and how you're doing toward your goal.",
+   "pt": "O exercício de 5 minutos que treina isso, e como você vai rumo à sua meta."
+  },
+  "coFree": {
+   "en": "<strong>Free.</strong> The notes come from your numbers, offline. To chat, your phone's own AI if it has one, or your Claude, OpenAI or Gemini key.",
+   "pt": "<strong>Grátis.</strong> As notas saem dos seus números, sem internet. Para conversar, a IA do seu celular se ele tiver, ou a sua chave do Claude, OpenAI ou Gemini."
+  },
+  "coMore": {
+   "en": "How it works →",
+   "pt": "Como funciona →"
   }
  },
  "fotografos": {

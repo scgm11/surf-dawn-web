@@ -162,6 +162,7 @@ html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [d
   .scr .devsel button { justify-content: center; padding: 0 4px; min-height: 44px; font-size: .84rem; gap: 4px; }
   .scr .devsel button .gl { width: 15px; height: 15px; }
   .scr .devsel button i { font-size: .5rem; }
+  .scr .devsel button .soon { display: none; }   /* «Muy pronto» is on the picture, and on the row when all of it is */
 
   .js .mcards.fold > .extra { display: none; }
   .js .cmore { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 50px; margin-top: 8px; border-radius: 16px; cursor: pointer;

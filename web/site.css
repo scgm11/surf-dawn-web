@@ -218,6 +218,19 @@
   .feature .kind { display: inline-block; color: var(--teal); font-weight: 600; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
   .feature h3 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); }
   .feature .pitch { color: var(--label); font-size: 1.08rem; margin-top: 10px; text-wrap: pretty; }
+  /* the coach with AI (pages/_coach.html, on the home page and on Entrenar): what it does for you, three lines with an icon each */
+  .coachsec .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .coachsec .eyebrow .spark { width: 18px; height: 18px; }
+  .coachsec .eyebrow .soon { padding: 2px 10px; font-size: .68rem; letter-spacing: .12em; }
+  .coachsec .feature { margin-top: 32px; }
+  #entrenar .coachsec { padding-top: 40px; }
+  #entrenar .coachsec h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+  .helps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 16px; }
+  .helps li { display: flex; gap: 14px; align-items: flex-start; }
+  .helps svg { flex: none; width: 46px; height: 46px; padding: 11px; border-radius: 15px; background: rgba(61, 214, 208, .14); color: var(--teal); }
+  .helps b { display: block; font: 600 1.2rem/1.25 var(--head); }
+  .helps p { color: var(--label); font-size: 1rem; margin-top: 3px; text-wrap: pretty; }
+  .coach .pitch { font-size: .98rem; margin-top: 18px; }
   .keys { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 4px; counter-reset: k; }
   .keys li { counter-increment: k; display: flex; gap: 12px; align-items: flex-start; padding: 8px 10px; margin: 0 -10px; border-radius: 12px; font-size: 1rem; transition: background .2s; }
   .keys li::before { content: counter(k); flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%;

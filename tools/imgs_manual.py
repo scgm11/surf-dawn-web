@@ -62,7 +62,11 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           # que viene» (-page tiempo-swell -quieto)
           "iphone-viento": "tiempo-viento", "iphone-swell": "tiempo-swell",
           # the sheet the «como tu ★★★★ del 7 feb» chip opens, in the demo (-page gemela)
-          "iphone-gemela": "gemela"}
+          "iphone-gemela": "gemela",
+          # the coach with AI (-screenshots -demo -coach-ai phone: the phone's own model answers, with the coach's words):
+          # a session's Coach page (-page session-coach), its conversation with the focus's question asked (-page
+          # coach-chat, then the first question touched), Entrenar with the focus (-page train) and Ajustes → Coach
+          "iphone-coach": "session-coach", "iphone-chat": "coach-chat", "iphone-foco": "train-foco", "iphone-ia": "coach-ajustes"}
 ANDROID = {"android-pronostico": "forecast"}
 # the whole screen, in a phone of its own (androidf-*: not cut like the home page's)
 ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-gemela": "gemela", "androidf-pico": "spot", "androidf-mapa": "tiempo",
@@ -70,7 +74,9 @@ ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-gemela": "gemela", 
                 "androidf-records": "records", "androidf-entrenar": "train", "androidf-sesiones": "sessions", "androidf-pocomar": "spot-poco-mar",
                 "androidf-anio": "anio-mes", "androidf-mispicos": "profile",
                 "androidf-viajes": "mundo", "androidf-porconocer": "bali",
-                "androidf-viento": "tiempo-viento", "androidf-swell": "tiempo-swell"}
+                "androidf-viento": "tiempo-viento", "androidf-swell": "tiempo-swell",
+                # the coach, as the iPhone's (--es coach-ai phone: Gemini Nano answers, with the coach's words)
+                "androidf-coach": "session-coach", "androidf-chat": "coach-chat", "androidf-foco": "train-foco", "androidf-ia": "coach-ajustes"}
 WEAR = {"wear-hoy": "hoy", "wear-pronostico": "pronostico", "wear-sesion": "agua", "wear-inicio": "sesion", "wear-aviso": "aviso", "wear-ola": "ola", "wear-takeoff": "takeoff", "wear-avisos": "aviso-agua",
         "wear-resumen": "resumen", "wear-calificar": "calificar", "wear-entrenar": "entrenar-pre", "wear-historial": "historial"}
 

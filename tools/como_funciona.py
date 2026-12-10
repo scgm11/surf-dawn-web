@@ -32,6 +32,7 @@ WR = 360                 # Wear OS, round
 IPW, IPH = 440, 930      # the iPhone
 ADW, ADH = 440, 966      # Android, whole (androidf-*)
 GW, GH = 753, 751        # Garmin
+SOON = {"soon": True}    # a device's 6th element: its picture isn't in the stores yet («Muy pronto» over it, site_gen.later)
 
 MOMENTS = [
  # 1 -----------------------------------------------------------------------------------------------------------------
@@ -648,13 +649,62 @@ MOMENTS = [
  # 8 -----------------------------------------------------------------------------------------------------------------
  {"id": "entrenar", "icon": "M3 12h3l3-7 4 14 3-7h5",
   "when": T("Cuando quieras", "Any time", "Quando quiser"),
-  "title": T("Entrenar", "Train", "Treinar"),
-  "line": T("Ejercicios cortos y apnea, en seco.", "Short exercises and apnea, on dry land.", "Exercícios curtos e apneia, em terra."),
-  "h2": T("Entrena en casa, y ajusta la app a ti.", "Train at home, and set the app up your way.", "Treine em casa, e ajuste o app do seu jeito."),
-  "lead": T("Rutinas de 5 y 10 minutos y la apnea, en el reloj o en el teléfono. Y tu idioma, tus medidas y tus datos.",
-            "5- and 10-minute routines and apnea, on the watch or on the phone. And your language, units and data.",
-            "Rotinas de 5 e 10 minutos e a apneia, no relógio ou no celular. E o seu idioma, as suas medidas e os seus dados."),
+  "title": T("Tu coach y entrenar", "Your coach, and training", "O seu coach e treinar"),
+  "line": T("Qué mejorar en cada sesión, y ejercicios cortos y apnea en seco.", "What to work on after every session, and short exercises and apnea on dry land.",
+            "O que melhorar a cada sessão, e exercícios curtos e apneia em terra."),
+  "h2": T("Mejora en cada sesión, y entrena en casa.", "Get better every session, and train at home.", "Melhore a cada sessão, e treine em casa."),
+  "lead": T("Tu coach con IA te dice qué cambiar después de cada sesión y le preguntas lo que quieras. Rutinas de 5 y 10 minutos y la apnea, en el reloj o en el teléfono. Y la app a tu medida.",
+            "Your AI coach tells you what to change after every session, and you can ask it anything. 5- and 10-minute routines and apnea, on the watch or on the phone. And the app set up your way.",
+            "O seu coach com IA diz o que mudar depois de cada sessão, e você pergunta o que quiser. Rotinas de 5 e 10 minutos e a apneia, no relógio ou no celular. E o app do seu jeito."),
   "screens": [
+   # the coach with AI, on the phones (the apps' -screenshots -demo -coach-ai phone, tools/imgs_manual.py), first:
+   # «Muy pronto» on their pictures (SOON) until the versions with it are in the App Store and Google Play
+   {"id": "coach", "name": T("Qué mejorar", "What to work on", "O que melhorar"),
+    "devices": [("I", "web/iphone-coach-{l}.webp", IPW, IPH, [(82, 18.5), (50, 33.5), (90, 40.5), (88, 58.5), (88, 10.6)], SOON),
+                ("D", "web/androidf-coach-{l}.webp", ADW, ADH, [(85, 15.8), (50, 28.3), (92, 35), (88, 50.4), (90, 8.8)], SOON)],
+    "spots": [
+     spot("ID", ("Una cosa para la próxima", "Lo que más se alejó de lo normal para ti, en una frase."), ("One thing for next time", "What strayed furthest from your normal, in one line."),
+          ("Uma coisa para a próxima", "O que mais se afastou do seu normal, numa frase.")),
+     spot("ID", ("Esta vez y lo normal para ti", "Con tu meta, punteada."), ("This time and your normal", "With your goal, dotted."), ("Desta vez e o seu normal", "Com a sua meta, pontilhada.")),
+     spot("ID", ("Por qué importa, y qué hacer", "Si es mejor más o menos, y un consejo para el agua."), ("Why it matters, and what to do", "Whether more or less is better, and a tip for the water."),
+          ("Por que importa, e o que fazer", "Se é melhor mais ou menos, e uma dica para a água.")),
+     spot("ID", ("Antes y después", "Si hiciste el Pre-surf y el Post-surf, y un botón para hacer el que faltó."), ("Before and after", "Whether you did the Pre-surf and the Post-surf, and a button for the one you missed."),
+          ("Antes e depois", "Se você fez o Pré-surf e o Pós-surf, e um botão para fazer o que faltou.")),
+     spot("ID", ("Pregúntale", "Para conversar con el coach sobre esta sesión."), ("Ask it", "To talk with the coach about this session."), ("Pergunte", "Para conversar com o coach sobre esta sessão.")),
+    ]},
+   {"id": "chat", "name": T("Pregúntale", "Ask it", "Pergunte"),
+    "devices": [("I", "web/iphone-chat-{l}.webp", IPW, IPH, [(27, 23.3), (92, 33), (79, 18), (50, 83)], SOON),
+                ("D", "web/androidf-chat-{l}.webp", ADW, ADH, [(22, 17.7), (92, 25), (83, 12.8), (50, 83.5)], SOON)],
+    "spots": [
+     spot("ID", ("Tu pregunta", "La que quieras, de tu surf."), ("Your question", "Whatever you want, about your surfing."), ("A sua pergunta", "O que quiser, sobre o seu surf.")),
+     spot("ID", ("Te contesta con tus números", "Tus sesiones, contra lo normal para ti."), ("It answers with your numbers", "Your sessions, against your normal."), ("Responde com os seus números", "As suas sessões, contra o seu normal.")),
+     spot("ID", ("Quién contesta", "La IA de tu teléfono, gratis (Apple Intelligence o Gemini Nano), o la de tu clave."), ("Who answers", "Your phone's own AI, free (Apple Intelligence or Gemini Nano), or the one of your key."),
+          ("Quem responde", "A IA do seu celular, grátis (Apple Intelligence ou Gemini Nano), ou a da sua chave.")),
+     spot("ID", ("Preguntas listas", "La de tu foco primero: un toque y pregunta."), ("Ready questions", "Your focus's first: one tap and it asks."), ("Perguntas prontas", "A do seu foco primeiro: um toque e pergunta.")),
+    ]},
+   {"id": "foco", "name": T("Qué practicar", "What to practice", "O que praticar"),
+    "devices": [("I", "web/iphone-foco-{l}.webp", IPW, IPH, [(85, 28.5), (49, 67), (48, 86.8), (87.5, 10.6)], SOON),
+                ("D", "web/androidf-foco-{l}.webp", ADW, ADH, [(85, 17.5), (59, 51.4), (40, 67.1), (90.4, 8.8)], SOON)],
+    "spots": [
+     spot("ID", ("Tu foco", "Lo que trabajas, desde cuándo, con su curva hasta la meta y un consejo."), ("Your focus", "What you work on, since when, with its curve to the goal and a tip."),
+          ("O seu foco", "O que você trabalha, desde quando, com a sua curva até a meta e uma dica.")),
+     spot("ID", ("Antes y después de surfear", "Un punto por sesión, y la rutina que más te falta."), ("Before and after surfing", "A dot per session, and the routine you miss the most."),
+          ("Antes e depois de surfar", "Um ponto por sessão, e a rotina que mais falta.")),
+     spot("ID", ("Esta semana", "Lo que hiciste cada día."), ("This week", "What you did each day."), ("Esta semana", "O que você fez cada dia.")),
+     spot("ID", ("¿Qué practico?", "Pregúntale qué hacer esta semana."), ("What do I practice?", "Ask it what to do this week."), ("O que eu pratico?", "Pergunte o que fazer esta semana.")),
+    ]},
+   {"id": "ia", "name": T("Con tu IA", "With your AI", "Com a sua IA"),
+    "devices": [("I", "web/iphone-ia-{l}.webp", IPW, IPH, [(6, 41.7), (6, 57.3), (6, 72.5), (6, 84.4)], SOON),
+                ("D", "web/androidf-ia-{l}.webp", ADW, ADH, [(5.5, 31.3), (5.5, 44.1), (5.5, 57), (5.5, 69.2)], SOON)],
+    "spots": [
+     spot("ID", ("El coach, gratis", "Sus palabras salen de tus números, en el teléfono: nada sale de él."), ("The coach, free", "Its words come from your numbers, on the phone: nothing leaves it."),
+          ("O coach, grátis", "As palavras dele saem dos seus números, no celular: nada sai dele.")),
+     spot("ID", ("Claude, OpenAI o Gemini", "Con tu clave, escriben las notas con otras palabras y contestan cuando conversas. Antes de mandar, ves qué sale."),
+          ("Claude, OpenAI or Gemini", "With your key, they write the notes in other words and answer when you chat. Before sending, you see what goes."),
+          ("Claude, OpenAI ou Gemini", "Com a sua chave, escrevem as notas com outras palavras e respondem quando você conversa. Antes de enviar, você vê o que sai.")),
+     spot("ID", ("Lo cobra cada compañía", "A tu cuenta, no a Surf Dawn."), ("Each company bills you", "Your account, not Surf Dawn."), ("Cada empresa cobra", "Na sua conta, não na Surf Dawn.")),
+     spot("ID", ("Qué puede mirar", "Tu pulso y tus calorías, solo si lo prendes."), ("What it can look at", "Your heart rate and calories, only if you turn it on."), ("O que pode olhar", "Os seus batimentos e calorias, só se você ligar.")),
+    ]},
    {"id": "rutina", "name": T("Un ejercicio", "An exercise", "Um exercício"),
     "devices": [("A", "web/aw-post-{l}.webp", AW, AWH, [(55, 24), (50, 50), (50, 72), (82, 85)]),
                 ("G", "web/g-pre-{l}.webp", GW, GH, [(70, 22), (40, 34), (62, 58), (68, 74)]),
