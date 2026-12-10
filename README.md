@@ -26,9 +26,6 @@ la web en un minuto.
   HTML), `data-t-label` y `data-t-alt` están en `tools/site/words.json`, y el alt de cada imagen en
   `tools/site/alts.json`: el generador escribe con ellos `en/` y `pt/` (y la imagen de cada idioma, `data-img` con `{l}`). Los estilos y el script, a mano: `web/site.css` y `web/site.js` (todas),
   `web/pasos.css` y `web/pasos.js` (los momentos). `tools/` no entra en los buscadores (`robots.txt`).
-  Las partes aparte están en `tools/site/pages/_<nombre>.html`, y la página las pone con un comentario que el
-  generador cambia: `<!--MOMENTS-->` (`_dia.html`, en Inicio) y `<!--COACH-->` (`_coach.html`, la sección del
-  coach con IA, una sola vez para Inicio y Entrenar).
 - **Cómo funciona** (`como-funciona/<momento>.html`: noche, despertar, playa, agua, salir, volviendo, casa, entrenar), pensado
   primero para el celular y para quien nunca abrió la app. En cada momento, una pantalla por vez, Garmin primero, la
   imagen de cada aparato con puntos numerados y la explicación de cada número (tocar uno marca el otro), y tarjetas

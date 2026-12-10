@@ -630,9 +630,6 @@ def main():
         meta, body = read_page(name)
         path = "index.html" if name == "index" else name + ".html"
         head = ""
-        # the coach with AI, the same block on the home page and on Entrenar (pages/_coach.html: what it does for you, in a
-        # few simple words, with «Muy pronto» until the apps with it are in the stores)
-        body = body.replace("<!--COACH-->", open(os.path.join(SITE, "pages", "_coach.html"), encoding="utf-8").read())
         if name == "index":
             body = body.replace("<!--MOMENTS-->", open(os.path.join(SITE, "pages", "_dia.html"), encoding="utf-8").read().replace("<!--LIST-->", home_strip()))
             head = ('<script>(function () { var m = %s, h = location.hash.slice(1); if (m[h] && !window.SDGO) { var u = m[h].split("#");\n'
