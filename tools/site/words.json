@@ -176,6 +176,10 @@
    "en": "Seven days of forecast for each spot, the map to discover others, your sessions from any watch, the photos of your waves and Train with voice. It all stays on your iPhone and in your iCloud.",
    "pt": "Sete dias de previsão de cada pico, o mapa para descobrir outros, as suas sessões de qualquer relógio, as fotos das suas ondas e o Treinar com voz. Tudo fica no seu iPhone e no seu iCloud."
   },
+  "ciqStore": {
+   "en": "Available on the Connect IQ Store",
+   "pt": "Disponível na loja Connect IQ"
+  },
   "gpStore": {
    "en": "Get it on Google Play",
    "pt": "Disponível no Google Play"
@@ -763,10 +767,6 @@
   "aFree": {
    "en": "Free · No ads, no account",
    "pt": "Grátis · Sem anúncios nem conta"
-  },
-  "ciqTop": {
-   "en": "For your Garmin, on",
-   "pt": "Para o seu Garmin, na"
   },
   "aReq": {
    "en": "iPhone with iOS 17 or later; Apple Watch with watchOS 10 or later.",
