@@ -2,12 +2,10 @@
 
 La web de **Surf Dawn** en [surfdawn.app](https://surfdawn.app/), en páginas cortas, cada una con un tema: Inicio
 (`index.html`), Cómo funciona (`como-funciona/`: un día de surf en ocho momentos, cada uno su página), Garmin,
-Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas, Instalar y Contacto, más Soporte, Privacidad y la página de testers
-de Android (desde el 12/12/2026, con la app en Google Play, queda para quien tenga el enlace: lleva a la ficha de Play y
-ninguna página la ofrece). Cada página, en español, inglés y portugués, cada idioma con su dirección: el español en la raíz
+Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas, Instalar y Contacto, más Soporte y Privacidad. Cada página, en español, inglés y portugués, cada idioma con su dirección: el español en la raíz
 (`garmin.html`), el inglés en `en/` (`en/garmin.html`) y el portugués en `pt/`, ya escritas en su idioma, cada una su
-propia canónica con `hreflang` a las otras dos (`x-default`, la española) y las tres en el sitemap; Soporte, Privacidad
-y testers siguen siendo una página con el idioma después del `#` (`#en`). GitHub Pages la publica desde `main`: un push es
+propia canónica con `hreflang` a las otras dos (`x-default`, la española) y las tres en el sitemap; Soporte y Privacidad
+siguen siendo una página con el idioma después del `#` (`#en`). GitHub Pages la publica desde `main`: un push es
 la web en un minuto.
 - **Por qué cada idioma tiene su dirección** (desde el 8/12/2026): antes era una sola página en español que se traducía
   en el navegador (`?lang=en`, o el idioma del navegador), y Google, que lee en inglés, veía `garmin.html` en inglés con
@@ -17,7 +15,7 @@ la web en un minuto.
   ninguno, una línea abajo lo ofrece («View this page in English»). Un enlace viejo con `?lang=xx` o `#xx` (las fichas de
   las tiendas, los anuncios con `?ct=`) va desde la cabecera a la página de ese idioma, con el resto de la dirección.
 
-- **Las páginas no se editan a mano** (salvo Soporte, Privacidad y testers): `python3 tools/site_gen.py` las
+- **Las páginas no se editan a mano** (salvo Soporte y Privacidad): `python3 tools/site_gen.py` las
   escribe todas desde `tools/site/` y `tools/como_funciona.py`, y pone al día `sitemap.xml` (la fecha de las que
   cambiaron). La cabecera, el menú del celular y el pie están una sola vez, en `tools/site/layout.html`; la parte
   de cada página, en español, en `tools/site/pages/<página>.html`, con un comentario arriba que dice su título y su
@@ -97,5 +95,5 @@ la web en un minuto.
   **El dominio va solo en este repo**: puesto en surf-dawn-data o en un sitio `scgm11.github.io`, GitHub
   redirigiría también los datos de los relojes.
 - Las páginas viejas de `scgm11.github.io/surf-dawn-data/` redirigen acá (con el idioma y la sección).
-- `lastmod` en `sitemap.xml`: el generador la pone en las páginas que cambian; Soporte, Privacidad y testers, a mano. Search Console tiene la propiedad de dominio `surfdawn.app` (registro TXT en GoDaddy) y Bing la verifica con `BingSiteAuth.xml`: no borrar ninguno de los dos.
+- `lastmod` en `sitemap.xml`: el generador la pone en las páginas que cambian; Soporte y Privacidad, a mano. Search Console tiene la propiedad de dominio `surfdawn.app` (registro TXT en GoDaddy) y Bing la verifica con `BingSiteAuth.xml`: no borrar ninguno de los dos.
 - **Las imágenes y los clips llevan su versión** (`?v=` con el hash de su contenido; los de `{l}`, de sus tres idiomas juntos), como el CSS y el JS: el generador se la pone sola (`stamped` en `tools/site_gen.py`). Sin eso, un navegador seguía mostrando un rato la captura vieja de una pantalla después de cambiarla.

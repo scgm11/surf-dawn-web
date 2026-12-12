@@ -27,8 +27,8 @@ language's page (the language picked is kept for the next visit), and nothing sw
 line offers the other page (web/site.js).
 
 It writes index.html, the pages, como-funciona/, the same in en/ and pt/, and funciones.html (now a redirection to
-como-funciona/, with its old #es-agua addresses). Never edit those: change the sources and run it again. Support,
-Privacy and the testers' page are still standalone files, edited by hand (their languages after the #)."""
+como-funciona/, with its old #es-agua addresses). Never edit those: change the sources and run it again. Support
+and Privacy are still standalone files, edited by hand (their languages after the #)."""
 import hashlib
 import html
 import json
@@ -92,8 +92,8 @@ def links(s, cur):
         return 'href="%s%s" data-in' % (rel(TARGET[name], cur), frag)
     s = re.sub(r'href="@([a-z/]+)(#[\w-]+)?"', one, s)
     s = manual_tab(s)
-    # Support, Privacy and the testers' page take the language after the #
-    return re.sub(r'(href="(?:\.\./)?(?:support|privacy|testers)\.html#es")(?! data-lh)', r"\1 data-lh", s)
+    # Support and Privacy take the language after the #
+    return re.sub(r'(href="(?:\.\./)?(?:support|privacy)\.html#es")(?! data-lh)', r"\1 data-lh", s)
 
 
 def manual_tab(s):
@@ -277,7 +277,7 @@ def set_attr(tag, name, value):
 
 
 # a file every language shares (web/, video/, the pages edited by hand), named from a page's attribute or its styles
-SHARED = re.compile(r"""(?:(?<==")|(?<==')|(?<=\()|(?<=\(")|(?<=\(')|(?<=, ))((?:\.\./)*)(?=(?:web|video)/|(?:support|privacy|testers)\.html)""")
+SHARED = re.compile(r"""(?:(?<==")|(?<==')|(?<=\()|(?<=\(")|(?<=\(')|(?<=, ))((?:\.\./)*)(?=(?:web|video)/|(?:support|privacy)\.html)""")
 
 
 def translate(s, l, words, alts):
@@ -293,7 +293,7 @@ def translate(s, l, words, alts):
         s = re.sub(r'<[a-zA-Z][^>]*\sdata-t-label="([\w-]+)"[^>]*>', lambda m: set_attr(m.group(0), "aria-label", w[m.group(1)]), s)
         s = re.sub(r'<[a-zA-Z][^>]*\sdata-t-alt="([\w-]+)"[^>]*>', lambda m: set_attr(m.group(0), "alt", w[m.group(1)]), s)
         s = s.replace("/manual/Surf-Dawn-manual.pdf", "/manual/Surf-Dawn-manual-%s.pdf" % l)
-        s = re.sub(r'((?:support|privacy|testers)\.html)#es"', r'\1#%s"' % l, s)
+        s = re.sub(r'((?:support|privacy)\.html)#es"', r'\1#%s"' % l, s)
 
     def img(m):
         tag = m.group(0)
@@ -381,8 +381,8 @@ CHANGED = set()  # the pages this run changed: their lastmod in the sitemap beco
 
 def sitemap(paths):
     """sitemap.xml: every page in its three languages, each with the other two (hreflang), and the day it last changed
-    (kept for the ones this run left as they were, and for Support, Privacy and the testers' page, which are edited by
-    hand: bump theirs when you change them)"""
+    (kept for the ones this run left as they were, and for Support and Privacy, which are edited by hand: bump
+    theirs when you change them)"""
     import datetime
     f = os.path.join(ROOT, "sitemap.xml")
     old = dict(re.findall(r"<loc>https://surfdawn\.app/([^<]*)</loc><lastmod>([^<]*)</lastmod>", open(f, encoding="utf-8").read())) if os.path.exists(f) else {}
@@ -395,7 +395,7 @@ def sitemap(paths):
             loc = url_of(p, l)
             when = today if PREFIX[l] + p in CHANGED or loc not in old else old[loc]
             rows.append("  <url><loc>https://surfdawn.app/%s</loc><lastmod>%s</lastmod>%s</url>" % (loc, when, others))
-    for p in ["testers.html", "support.html", "privacy.html"]:
+    for p in ["support.html", "privacy.html"]:
         rows.append("  <url><loc>https://surfdawn.app/%s</loc><lastmod>%s</lastmod></url>" % (p, old.get(p, today)))
     open(f, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                          'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
