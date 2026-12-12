@@ -280,7 +280,8 @@
   .mini .kind { color: var(--teal); font: 600 .78rem var(--head); letter-spacing: .16em; text-transform: uppercase; }
   .mini h3 { font-size: 1.4rem; margin-top: 4px; }
   .mini p { color: var(--label); font-size: .97rem; margin-top: 8px; flex: 1; }
-  .mini .btn { align-self: flex-start; margin-top: 18px; }
+  .mini .btn, .mini .badge { align-self: flex-start; margin-top: 18px; }
+  .mini .badge img { width: auto; max-width: none; margin: 0; }
   .mini .soon { align-self: flex-start; margin-top: 18px; padding: 9px 16px; font-size: .92rem; }
   .note { color: var(--dim); font-size: .9rem; margin-top: 20px; }
 
