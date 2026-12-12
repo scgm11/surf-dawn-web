@@ -53,9 +53,9 @@ LANG_NAME = {"es": "Español", "en": "English", "pt": "Português"}
 PL = {"G": "Garmin", "A": "Apple Watch", "W": "Wear OS", "I": "iPhone", "D": "Android"}
 ORDER = "GAWID"
 PHONES = "ID"
-PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "preguntas", "instalar", "contacto")
+PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "coaches", "preguntas", "instalar", "contacto")
 TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple": "apple.html", "android": "android.html",
-          "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "preguntas": "preguntas.html",
+          "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "coaches": "coaches.html", "preguntas": "preguntas.html",
           "instalar": "instalar.html", "contacto": "contacto.html"}
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
 # the bar: (page, word, Spanish); the menu on a phone adds Inicio, Fotógrafos (under Fotos) and Instalar

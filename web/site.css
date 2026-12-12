@@ -247,6 +247,20 @@
     .coach .pitch { font-size: .9rem; margin-top: 4px; }
     .coach .actions { margin-top: 0; }
   }
+  /* the coach for those who give lessons (Entrenar, 12/12/2026): a card that leads to coaches.html, the analysis cut
+     at its top on the left */
+  .coachcard { display: grid; grid-template-columns: 78px 1fr 20px; gap: 14px; align-items: center; margin-top: 18px; padding: 12px 16px 12px 12px;
+    border-radius: 22px; background: radial-gradient(120% 140% at 0% 0%, #17404A, var(--card) 70%); border: 1px solid rgba(61, 214, 208, .32);
+    color: var(--text); text-decoration: none; transition: border-color .2s; }
+  .coachcard:hover { border-color: rgba(61, 214, 208, .6); }
+  .coachcard .pic { display: block; height: 92px; overflow: hidden; border-radius: 14px; }
+  .coachcard .pic img { width: 100%; }
+  .coachcard .when { display: block; color: var(--teal); font: 600 .76rem var(--head); letter-spacing: .14em; text-transform: uppercase; }
+  .coachcard b { display: block; font: 600 1.18rem/1.2 var(--head); margin: 2px 0; }
+  .coachcard .tx > span:last-child { display: block; color: var(--label); font-size: .9rem; line-height: 1.35; }
+  .coachcard .go { width: 20px; height: 20px; color: var(--teal); }
+  @media (min-width: 940px) { .coachcard { grid-template-columns: 110px 1fr 22px; gap: 22px; padding: 14px 26px 14px 14px; }
+    .coachcard .pic { height: 120px; } .coachcard b { font-size: 1.35rem; } .coachcard .tx > span:last-child { font-size: 1rem; } }
   .keys { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 4px; counter-reset: k; }
   .keys li { counter-increment: k; display: flex; gap: 12px; align-items: flex-start; padding: 8px 10px; margin: 0 -10px; border-radius: 12px; font-size: 1rem; transition: background .2s; }
   .keys li::before { content: counter(k); flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%;

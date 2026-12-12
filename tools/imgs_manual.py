@@ -66,7 +66,13 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           # the coach with AI (-screenshots -demo -coach-ai phone: the phone's own model answers, with the coach's words):
           # a session's Coach page (-page session-coach), its conversation with the focus's question asked (-page
           # coach-chat, then the first question touched), Entrenar with the focus (-page train) and Ajustes → Coach
-          "iphone-coach": "session-coach", "iphone-chat": "coach-chat", "iphone-foco": "train-foco", "iphone-ia": "coach-ajustes"}
+          "iphone-coach": "session-coach", "iphone-chat": "coach-chat", "iphone-foco": "train-foco", "iphone-ia": "coach-ajustes",
+          # Tu técnica on real surfers (Entrenar and coaches.html): six analyses of @vistaleste's album samples (25 and
+          # 26/11/2026; the video, a burst of one ride at 4 frames a second) made on the Mac by the app's own
+          # TechniqueEye.swift (the simulator has no body pose), put where the app keeps them (Application
+          # Support/technique) and shown without -demo: a video's (-page tecnica-uno), a photo with the back knee out
+          # (-page tecnica-rodilla), Antes y ahora (-page tecnica-antes); and Esta ola, para ti (-demo -page wave)
+          "iphone-tecnica": "tecnica-uno", "iphone-rodilla": "tecnica-rodilla", "iphone-antes": "tecnica-antes", "iphone-ola": "wave"}
 ANDROID = {"android-pronostico": "forecast"}
 # the whole screen, in a phone of its own (androidf-*: not cut like the home page's)
 ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-gemela": "gemela", "androidf-pico": "spot", "androidf-mapa": "tiempo",

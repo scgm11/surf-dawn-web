@@ -1305,24 +1305,20 @@
    "pt": "O seu coach com IA"
   },
   "coH": {
-   "en": "Get better every session.",
-   "pt": "Melhore a cada sessão."
+   "en": "Get better on every wave.",
+   "pt": "Melhore a cada onda."
   },
   "coLead": {
-   "en": "It looks at the numbers of every session, tells you what to change, and answers whatever you ask.",
-   "pt": "Olha os números de cada sessão, diz o que mudar e responde o que você perguntar."
-  },
-  "coAlt2": {
-   "en": "What the Surf Dawn coach found in a session: what to work on, against your normal, on the iPhone",
-   "pt": "O que o coach do Surf Dawn encontrou numa sessão: o que melhorar, contra o seu normal, no iPhone"
+   "en": "It looks at your sessions and your videos, and tells you what to change and what to practice.",
+   "pt": "Olha suas sessões e seus vídeos, e diz o que mudar e o que praticar."
   },
   "co1h": {
-   "en": "What to work on",
-   "pt": "O que melhorar"
+   "en": "This wave, for you",
+   "pt": "Esta onda, para você"
   },
   "co1p": {
-   "en": "What strayed furthest from your normal, in one line.",
-   "pt": "O que mais se afastou do seu normal, numa frase."
+   "en": "How it went against your waves in a similar sea, and one step for the next one.",
+   "pt": "Como foi contra as suas ondas com um mar parecido, e um passo para a próxima."
   },
   "co2h": {
    "en": "Ask it",
@@ -1331,14 +1327,6 @@
   "co2p": {
    "en": "It answers with your sessions, your spots and the forecast.",
    "pt": "Responde com as suas sessões, os seus picos e a previsão."
-  },
-  "co3h": {
-   "en": "What to practice",
-   "pt": "O que praticar"
-  },
-  "co3p": {
-   "en": "The 5-minute exercise that trains it, and your goal.",
-   "pt": "O exercício de 5 minutos que treina isso, e a sua meta."
   },
   "coFree": {
    "en": "<strong>Free.</strong> The notes come from your numbers, offline. To chat, your phone's own AI if it has one, or your Claude, OpenAI or Gemini key.",
@@ -1371,6 +1359,26 @@
   "tm": {
    "en": "Apple, the Apple logo, iPhone, Apple Watch, iCloud and watchOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play, the Google Play logo, Android and Wear OS are trademarks of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"noopener\">Creative Commons 3.0 Attribution License</a>.",
    "pt": "Apple, o logotipo da Apple, iPhone, Apple Watch, iCloud e watchOS são marcas comerciais da Apple Inc., registradas nos EUA e em outros países e regiões. App Store é uma marca de serviço da Apple Inc. Google Play, o logotipo do Google Play, Android e Wear OS são marcas comerciais da Google LLC. O robô do Android é reproduzido ou modificado a partir de trabalho criado e compartilhado pelo Google e usado de acordo com os termos da licença <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"noopener\">Creative Commons 3.0 Attribution</a>."
+  },
+  "co4h": {
+   "en": "Your technique",
+   "pt": "Sua técnica"
+  },
+  "co4p": {
+   "en": "A video or a photo of your wave, frame by frame, with what to fix.",
+   "pt": "Um vídeo ou uma foto da sua onda, quadro a quadro, com o que corrigir."
+  },
+  "ccW": {
+   "en": "Teach surfing?",
+   "pt": "Dá aulas de surf?"
+  },
+  "ccH": {
+   "en": "Surf Dawn for coaches",
+   "pt": "Surf Dawn para professores"
+  },
+  "ccP": {
+   "en": "Your students' video, frame by frame.",
+   "pt": "O vídeo dos seus alunos, quadro a quadro."
   }
  },
  "fotografos": {
@@ -1653,6 +1661,208 @@
   "altSuma": {
    "en": "Add your photos in Surf Dawn, with the four steps done: your folder, public and view-only, it's yours and you",
    "pt": "Adicione suas fotos no Surf Dawn, com os quatro passos prontos: sua pasta, pública e somente leitura, é sua e você"
+  }
+ },
+ "coaches": {
+  "e": {
+   "en": "For coaches and surf schools",
+   "pt": "Para professores e escolas de surf"
+  },
+  "h1": {
+   "en": "Your students' video, frame by frame.",
+   "pt": "O vídeo dos seus alunos, quadro a quadro."
+  },
+  "lead": {
+   "en": "You film from the beach and Surf Dawn finds your student in every frame: body, gaze and weight, drawn on top. Free, and the video never leaves your phone.",
+   "pt": "Você filma da praia e o Surf Dawn encontra o seu aluno em cada quadro: o corpo, o olhar e o peso, desenhados por cima. Grátis, e o vídeo não sai do seu celular."
+  },
+  "credits": {
+   "en": "Uruguay · photos @vistaleste",
+   "pt": "Uruguai · fotos @vistaleste"
+  },
+  "dayH": {
+   "en": "In a lesson",
+   "pt": "Numa aula"
+  },
+  "d1w": {
+   "en": "In the water",
+   "pt": "Na água"
+  },
+  "d1h": {
+   "en": "You film",
+   "pt": "Você filma"
+  },
+  "d1p": {
+   "en": "From the beach: it looks at the first 30 seconds of each video, and the knees show best from the side. A photo works too, yours or a photographer's from Photos.",
+   "pt": "Da praia: ele olha os primeiros 30 segundos de cada vídeo, e de lado os joelhos aparecem melhor. Uma foto também serve, a sua ou a de um fotógrafo em Fotos."
+  },
+  "d2w": {
+   "en": "On the sand",
+   "pt": "Na areia"
+  },
+  "d2h": {
+   "en": "You watch it together",
+   "pt": "Vocês assistem juntos"
+  },
+  "d2p": {
+   "en": "With play or frame by frame; the frames with something to fix, in orange.",
+   "pt": "Com play ou quadro a quadro; os quadros com algo a corrigir, em laranja."
+  },
+  "d3w": {
+   "en": "At home",
+   "pt": "Em casa"
+  },
+  "d3h": {
+   "en": "Practice",
+   "pt": "Para praticar"
+  },
+  "d3p": {
+   "en": "Each fault comes with its dry-land exercises, in Train, and what to try on the next wave.",
+   "pt": "Cada falha traz seus exercícios fora d'água, em Treinar, e o que testar na próxima onda."
+  },
+  "seeH": {
+   "en": "What it looks at in every frame",
+   "pt": "O que ele olha em cada quadro"
+  },
+  "pBack": {
+   "en": "Back",
+   "pt": "Costas"
+  },
+  "fBack": {
+   "en": "Bent at the waist",
+   "pt": "Cintura dobrada"
+  },
+  "hBack": {
+   "en": "Get low with your knees, not your waist.",
+   "pt": "Abaixe com os joelhos, não com a cintura."
+  },
+  "pKnees": {
+   "en": "Knees",
+   "pt": "Joelhos"
+  },
+  "fKnees": {
+   "en": "Straight legs",
+   "pt": "Pernas esticadas"
+  },
+  "hKnees": {
+   "en": "Drop your hips, as if sitting on a low chair.",
+   "pt": "Abaixe o quadril, como se fosse sentar numa cadeira baixa."
+  },
+  "pInward": {
+   "en": "Back knee",
+   "pt": "Joelho de trás"
+  },
+  "fInward": {
+   "en": "Out",
+   "pt": "Aberto"
+  },
+  "hInward": {
+   "en": "Bring your back knee in toward your front knee: your hips and chest turn toward the nose.",
+   "pt": "Leve o joelho de trás em direção ao da frente: o quadril e o peito giram para o bico."
+  },
+  "pFeet": {
+   "en": "Feet",
+   "pt": "Pés"
+  },
+  "fFeet": {
+   "en": "Too close",
+   "pt": "Muito juntos"
+  },
+  "hFeet": {
+   "en": "Set your feet a little wider than your shoulders.",
+   "pt": "Afaste os pés um pouco mais que a largura dos ombros."
+  },
+  "pArms": {
+   "en": "Arms",
+   "pt": "Braços"
+  },
+  "fArms": {
+   "en": "Tucked in",
+   "pt": "Colados"
+  },
+  "hArms": {
+   "en": "Arms loose at waist height; the front one toward where you're going.",
+   "pt": "Braços soltos na altura da cintura; o da frente, para onde você vai."
+  },
+  "pGaze": {
+   "en": "Gaze",
+   "pt": "Olhar"
+  },
+  "fGaze": {
+   "en": "Down",
+   "pt": "Para baixo"
+  },
+  "hGaze": {
+   "en": "Look where you're going, along the wave: not at the board or your feet.",
+   "pt": "Olhe para onde você vai, ao longo da onda: não para a prancha nem para os pés."
+  },
+  "pWeight": {
+   "en": "Weight",
+   "pt": "Peso"
+  },
+  "fWeight": {
+   "en": "Back",
+   "pt": "Atrás"
+  },
+  "hWeight": {
+   "en": "Riding along the wave, keep your hips in the middle, between your feet: weight back slows the board.",
+   "pt": "Correndo a onda, leve o quadril para o meio, entre os pés: para trás, a prancha freia."
+  },
+  "pRail": {
+   "en": "Rail",
+   "pt": "Borda"
+  },
+  "fRail": {
+   "en": "Shown",
+   "pt": "Só mostra"
+  },
+  "hRail": {
+   "en": "Whether they ride on the board's rail: shown, not corrected.",
+   "pt": "Se vai na borda da prancha: mostra, não corrige."
+  },
+  "abH": {
+   "en": "Then and now",
+   "pt": "Antes e agora"
+  },
+  "abP": {
+   "en": "The phone's first analysis and its latest, side by side: what got better, what keeps coming back and what's fine now.",
+   "pt": "A primeira análise do celular e a última, lado a lado: o que melhorou, o que se repete e o que já está bem."
+  },
+  "knowH": {
+   "en": "Good to know",
+   "pt": "Bom saber"
+  },
+  "k1h": {
+   "en": "Your student, big in the frame",
+   "pt": "Seu aluno, grande no vídeo"
+  },
+  "k1p": {
+   "en": "Close up or zoomed in, with no whitewater covering them: if they're a dot, the phone can't find their stance.",
+   "pt": "De perto ou com zoom, sem espuma cobrindo: se for um pontinho, o celular não encontra a postura."
+  },
+  "k2h": {
+   "en": "In turns, it's only shown",
+   "pt": "Nas manobras, só mostra"
+  },
+  "k2p": {
+   "en": "Gaze, weight, waist and back knee are judged riding along the wave: in a turn they change on purpose.",
+   "pt": "Olhar, peso, cintura e joelho de trás são avaliados correndo a onda: numa manobra eles mudam de propósito."
+  },
+  "k3h": {
+   "en": "You give the lesson",
+   "pt": "A aula é sua"
+  },
+  "k3p": {
+   "en": "It gives you the frames and the angles; what you tell them is yours.",
+   "pt": "Ele dá os quadros e os ângulos; o que você diz é seu."
+  },
+  "k4h": {
+   "en": "The video stays on the phone",
+   "pt": "O vídeo não sai do celular"
+  },
+  "k4p": {
+   "en": "It's measured right there, offline: nothing is uploaded anywhere.",
+   "pt": "É medido ali mesmo, sem internet: nada é enviado para lugar nenhum."
   }
  }
 }
