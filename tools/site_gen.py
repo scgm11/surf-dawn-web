@@ -404,8 +404,7 @@ def sitemap(paths):
 # ---- «Cómo funciona»: the moments of a surf day ----
 
 def chip(c):
-    beta = "<i>beta</i>" if c in "WD" else ""
-    return '<span class="pl"><svg class="gl" aria-hidden="true"><use href="#gl-%s"/></svg>%s%s</span>' % (c, PL[c], beta)
+    return '<span class="pl"><svg class="gl" aria-hidden="true"><use href="#gl-%s"/></svg>%s</span>' % (c, PL[c])
 
 
 def chips(p):
@@ -429,8 +428,8 @@ def screen(l, m, s, first, root):
     o.append('<h2 class="sname">%s</h2>' % esc(s["name"][l]))
     if len(codes) > 1:
         o.append('<div class="devsel" role="group" aria-label="%s">%s</div>' % (attr(t["device"]), "".join(
-            '<button type="button" data-d="%s"><svg class="gl" aria-hidden="true"><use href="#gl-%s"/></svg>%s%s%s</button>'
-            % (d[0], d[0], PL[d[0]], "<i>beta</i>" if d[0] in "WD" else "", soon_tag(l) if later(d) else "") for d in devices)))
+            '<button type="button" data-d="%s"><svg class="gl" aria-hidden="true"><use href="#gl-%s"/></svg>%s%s</button>'
+            % (d[0], d[0], PL[d[0]], soon_tag(l) if later(d) else "") for d in devices)))
     n = len(s["spots"])
     o.append('<div class="ann" style="--rows:%d">' % ((n + 1) // 2))
     for k, (code, src, w, h, pos, *_) in enumerate(devices):
@@ -613,13 +612,11 @@ def moments_pages():
     o = {}
     for l in LANGS:
         t = TX[l]
-        o[l] = ('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
-                 '<p class="legend2"><span><i class="b">beta</i> %s</span></p>%s'
+        o[l] = ('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>%s'
                  '<div class="actions" style="margin-top:22px"><a class="btn" href="@m/%s">%s</a></div></section></main></div>'
                  % (l, esc(t["eye"]), t["h1"], esc(t["lead"]),
                     # no «Muy pronto» here (10/12/2026, «no parece ir»): nothing on this page carries it, and on a
                     # moment's page it is on the picture itself
-                    t["beta"].replace('href="testers.html#%s"' % l, 'href="../testers.html#es"'),
                     day_line(l, "../"), MOMENTS[0]["id"], esc(t["start"])))
     body = {l: links(o[l] + '\n<main class="wrap">\n' + sem + "\n</main>", path) for l in LANGS}
     meta = {"nav": "como", "og": "web/foto-azul.jpg", "title": {l: TX[l]["title"] for l in LANGS}, "desc": {l: TX[l]["desc"] for l in LANGS}}

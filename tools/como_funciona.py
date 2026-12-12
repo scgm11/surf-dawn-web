@@ -7,7 +7,7 @@ what has no screen of its own. A screen's devices show Garmin first (then Apple 
 - T(es, en, pt): a text in the three languages.
 - spot(platforms, (title, line) es, en, pt, soon=False): a numbered callout of a screen (line may be "").
 - card(icon, platforms, (title, line) es, en, pt, soon=False): a small card.
-- Platforms: G Garmin, A Apple Watch, W Wear OS (beta), I iPhone, D Android (beta).
+- Platforms: G Garmin, A Apple Watch, W Wear OS, I iPhone, D Android.
 - soon=True: not in the stores yet («Muy pronto»). Take it off when the version ships.
 - A screen's devices: (code, picture with {l} for the language, width, height, the spots' places as (x %, y %) in the
   same order as its spots, None where that device doesn't show it[ if that device's screen isn't out
@@ -773,7 +773,6 @@ TX = {
            "lead": "Un día de surf en ocho momentos, de la noche antes a tu casa. Elige uno y mira qué hace Surf Dawn ahí, pantalla por pantalla.",
            "start": "Empezar: la noche antes →", "see": "Ver cómo →",
            "soon": "Muy pronto",
-           "beta": "Android y Wear OS están en prueba antes de salir en Google Play (<a href=\"testers.html#es\">súmate</a>).",
            "step": "Paso %d de %d", "moments": "Los ocho momentos", "screens": "Pantallas", "device": "Aparato",
            "more": "Además", "only": "Solo en", "usual": "Salvo que diga otra cosa:", "prev": "Antes", "next": "Después",
            "endH": "¿Lo pruebas?", "inst": "Instalar gratis",
@@ -784,7 +783,6 @@ TX = {
            "lead": "A surf day in eight moments, from the night before to back home. Pick one and see what Surf Dawn does there, screen by screen.",
            "start": "Start: the night before →", "see": "See how →",
            "soon": "Coming soon",
-           "beta": "Android and Wear OS are in testing before they reach Google Play (<a href=\"testers.html#en\">join</a>).",
            "step": "Step %d of %d", "moments": "The eight moments", "screens": "Screens", "device": "Device",
            "more": "Also", "only": "Only on", "usual": "Unless it says otherwise:", "prev": "Before", "next": "After",
            "endH": "Want to try it?", "inst": "Install for free",
@@ -795,7 +793,6 @@ TX = {
            "lead": "Um dia de surf em oito momentos, da noite anterior até em casa. Escolha um e veja o que o Surf Dawn faz ali, tela por tela.",
            "start": "Começar: na noite anterior →", "see": "Ver como →",
            "soon": "Em breve",
-           "beta": "Android e Wear OS estão em teste antes de chegar ao Google Play (<a href=\"testers.html#pt\">participe</a>).",
            "step": "Passo %d de %d", "moments": "Os oito momentos", "screens": "Telas", "device": "Aparelho",
            "more": "Também", "only": "Só no", "usual": "Se não disser outra coisa:", "prev": "Antes", "next": "Depois",
            "endH": "Vamos testar?", "inst": "Instalar grátis",

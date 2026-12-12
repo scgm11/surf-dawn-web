@@ -3,7 +3,8 @@
 La web de **Surf Dawn** en [surfdawn.app](https://surfdawn.app/), en páginas cortas, cada una con un tema: Inicio
 (`index.html`), Cómo funciona (`como-funciona/`: un día de surf en ocho momentos, cada uno su página), Garmin,
 Apple, Android, Fotos, Fotógrafos, Entrenar, Preguntas, Instalar y Contacto, más Soporte, Privacidad y la página de testers
-de Android. Cada página, en español, inglés y portugués, cada idioma con su dirección: el español en la raíz
+de Android (desde el 12/12/2026, con la app en Google Play, queda para quien tenga el enlace: lleva a la ficha de Play y
+ninguna página la ofrece). Cada página, en español, inglés y portugués, cada idioma con su dirección: el español en la raíz
 (`garmin.html`), el inglés en `en/` (`en/garmin.html`) y el portugués en `pt/`, ya escritas en su idioma, cada una su
 propia canónica con `hreflang` a las otras dos (`x-default`, la española) y las tres en el sitemap; Soporte, Privacidad
 y testers siguen siendo una página con el idioma después del `#` (`#en`). GitHub Pages la publica desde `main`: un push es

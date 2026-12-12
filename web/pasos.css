@@ -3,7 +3,6 @@
 html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [data-l="pt"] { display: block; }
 .ic { width: 26px; height: 26px; flex: none; }
 .gl { width: 18px; height: 18px; flex: none; }
-.b, .pl i, .devsel i { font-style: normal; font: 600 .66rem var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
 
 /* the moments, always in sight under the bar: a strip that slides sideways on a phone, the one on screen marked */
 .tl { position: sticky; top: 64px; z-index: 10; background: rgba(6, 19, 23, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--hair); }
@@ -44,7 +43,7 @@ html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [d
 .devsel button { padding: 0 14px 0 11px; min-height: 42px; font-size: .95rem; }
 .devsel button .gl { color: var(--teal); }
 .devsel button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #052226; }
-.devsel button[aria-pressed="true"] .gl, .devsel button[aria-pressed="true"] i { color: #052226; }
+.devsel button[aria-pressed="true"] .gl { color: #052226; }
 @media (min-width: 600px) { .tabs, .devsel { margin-left: 0; margin-right: 0; padding: 2px 0; flex-wrap: wrap; overflow: visible; } }
 /* a screen: the picture as wide as fits, its numbers under it on a phone; at both sides of it on a wide screen */
 .scr { margin-top: 12px; padding: 14px 16px 18px; border-radius: 26px; background: radial-gradient(100% 70% at 50% 0%, #17404A 0%, var(--card) 70%); border: 1px solid var(--hair); }
@@ -161,7 +160,6 @@ html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [d
   .scr .devsel { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; overflow: visible; margin: 0 0 4px; padding: 0; }
   .scr .devsel button { justify-content: center; padding: 0 4px; min-height: 44px; font-size: .84rem; gap: 4px; }
   .scr .devsel button .gl { width: 15px; height: 15px; }
-  .scr .devsel button i { font-size: .5rem; }
   .scr .devsel button .soon { display: none; }   /* «Muy pronto» is on the picture, and on the row when all of it is */
 
   .js .mcards.fold > .extra { display: none; }
@@ -208,7 +206,6 @@ html[lang="es"] [data-l="es"], html[lang="en"] [data-l="en"], html[lang="pt"] [d
 .intro { padding: 30px 0 0; }
 .intro h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.02; margin: 0 0 12px; letter-spacing: -.02em; text-wrap: balance; }
 .intro h1 em { font-style: normal; color: var(--teal); }
-.legend2 { display: grid; gap: 6px; margin-top: 14px; color: var(--dim); font-size: .95rem; max-width: 42rem; }
 
 /* the «Muy pronto» pill, small inside a moment */
 .mom .soon { display: inline-block; vertical-align: 2px; margin: 0 0 0 8px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 146, 64, .14); color: var(--orange);

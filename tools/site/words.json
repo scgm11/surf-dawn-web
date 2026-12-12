@@ -176,13 +176,9 @@
    "en": "Seven days of forecast for each spot, the map to discover others, your sessions from any watch, the photos of your waves and Train with voice. It all stays on your iPhone and in your iCloud.",
    "pt": "Sete dias de previsão de cada pico, o mapa para descobrir outros, as suas sessões de qualquer relógio, as fotos das suas ondas e o Treinar com voz. Tudo fica no seu iPhone e no seu iCloud."
   },
-  "andFree": {
-   "en": "Free · In closed testing",
-   "pt": "Grátis · Em teste fechado"
-  },
   "gpTop": {
-   "en": "Android and Wear OS",
-   "pt": "Android e Wear OS"
+   "en": "Android and Wear OS, on",
+   "pt": "Android e Wear OS, no"
   },
   "apE": {
    "en": "Support Surf Dawn",
@@ -229,8 +225,8 @@
    "pt": "No Android também."
   },
   "andLead": {
-   "en": "The same app on your Android phone and on your Wear OS watch. It's in testing before it reaches Google Play, and you can already use it.",
-   "pt": "O mesmo app no seu celular Android e no seu relógio com Wear OS. Está em teste antes de chegar ao Google Play, e você já pode usar."
+   "en": "The same app on your Android phone and on your Wear OS watch, now on Google Play.",
+   "pt": "O mesmo app no seu celular Android e no seu relógio com Wear OS, já no Google Play."
   },
   "andPhoneH": {
    "en": "Your week and your sessions.",
@@ -240,10 +236,6 @@
    "en": "The week's forecast for your spots, your sessions wave by wave over the satellite view, the photos of your waves, Train and your numbers. It gathers the sessions from your Wear OS watch and from your Garmin.",
    "pt": "A previsão da semana dos seus picos, as suas sessões onda por onda sobre o satélite, as fotos das suas ondas, Treinar e os seus números. Reúne as sessões do relógio com Wear OS e as do seu Garmin."
   },
-  "andCta": {
-   "en": "Join the beta",
-   "pt": "Entrar na beta"
-  },
   "andWatchH": {
    "en": "On your round watch.",
    "pt": "No seu relógio redondo."
@@ -252,17 +244,13 @@
    "en": "Forecast, Today and the morning alert, with Tiles and complications. Session counts your waves, and Train works without the phone.",
    "pt": "Previsão, Hoje e o alerta da manhã, com Tiles e complicações. Sessão conta as suas ondas, e Treinar funciona sem o celular."
   },
-  "andReq": {
-   "en": "Android 9 or later; a watch with Wear OS 4 or later. In closed testing on Google Play: free, like all of Surf Dawn.",
-   "pt": "Android 9 ou mais; relógio com Wear OS 4 ou mais. Em teste fechado no Google Play: grátis, como todo o Surf Dawn."
-  },
   "nAndroid": {
    "en": "Android and Wear OS",
    "pt": "Android e Wear OS"
   },
   "iAnd": {
-   "en": "In testing before it reaches Google Play. You join in two steps and install it from Google Play.",
-   "pt": "Em teste antes de chegar ao Google Play. Você entra em dois passos e instala pelo Google Play."
+   "en": "The phone app and the watch app. On your Wear OS watch, install it from the Play Store, in “Apps on your phone”.",
+   "pt": "O app do celular e o do relógio. No seu Wear OS, instale pela Play Store, em «Apps no seu smartphone»."
   },
   "andReqS": {
    "en": "Android 9 or later; a watch with Wear OS 4 or later.",
@@ -945,16 +933,16 @@
    "pt": "Que relógio eu preciso?"
   },
   "a2": {
-   "en": "A round 5-button Garmin (fēnix, epix, Forerunner and more) for the watch face, Forecast and Session; Rings and the data fields run on almost 100 Garmin watches. Or an Apple Watch with watchOS 10 and an iPhone with iOS 17. Or a Wear OS 4 watch and an Android 9 phone, in beta. And with no watch at all, the phone app works on its own.",
-   "pt": "Um Garmin redondo de 5 botões (fēnix, epix, Forerunner e outros) para o mostrador, a Previsão e o Sessão; os Anéis e os campos de dados funcionam em quase 100 relógios Garmin. Ou um Apple Watch com watchOS 10 e um iPhone com iOS 17. Ou um relógio com Wear OS 4 e um Android 9, em beta. E sem relógio, o app do celular funciona sozinho."
+   "en": "A round 5-button Garmin (fēnix, epix, Forerunner and more) for the watch face, Forecast and Session; Rings and the data fields run on almost 100 Garmin watches. Or an Apple Watch with watchOS 10 and an iPhone with iOS 17. Or a Wear OS 4 watch and an Android 9 phone. And with no watch at all, the phone app works on its own.",
+   "pt": "Um Garmin redondo de 5 botões (fēnix, epix, Forerunner e outros) para o mostrador, a Previsão e o Sessão; os Anéis e os campos de dados funcionam em quase 100 relógios Garmin. Ou um Apple Watch com watchOS 10 e um iPhone com iOS 17. Ou um relógio com Wear OS 4 e um Android 9. E sem relógio, o app do celular funciona sozinho."
   },
   "q7": {
    "en": "Does it work with Android?",
    "pt": "Funciona com Android?"
   },
   "a7": {
-   "en": "With a Garmin, yes: the watch apps work with Android or with an iPhone, because they talk to the Garmin Connect app on your phone. And the Android app and the Wear OS one are already in testing, before they reach Google Play: <a href=\"testers.html#en\">be one of the first</a>.",
-   "pt": "Com um Garmin, sim: os apps do relógio funcionam com Android ou com iPhone, porque conversam com o app Garmin Connect do celular. E o app de Android e o do relógio com Wear OS já estão em teste, antes de chegar ao Google Play: <a href=\"testers.html#pt\">seja um dos primeiros</a>."
+   "en": "With a Garmin, yes: the watch apps work with Android or with an iPhone, because they talk to the Garmin Connect app on your phone. And the Android app and the Wear OS one are already on <a href=\"https://play.google.com/store/apps/details?id=app.surfdawn\">Google Play</a>.",
+   "pt": "Com um Garmin, sim: os apps do relógio funcionam com Android ou com iPhone, porque conversam com o app Garmin Connect do celular. E o app de Android e o do relógio com Wear OS já estão no <a href=\"https://play.google.com/store/apps/details?id=app.surfdawn\">Google Play</a>."
   },
   "q8": {
    "en": "Do I have to change my watch face?",
