@@ -546,6 +546,7 @@
   footer .flinks a { display: inline-block; padding: 10px 2px; }
   footer .flinks a[aria-current="page"] { color: var(--text); }
   footer p a { display: inline-block; padding: 10px 2px; }
+  footer .tm a { display: inline; padding: 0; }
   body.page footer { margin-top: 80px; border-top: 1px solid var(--hair); }
 
   /* the home page: the traffic light in one line */
