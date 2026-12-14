@@ -116,10 +116,15 @@
     });
   }
 
-  // the folder: after the # (what the apps send), or ?c= (what they also read)
-  var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  if (!id) id = new URLSearchParams(location.search).get("c") || "";
-  if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) id = "";
+  // the folder: after the # (what the apps send), or ?c= (what they also read); read as the apps read it
+  // (PhotoJoin.folder: up to a ?, &, # or /, 20 to 100 letters, digits, - and _), a stray % never stopping the page
+  var folder = function (s) {
+    try { s = decodeURIComponent(s); } catch (e) {}
+    s = s.split(/[?&#\/]/)[0];
+    return /^[A-Za-z0-9_-]{20,100}$/.test(s) ? s : "";
+  };
+  var id = folder((location.hash || "").replace(/^#/, ""));
+  if (!id) id = folder(new URLSearchParams(location.search).get("c") || "");
 
   var ua = navigator.userAgent || "";
   var android = /Android/i.test(ua);
