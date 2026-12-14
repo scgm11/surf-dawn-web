@@ -37,6 +37,11 @@ la web en un minuto.
   pantalla real, Garmin primero: `DAY` en `tools/como_funciona.py`) y cómo se leen los colores (el semáforo). Los textos,
   las pantallas, dónde cae cada número sobre cada imagen (`devices`, en % del ancho y del alto) y las tarjetas están
   en `tools/como_funciona.py`, escritos enteros en cada idioma. Si cambia una imagen, revisar sus números.
+- **Clases** (`clases/index.html`, escrita a mano como Soporte, fuera del sitemap y con `noindex`): el enlace que las
+  escuelas y los coaches les mandan a sus alumnos por WhatsApp desde la app (Coaches y escuelas, issue #110 de las apps),
+  `surfdawn.app/clases/#<carpeta de Google Drive>`. La carpeta va después del `#`, que el navegador no le manda a ningún
+  servidor. «Abrir mis clases» abre `surfdawn://clases/<carpeta>` en la app (en Android con `intent://`, que lleva a
+  Google Play si no la tiene); abajo, las tiendas y cómo pegar el enlace en la app. Elige el idioma del navegador.
 - **Direcciones viejas**: la portada era una sola página larga, y sus anclas (`#dia`, `#funciones`, `#semaforo`,
   `#entrenar`, `#fotos`, `#garmin`, `#apple`, `#android`, `#preguntas`, `#instalar`) llevan a su página con un
   script en `index.html` (`HOME_MOVED` en el generador); `funciones.html` («Qué hace», hasta el 1/12/2026) lleva a

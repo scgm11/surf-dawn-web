@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Surf Dawn · Tus clases de surf</title>
+<meta name="description" content="Tu escuela te comparte los videos de tus clases. Se ven en Surf Dawn, gratis.">
+<meta property="og:title" content="Tus clases de surf, en Surf Dawn">
+<meta property="og:description" content="Tu escuela te comparte los videos de tus clases. Tócalo y se abren en Surf Dawn.">
+<meta property="og:image" content="https://surfdawn.app/web/foto-azul.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="../web/icono.png">
+<link rel="apple-touch-icon" href="../web/apple-touch-icon.png">
+<link rel="stylesheet" href="../web/site.css">
+<!-- A school's link (Coaches y escuelas, issue #110 of the apps): surfdawn.app/clases/#<folder of Google Drive>, sent to
+     the student by WhatsApp. The folder goes after the #, which the browser never sends to a server: it opens
+     surfdawn://clases/<folder> in the app (on Android through intent://, which goes to Google Play if the app is not
+     there), and if it does not have the app yet, the stores and how to paste the link once installed. Written by hand,
+     like support.html: it is not in the sitemap nor in the menus. -->
+<style>
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 80% at 50% 0%, #17404A 0%, var(--bg) 60%); }
+  main { width: 100%; max-width: 440px; padding: 36px 22px 40px; text-align: center; }
+  .icon { width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 18px; box-shadow: 0 14px 34px -14px rgba(61, 214, 208, .6); }
+  h1 { font: 600 clamp(1.9rem, 8vw, 2.4rem)/1.08 var(--head); margin: 0 0 10px; letter-spacing: -.01em; text-wrap: balance; }
+  .lead { color: var(--label); font-size: 1.06rem; margin-bottom: 26px; text-wrap: balance; }
+  .btn.big { width: 100%; padding: 18px 22px; font-size: 1.16rem; }
+  .card { margin-top: 30px; padding: 22px 20px; border-radius: var(--r); background: var(--card); border: 1px solid var(--hair); text-align: left; }
+  .card b { font: 600 1.12rem var(--head); display: block; margin-bottom: 4px; }
+  .card p { color: var(--label); font-size: .97rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
+  .badges img { height: 48px; width: auto; }
+  .steps { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; color: var(--text); font-size: .97rem; counter-increment: s; }
+  .steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: #052226;
+    font: 600 .9rem/26px var(--head); text-align: center; }
+  .btn.ghost { margin-top: 16px; width: 100%; }
+  .free { margin-top: 26px; color: var(--dim); font-size: .9rem; }
+  .free a { color: var(--label); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../web/icono.png" width="84" height="84" alt="Surf Dawn">
+  <h1 data-t="h">Tus clases de surf</h1>
+  <p class="lead" data-t="lead">Tu escuela te comparte los videos de tus clases. Se ven en Surf Dawn, gratis.</p>
+  <a id="open" class="btn big" href="#" data-t="open">Abrir mis clases</a>
+  <p id="none" class="lead" hidden data-t="none">A este enlace le falta tu carpeta. Pídele a tu escuela que te lo mande de nuevo.</p>
+
+  <div class="card">
+    <b data-t="noApp">¿No tienes Surf Dawn?</b>
+    <p data-t="noAppP">Bájala gratis:</p>
+    <div class="badges">
+      <a id="ios" href="https://apps.apple.com/app/apple-store/id6829862130?pt=118548910&amp;ct=clases&amp;mt=8"><img data-img="app-store" src="../web/app-store-es.svg" width="144" height="48" alt="App Store"></a>
+      <a id="android" href="https://play.google.com/store/apps/details?id=app.surfdawn&amp;referrer=utm_source%3Dclases"><img data-img="google-play" src="../web/google-play-es.png" width="162" height="48" alt="Google Play"></a>
+    </div>
+    <ol class="steps">
+      <li data-t="s1">Cuando esté instalada, vuelve a tocar el enlace del mensaje.</li>
+      <li data-t="s2">¿No se abre? Copia el enlace y, en la app, ve a Entrenar › Coaches y escuelas › Pegar el enlace.</li>
+    </ol>
+    <button id="copy" class="btn ghost" type="button" data-t="copy">Copiar el enlace</button>
+  </div>
+
+  <p class="free" data-t-html="free">Surf Dawn no cobra ni se queda con nada: la clase se arregla con tu escuela. <a href="../">surfdawn.app</a></p>
+</main>
+<script>
+(function () {
+  var W = {
+    es: {},
+    en: {
+      h: "Your surf classes",
+      lead: "Your school is sharing the videos of your classes. You watch them in Surf Dawn, for free.",
+      open: "Open my classes",
+      none: "This link is missing your folder. Ask your school to send it again.",
+      noApp: "Don't have Surf Dawn?",
+      noAppP: "Get it for free:",
+      s1: "Once it's installed, tap the link in the message again.",
+      s2: "Doesn't it open? Copy the link and, in the app, go to Train › Coaches and schools › Paste the link.",
+      copy: "Copy the link",
+      copied: "Copied",
+      free: "Surf Dawn charges nothing and takes nothing: you arrange the class with your school. <a href=\"../en/\">surfdawn.app</a>",
+      title: "Surf Dawn · Your surf classes"
+    },
+    pt: {
+      h: "Suas aulas de surf",
+      lead: "Sua escola compartilha os vídeos das suas aulas. Eles se veem no Surf Dawn, grátis.",
+      open: "Abrir minhas aulas",
+      none: "Falta a sua pasta neste link. Peça à sua escola que o mande de novo.",
+      noApp: "Não tem o Surf Dawn?",
+      noAppP: "Baixe grátis:",
+      s1: "Quando estiver instalado, toque de novo no link da mensagem.",
+      s2: "Não abre? Copie o link e, no app, vá em Treinar › Coaches e escolas › Colar o link.",
+      copy: "Copiar o link",
+      copied: "Copiado",
+      free: "O Surf Dawn não cobra nem fica com nada: a aula se combina com a sua escola. <a href=\"../pt/\">surfdawn.app</a>",
+      title: "Surf Dawn · Suas aulas de surf"
+    }
+  };
+  W.es.copied = "Copiado";
+  var lang = "es";
+  var asked = (navigator.languages || [navigator.language || "es"]);
+  for (var i = 0; i < asked.length; i++) {
+    var l = (asked[i] || "").slice(0, 2).toLowerCase();
+    if (l === "es" || l === "en" || l === "pt") { lang = l; break; }
+  }
+  var w = W[lang];
+  if (lang !== "es") {
+    document.documentElement.lang = lang;
+    document.title = w.title;
+    document.querySelectorAll("[data-t]").forEach(function (e) { if (w[e.dataset.t]) e.textContent = w[e.dataset.t]; });
+    document.querySelectorAll("[data-t-html]").forEach(function (e) { if (w[e.dataset.tHtml]) e.innerHTML = w[e.dataset.tHtml]; });
+    document.querySelectorAll("img[data-img]").forEach(function (e) {
+      e.src = "../web/" + e.dataset.img + "-" + lang + (e.dataset.img === "app-store" ? ".svg" : ".png");
+    });
+  }
+
+  // the folder: after the # (what the apps send), or ?c= (what they also read)
+  var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  if (!id) id = new URLSearchParams(location.search).get("c") || "";
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) id = "";
+
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (android) document.getElementById("ios").hidden = true;
+  if (ios) document.getElementById("android").hidden = true;
+
+  var open = document.getElementById("open");
+  if (!id) {
+    open.hidden = true;
+    document.getElementById("none").hidden = false;
+    document.querySelector(".steps").hidden = true;      // nothing to paste
+    document.getElementById("copy").hidden = true;
+  } else if (android) {
+    var store = document.getElementById("android").href;
+    open.href = "intent://clases/" + id + "#Intent;scheme=surfdawn;package=app.surfdawn;S.browser_fallback_url=" +
+      encodeURIComponent(store) + ";end";
+  } else {
+    open.href = "surfdawn://clases/" + id;
+  }
+
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    var link = "https://surfdawn.app/clases/" + (id ? "#" + id : "");
+    var done = function () { copy.textContent = w.copied || W.es.copied; setTimeout(function () { copy.textContent = w.copy || "Copiar el enlace"; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { window.prompt("", link); });
+    } else {
+      window.prompt("", link);
+    }
+  });
+})();
+</script>
+</body>
+</html>
