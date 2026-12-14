@@ -658,10 +658,9 @@ MOMENTS = [
             "O seu coach com IA diz o que mudar depois de cada sessão, e você pergunta o que quiser. Rotinas de 5 e 10 minutos e a apneia, no relógio ou no celular. E o app do seu jeito."),
   "screens": [
    # the coach with AI, on the phones (the apps' -screenshots -demo -coach-ai phone, tools/imgs_manual.py), first:
-   # «Muy pronto» on their pictures (SOON) until the versions with it are in the App Store and Google Play
    {"id": "coach", "name": T("Qué mejorar", "What to work on", "O que melhorar"),
-    "devices": [("I", "web/iphone-coach-{l}.webp", IPW, IPH, [(84, 19.3), (84, 35.5), (93.5, 51.8), (90.5, 68.5), (40, 82.6), (88, 10.6)], SOON),
-                ("D", "web/androidf-coach-{l}.webp", ADW, ADH, [(85, 16), (85, 31.5), (93, 45.6), (91, 60.5), (38, 72.8), (90, 8.8)], SOON)],
+    "devices": [("I", "web/iphone-coach-{l}.webp", IPW, IPH, [(84, 19.3), (84, 35.5), (93.5, 51.8), (90.5, 68.5), (40, 82.6), (88, 10.6)]),
+                ("D", "web/androidf-coach-{l}.webp", ADW, ADH, [(85, 16), (85, 31.5), (93, 45.6), (91, 60.5), (38, 72.8), (90, 8.8)])],
     "spots": [
      spot("ID", ("Una cosa para la próxima", "Lo que más se alejó de lo normal para ti, en una frase."), ("One thing for next time", "What strayed furthest from your normal, in one line."),
           ("Uma coisa para a próxima", "O que mais se afastou do seu normal, numa frase.")),
@@ -678,8 +677,8 @@ MOMENTS = [
      spot("ID", ("Pregúntale", "Para conversar con el coach sobre esta sesión."), ("Ask it", "To talk with the coach about this session."), ("Pergunte", "Para conversar com o coach sobre esta sessão.")),
     ]},
    {"id": "chat", "name": T("Pregúntale", "Ask it", "Pergunte"),
-    "devices": [("I", "web/iphone-chat-{l}.webp", IPW, IPH, [(27, 23.3), (92, 33), (79, 18), (50, 83)], SOON),
-                ("D", "web/androidf-chat-{l}.webp", ADW, ADH, [(22, 17.7), (92, 25), (83, 12.8), (50, 83.5)], SOON)],
+    "devices": [("I", "web/iphone-chat-{l}.webp", IPW, IPH, [(27, 23.3), (92, 33), (79, 18), (50, 83)]),
+                ("D", "web/androidf-chat-{l}.webp", ADW, ADH, [(22, 17.7), (92, 25), (83, 12.8), (50, 83.5)])],
     "spots": [
      spot("ID", ("Tu pregunta", "La que quieras, de tu surf."), ("Your question", "Whatever you want, about your surfing."), ("A sua pergunta", "O que quiser, sobre o seu surf.")),
      spot("ID", ("Te contesta con tus números", "Tus sesiones con su mar, su marea y su pico, contra lo normal para ti, y los próximos días en tus picos."),
@@ -690,8 +689,8 @@ MOMENTS = [
      spot("ID", ("Preguntas listas", "La de tu foco primero: un toque y pregunta."), ("Ready questions", "Your focus's first: one tap and it asks."), ("Perguntas prontas", "A do seu foco primeiro: um toque e pergunta.")),
     ]},
    {"id": "foco", "name": T("Qué practicar", "What to practice", "O que praticar"),
-    "devices": [("I", "web/iphone-foco-{l}.webp", IPW, IPH, [(85, 28.5), (49, 67), (48, 86.8), (87.5, 10.6)], SOON),
-                ("D", "web/androidf-foco-{l}.webp", ADW, ADH, [(85, 17.5), (59, 51.4), (40, 67.1), (90.4, 8.8)], SOON)],
+    "devices": [("I", "web/iphone-foco-{l}.webp", IPW, IPH, [(85, 28.5), (49, 67), (48, 86.8), (87.5, 10.6)]),
+                ("D", "web/androidf-foco-{l}.webp", ADW, ADH, [(85, 17.5), (59, 51.4), (40, 67.1), (90.4, 8.8)])],
     "spots": [
      spot("ID", ("Tu foco", "Lo que trabajas, desde cuándo, con su curva hasta la meta y un consejo."), ("Your focus", "What you work on, since when, with its curve to the goal and a tip."),
           ("O seu foco", "O que você trabalha, desde quando, com a sua curva até a meta e uma dica.")),
@@ -701,8 +700,8 @@ MOMENTS = [
      spot("ID", ("¿Qué practico?", "Pregúntale qué hacer esta semana."), ("What do I practice?", "Ask it what to do this week."), ("O que eu pratico?", "Pergunte o que fazer esta semana.")),
     ]},
    {"id": "ia", "name": T("Con tu IA", "With your AI", "Com a sua IA"),
-    "devices": [("I", "web/iphone-ia-{l}.webp", IPW, IPH, [(6, 42.5), (6, 58.9), (6, 74.5), (6, 84.5)], SOON),
-                ("D", "web/androidf-ia-{l}.webp", ADW, ADH, [(5.5, 32.7), (5.5, 47.1), (5.5, 60.5), (5.5, 69.9)], SOON)],
+    "devices": [("I", "web/iphone-ia-{l}.webp", IPW, IPH, [(6, 42.5), (6, 58.9), (6, 74.5), (6, 84.5)]),
+                ("D", "web/androidf-ia-{l}.webp", ADW, ADH, [(5.5, 32.7), (5.5, 47.1), (5.5, 60.5), (5.5, 69.9)])],
     "spots": [
      spot("ID", ("El coach, gratis", "Ya funciona sin nada: sus palabras salen de tus números, y para conversar usa la IA del teléfono. Nada sale de él."),
           ("The coach, free", "It works with nothing to set up: its words come from your numbers, and to chat it uses the phone's own AI. Nothing leaves it."),
