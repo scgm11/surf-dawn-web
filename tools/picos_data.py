@@ -13,7 +13,10 @@ again): it reads the data repo's origin/main, never its working copy.
   English and the Portuguese ones that differ (Tr.name in the apps: Portuguese, else Spanish).
 - spots/r/<zone>.json: each spot's name, position and facing, and its swell window (the zone's "sw") where it has one.
 - normals/normals.json: each zone's «lo normal» (Cómo viene on the phones): the days it gives each month (the median
-  of the years), the water and the morning's air (each month's median), and the years they come from."""
+  of the years), the water and the morning's air (each month's median), and the years they come from.
+
+The apps' drift guard (tools/parity.py picos, in surf-dawn) runs snapshot() of this file as origin/main has it against
+the data repo's origin/main and warns when picos.json is behind: spots added, moved or gone, or what is normal changed."""
 import json
 import os
 import subprocess
@@ -23,14 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site", "picos.json")
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    data = os.path.expanduser(sys.argv[1])
-
-    def show(path):
-        return json.loads(subprocess.check_output(["git", "-C", data, "show", "origin/main:" + path]))
-    head = subprocess.check_output(["git", "-C", data, "rev-parse", "--short=8", "origin/main"]).decode().strip()
+def snapshot(show):
+    """picos.json but for "data", with show(path) the data repo's file, parsed."""
     idx = show("spots/idx.json")
     normals = show("normals/normals.json")
     continents, countries, regions = [], {}, {}
@@ -54,7 +51,19 @@ def main():
                 "tn": [m[1] for m in n["tn"]] if n else None,
                 "y": n.get("y") if n else None, "yw": n.get("yw") if n else None,
             }
-    out = {"data": head, "continents": continents, "countries": countries, "regions": regions}
+    return {"continents": continents, "countries": countries, "regions": regions}
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    data = os.path.expanduser(sys.argv[1])
+
+    def show(path):
+        return json.loads(subprocess.check_output(["git", "-C", data, "show", "origin/main:" + path]))
+    head = subprocess.check_output(["git", "-C", data, "rev-parse", "--short=8", "origin/main"]).decode().strip()
+    out = dict(data=head, **snapshot(show))
+    regions = out["regions"]
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
