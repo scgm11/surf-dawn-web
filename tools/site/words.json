@@ -1439,12 +1439,8 @@
    "pt": "O que você nos manda."
   },
   "c1": {
-   "en": "Your logo <small>· square, 512 px or more</small>",
-   "pt": "O seu logo <small>· quadrado, de 512 px ou mais</small>"
-  },
-  "c2": {
-   "en": "A cover photo <small>· landscape, 1600 px or more</small>",
-   "pt": "Uma foto de apresentação <small>· horizontal, de 1600 px ou mais</small>"
+   "en": "Your logo and your cover <small>· at the top of your folder, as “logo” and “cover”</small>",
+   "pt": "O seu logo e a sua capa <small>· no alto da sua pasta, como «logo» e «capa»</small>"
   },
   "c3": {
    "en": "Your name or @, your countries and your areas",
@@ -1649,6 +1645,10 @@
   "j4": {
    "en": "You: your Instagram, where you shoot and, if you like, your WhatsApp. You agree that Surf Dawn shows your samples and send the request by email.",
    "pt": "Você: o seu Instagram, onde você fotografa e, se quiser, o seu WhatsApp. Você aceita que o Surf Dawn mostre as suas amostras e envia o pedido por e-mail."
+  },
+  "jLogo": {
+   "en": "If you like, your logo and your cover too: two images at the top of your folder, “logo” (square) and “cover” (landscape, 1200 px or more). The app shows you how people will see you, and you change them whenever you want.",
+   "pt": "Se quiser, também o seu logo e a sua capa: duas imagens no alto da sua pasta, «logo» (quadrado) e «capa» (horizontal, de 1200 px ou mais). O app mostra como vão ver você, e você as troca quando quiser."
   },
   "jNote": {
    "en": "We'll message your Instagram from @surfdawn.app to confirm. With your yes, you show up in Photos without waiting for a new version of the app.",
