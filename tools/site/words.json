@@ -1923,8 +1923,8 @@
    "pt": "Dentro, uma pasta por aula com o dia e a praia: «2026-12-13 La Olla». Os vídeos e as fotos, do jeito que saem do celular."
   },
   "k3": {
-   "en": "You share it with “Anyone with the link”, as viewer, and in the app tap Add a student: it checks it and you send it by WhatsApp.",
-   "pt": "Você compartilha com «Qualquer pessoa com o link», como leitor, e no app toca em Adicionar um aluno: ele confere e você manda pelo WhatsApp."
+   "en": "You share it with “Anyone with the link”, as viewer, and in the app tap Add a student: it checks it and you send it by WhatsApp, or show them a code at the beach.",
+   "pt": "Você compartilha com «Qualquer pessoa com o link», como leitor, e no app toca em Adicionar um aluno: ele confere e você manda pelo WhatsApp, ou mostra um código na praia."
   },
   "kNote": {
    "en": "The folders stay in your Drive: every new class you upload shows up for your student.",
@@ -1935,8 +1935,8 @@
    "pt": "O que o seu aluno vê"
   },
   "aH": {
-   "en": "They tap the link, and there are their classes.",
-   "pt": "Ele toca no link, e lá estão as aulas dele."
+   "en": "They tap the link or scan the code, and there are their classes.",
+   "pt": "Ele toca no link ou escaneia o código, e lá estão as aulas dele."
   },
   "altInvitacion": {
    "en": "A school's invitation in Surf Dawn, with its classes and Add my classes",
@@ -1947,8 +1947,8 @@
    "pt": "Adicionar minhas aulas"
   },
   "a1p": {
-   "en": "It reaches them by WhatsApp. One tap and they see them in Train; they remove them whenever they like.",
-   "pt": "Chega pelo WhatsApp. Um toque e ele vê em Treinar; tira quando quiser."
+   "en": "It reaches them by WhatsApp, or they scan your code with the camera. One tap and they see them in Train; they remove them whenever they like.",
+   "pt": "Chega pelo WhatsApp, ou ele escaneia seu código com a câmera. Um toque e ele vê em Treinar; tira quando quiser."
   },
   "altClases": {
    "en": "Your classes in Surf Dawn: each class with its day, its beach and its videos",
