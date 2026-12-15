@@ -39,13 +39,45 @@ main.wrap > section:last-child { padding-bottom: 56px; }
 .suits div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: baseline; font-size: .95rem; }
 .suits b { font: 600 .95rem var(--head); }
 
+/* the way in: @vistaleste's wave on top, the world in dots with the spots as bubbles (as the post of the world and the
+   phones' Tus picos), each continent's countries as cards, and the surfer waiting in the band */
+.hero.ola { background-image: url("foto-ola.jpg"); background-position: 68% 40%; }
+.hero.ola .wrap { min-height: 440px; align-content: end; }
+@media (min-width: 940px) { .hero.ola .wrap { min-height: 540px; } }
+.hero .pin { margin-top: 18px; }
+.mapbox { padding: 16px 8px 12px; background: radial-gradient(120% 100% at 50% 0%, #133039 0%, var(--card) 70%); }
+.mapa { position: relative; }
+.mapa img { display: block; width: 100%; height: auto; }
+.pins { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pins.wide { display: none; }
+.mapscroll { overflow-x: auto; scrollbar-width: none; margin: 0 -8px; padding: 0 8px; }
+.mapscroll::-webkit-scrollbar { display: none; }
+.mapscroll .mapa { width: 680px; }
+@media (min-width: 700px) { .pins.wide { display: block; } .pins.narrow, .swipe { display: none; } .mapbox { padding: 22px 18px 14px; }
+  .mapscroll { overflow: visible; margin: 0; padding: 0; } .mapscroll .mapa { width: auto; } }
+.pins circle { fill: var(--teal); stroke: rgba(61, 214, 208, .28); stroke-width: 5px; vector-effect: non-scaling-stroke; paint-order: stroke; }
+.pins text { fill: #052226; font-family: var(--head); font-weight: 700; text-anchor: middle; }
+.pins a:hover circle { fill: #F2F5F7; }
+.pins .name rect { fill: rgba(6, 19, 23, .8); stroke: rgba(154, 171, 178, .22); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.pins .name text { fill: var(--text); font-weight: 600; text-anchor: start; }
+.pins .name:hover text { fill: var(--teal); }
+.mapbox .note { padding: 0 10px; }
+main.wrap > section#mapa, main.wrap > section.cont { max-width: none; }
+.cont { scroll-margin-top: 80px; }
+.countries { display: grid; gap: 12px; margin-top: 16px; align-items: start; }
+@media (min-width: 760px) { .countries { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .countries { grid-template-columns: 1fr 1fr 1fr; } }
+.country { padding: 16px; border-radius: 20px; background: var(--card); border: 1px solid var(--hair); scroll-margin-top: 80px; }
+.country h3 { display: flex; align-items: baseline; gap: 8px; margin: 0; font: 600 1.1rem var(--head); color: var(--text); }
+.country h3 small { margin-left: auto; color: var(--label); font: 500 .85rem var(--head); white-space: nowrap; }
+.country .flag { font-size: 1.1rem; }
+.country .near { margin-top: 10px; }
+main.wrap > .photoband { margin-top: 64px; }
+
 /* the spots near, and a country's zones on the way in, as chips */
 .near { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .near a { padding: 8px 12px; border-radius: 999px; background: var(--card2); color: var(--text); font: 600 .9rem var(--head); text-decoration: none; }
 .near a small { color: var(--label); font-weight: 500; margin-left: 6px; }
-.country { margin-top: 18px; }
-.country h3 { margin: 0; font: 600 1.05rem var(--head); color: var(--label); }
-.country .near { margin-top: 8px; }
 
 /* a zone's spots, one per row */
 .list { display: grid; margin-top: 26px; border-radius: 24px; background: var(--card); border: 1px solid var(--hair); overflow: hidden; }

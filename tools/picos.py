@@ -55,6 +55,13 @@ T = {
   "iTitle": "Picos de surf: {n} en {c} países · Surf Dawn",
   "iDesc": "Los picos de surf de Surf Dawn, cada uno con su página: hacia dónde mira, qué swell y qué viento le sirven, cuántos días da cada mes y el agua.",
   "iEye": "Picos de surf", "iH": "{n} picos, cada uno con su página.",
+  "mapE": "El mapa", "mapH": "Los picos en el mapa del mundo.",
+  "mapN": "Lo que se pisaría va junto. Toca un número para ir a su país.",
+  "more": " y {n} más",
+  "swipe": "Desliza el mapa para ver el mundo entero.",
+  "nSpots": ("{n} pico", "{n} picos"), "nCountries": ("{n} país", "{n} países"), "nZones": ("{n} zona", "{n} zonas"),
+  "credit": "Uruguay · foto @vistaleste",
+  "band": "Elige el pico. <em>La app te dice cuándo.</em>",
   "iLead": "Hacia dónde mira cada uno, qué swell y qué viento le sirven, cuántos días da cada mes y el agua. Lo de hoy, en la app.",
   "and": " y ", "km": "km",
   "dir16": ["norte", "nornoreste", "noreste", "estenoreste", "este", "estesureste", "sureste", "sursureste", "sur",
@@ -91,6 +98,13 @@ T = {
   "iTitle": "Surf spots: {n} in {c} countries · Surf Dawn",
   "iDesc": "Surf Dawn's surf spots, each with its page: which way it faces, the swell and wind that suit it, how many days it works each month and the water.",
   "iEye": "Surf spots", "iH": "{n} spots, each with its page.",
+  "mapE": "The map", "mapH": "The spots on the world map.",
+  "mapN": "What would overlap goes together. Tap a number to go to its country.",
+  "more": " and {n} more",
+  "swipe": "Swipe the map to see the whole world.",
+  "nSpots": ("{n} spot", "{n} spots"), "nCountries": ("{n} country", "{n} countries"), "nZones": ("{n} zone", "{n} zones"),
+  "credit": "Uruguay · photo @vistaleste",
+  "band": "Pick the spot. <em>The app tells you when.</em>",
   "iLead": "Which way each one faces, the swell and wind that suit it, how many days it works each month and the water. Today's, in the app.",
   "and": " and ", "km": "km",
   "dir16": ["north", "north-northeast", "northeast", "east-northeast", "east", "east-southeast", "southeast", "south-southeast",
@@ -128,6 +142,13 @@ T = {
   "iTitle": "Picos de surf: {n} em {c} países · Surf Dawn",
   "iDesc": "Os picos de surf do Surf Dawn, cada um com sua página: para onde está voltado, que swell e que vento funcionam, quantos dias dá por mês e a água.",
   "iEye": "Picos de surf", "iH": "{n} picos, cada um com sua página.",
+  "mapE": "O mapa", "mapH": "Os picos no mapa do mundo.",
+  "mapN": "O que se sobreporia vai junto. Toque num número para ir ao país.",
+  "more": " e mais {n}",
+  "swipe": "Deslize o mapa para ver o mundo todo.",
+  "nSpots": ("{n} pico", "{n} picos"), "nCountries": ("{n} país", "{n} países"), "nZones": ("{n} zona", "{n} zonas"),
+  "credit": "Uruguai · foto @vistaleste",
+  "band": "Escolha o pico. <em>O app diz quando.</em>",
   "iLead": "Para onde cada um está voltado, que swell e que vento funcionam, quantos dias dá por mês e a água. O de hoje, no app.",
   "and": " e ", "km": "km",
   "dir16": ["norte", "nor-nordeste", "nordeste", "lés-nordeste", "leste", "lés-sudeste", "sudeste", "su-sudeste", "sul",
@@ -335,6 +356,109 @@ def crumbs(items):
     return '<div class="crumbs">%s</div>' % " › ".join('<a href="%s">%s</a>' % (h, esc(n)) for n, h in items)
 
 
+# ---- the way in: the world ----
+
+PIN = ('<span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+       '<path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 '
+       '11.32 0z"/></svg><span>%s</span></span>')
+# the map in degrees, as web/mundo.svg (tools/web_images.py in surf-dawn: the apps' land in dots): x the longitude, y the
+# latitude down, from 80° N to 60° S
+VIEW = (-180, -80, 360, 140)
+# how the bubbles are drawn on a wide screen and on a phone: the map's width in px there, a bubble's radius in px (the
+# least, how much it grows with the root of its spots, the most), the number's size and how many groups get a name; on
+# a phone the map is twice its width, and slides
+WIDE = dict(cls="wide", px=1000, r=(11, 1.6, 26), font=13, names=10)
+NARROW = dict(cls="narrow", px=680, r=(10, 1.1, 20), font=11, names=7)   # on a phone it scrolls sideways
+
+
+def pin(t):
+    return PIN % esc(t["credit"])
+
+
+def plural(forms, n, l):
+    return forms[0 if n == 1 else 1].format(n=num(n, l))
+
+
+def flag(code):
+    return "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in code)
+
+
+def groups(d, how):
+    """The zones as bubbles on the map, those that would overlap together (as in the phones' Tus picos): each
+    [x, y, spots, zones], x and y the middle of its spots."""
+    k = 360 / how["px"]                                          # degrees a px
+    rad = lambda n: min(how["r"][2], how["r"][0] + how["r"][1] * math.sqrt(n)) * k
+    gs = []
+    for z in d["regions"].values():
+        if z["s"]:
+            lat = sum(s[1] for s in z["s"]) / len(z["s"])
+            lon = math.degrees(math.atan2(sum(math.sin(math.radians(s[2])) for s in z["s"]),
+                                          sum(math.cos(math.radians(s[2])) for s in z["s"])))
+            gs.append([lon, -lat, len(z["s"]), [z]])
+    while True:
+        best = None
+        for i in range(len(gs)):
+            for j in range(i + 1, len(gs)):
+                a, b = gs[i], gs[j]
+                over = (rad(a[2]) + rad(b[2])) * 1.1 - math.hypot(a[0] - b[0], a[1] - b[1])
+                if over > 0 and (best is None or over > best[0]):
+                    best = (over, i, j)
+        if best is None:
+            return gs, rad
+        _, i, j = best
+        a, b = gs[i], gs[j]
+        n = a[2] + b[2]
+        gs[i] = [(a[0] * a[2] + b[0] * b[2]) / n, (a[1] * a[2] + b[1] * b[2]) / n, n, a[3] + b[3]]
+        del gs[j]
+
+
+def world(d, l, path, how):
+    """The bubbles over the world in dots for one screen: each with its spots and a link to its country (to its
+    continent when it has more than one), and a name on the biggest ones where it fits, as in the post of the world."""
+    gs, rad = groups(d, how)
+    k = 360 / how["px"]
+    font = how["font"] * k
+    out, boxes = [], [(g[0] - rad(g[2]), g[1] - rad(g[2]), g[0] + rad(g[2]), g[1] + rad(g[2])) for g in gs]
+    names = []
+    for g in sorted(gs, key=lambda g: -g[2]):
+        cs = []
+        for z in g[3]:
+            if z["c"] not in cs:
+                cs.append(z["c"])
+        conts = []
+        for c in sorted(cs, key=lambda c: -sum(len(z["s"]) for z in g[3] if z["c"] == c)):
+            code = d["countries"][c][3]
+            if code not in conts:
+                conts.append(code)
+        cn = {c[0]: c[1 + LANGS.index(l)] for c in d["continents"]}
+        # one country, by its name; up to three, the biggest «y 2 más»; more, the continents and how many countries
+        top = max(cs, key=lambda c: sum(len(z["s"]) for z in g[3] if z["c"] == c))
+        href = "#" + top.lower() if len(cs) <= 3 else "#c-" + conts[0].lower()
+        name = "%s %s" % (flag(top), d["countries"][top][LANGS.index(l)])
+        if 1 < len(cs) <= 3:
+            name += T[l]["more"].format(n=len(cs) - 1)
+        elif len(cs) > 3:
+            name = "%s · %s" % (said([cn[c] for c in conts], l), plural(T[l]["nCountries"], len(cs), l))
+        title = "%s: %s" % (name, plural(T[l]["nSpots"], g[2], l))
+        r = rad(g[2])
+        out.append('<a href="%s"><title>%s</title><circle cx="%.1f" cy="%.1f" r="%.2f"/><text x="%.1f" y="%.1f" font-size="%.1f">%d</text></a>'
+                   % (href, esc(title), g[0], g[1], r, g[0], g[1] + font * 0.36, font, g[2]))
+        if len(names) < how["names"]:
+            w, h = (len(name) * 0.56 + 1.6) * font, font * 1.9
+            for x, y in ((g[0] + r + font * 0.4, g[1] - h / 2), (g[0] - r - font * 0.4 - w, g[1] - h / 2),
+                         (g[0] - w / 2, g[1] - r - font * 0.3 - h), (g[0] - w / 2, g[1] + r + font * 0.3)):
+                box = (x, y, x + w, y + h)
+                inside = VIEW[0] <= x and x + w <= VIEW[0] + VIEW[2] and VIEW[1] <= y and y + h <= VIEW[1] + VIEW[3]
+                if inside and not any(box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3] for b in boxes):
+                    boxes.append(box)
+                    names.append('<a href="%s" class="name"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/>'
+                                 '<text x="%.1f" y="%.1f" font-size="%.1f">%s</text></a>'
+                                 % (href, x, y, w, h, h / 2, x + font * 0.8, y + h / 2 + font * 0.36, font, esc(name)))
+                    break
+    return ('<svg class="pins %s" viewBox="%d %d %d %d" aria-label="%s">%s%s</svg>'
+            % (how["cls"], VIEW[0], VIEW[1], VIEW[2], VIEW[3], esc(T[l]["mapH"]), "".join(out), "".join(names)))
+
+
 # ---- the pages ----
 
 def load():
@@ -359,11 +483,13 @@ def build(write, links, rel, stamp):
     css = lambda path: '<link rel="stylesheet" href="%s%s?v=%s">' % (rel("", path) if "/" in path else "", CSS, stamp(CSS))
     total, n_countries = sum(len(z["s"]) for z in d["regions"].values()), len({z["c"] for z in d["regions"].values()})
     paths, size = [], 0
-    # the way in
+    # the way in: the world in dots with the spots on it, then every country of each continent with its zones
     path = "picos/index.html"
+    root = rel("", path)
     body = {}
     for l in LANGS:
         t = T[l]
+        li = LANGS.index(l)
         parts = []
         for code, *cn in d["continents"]:
             zs = [z for z in d["regions"].values() if d["countries"][z["c"]][3] == code]
@@ -372,16 +498,24 @@ def build(write, links, rel, stamp):
             by = {}
             for z in zs:
                 by.setdefault(z["c"], []).append(z)
-            rows = "".join('<div class="country" id="%s"><h3>%s</h3><div class="near">%s</div></div>'
-                           % (c.lower(), esc(d["countries"][c][LANGS.index(l)]),
-                              "".join('<a href="%s">%s<small>%d</small></a>' % (rel("picos/%s/" % z["id"].lower(), path), esc(z["name"][l]), len(z["s"]))
-                                      for z in zz)) for c, zz in by.items())
-            parts.append('<section><h2>%s</h2>%s</section>' % (esc(cn[LANGS.index(l)]), rows))
-        body[l] = links('<header class="hero"><div class="wrap"><div><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p></div></div></header>'
-                        '<main class="wrap">%s%s</main>'
-                        % (esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), "".join(parts),
-                           app_box(None, l)), path)
-    meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
+            cards = "".join('<div class="country" id="%s"><h3><span class="flag">%s</span>%s<small>%s</small></h3><div class="near">%s</div></div>'
+                            % (c.lower(), flag(c), esc(d["countries"][c][li]), esc(plural(t["nSpots"], sum(len(z["s"]) for z in zz), l)),
+                               "".join('<a href="%s">%s<small>%d</small></a>' % (rel("picos/%s/" % z["id"].lower(), path), esc(z["name"][l]), len(z["s"]))
+                                       for z in zz)) for c, zz in by.items())
+            parts.append('<section class="cont" id="c-%s"><span class="eyebrow">%s · %s</span><h2>%s</h2><div class="countries">%s</div></section>'
+                         % (code.lower(), esc(plural(t["nSpots"], sum(len(z["s"]) for z in zs), l)), esc(plural(t["nCountries"], len(by), l)),
+                            esc(cn[li]), cards))
+        body[l] = links('<header class="hero ola"><div class="wrap"><div><span class="eyebrow">%s</span><h1>%s</h1>'
+                        '<p class="lead">%s</p>%s</div></div></header>'
+                        '<main class="wrap"><section id="mapa"><span class="eyebrow">%s</span><h2>%s</h2><div class="box mapbox">'
+                        '<div class="mapscroll"><div class="mapa"><img src="%sweb/mundo.svg" alt="" width="360" height="140">%s%s</div></div>'
+                        '<p class="note"><span class="swipe">%s </span>%s <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p></div></section>'
+                        '%s<div class="photoband" style="background-image:url(\'%sweb/foto-espera.jpg\')">'
+                        '<p>%s</p>%s</div>%s</main>'
+                        % (esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), pin(t),
+                           esc(t["mapE"]), esc(t["mapH"]), root, world(d, l, path, WIDE), world(d, l, path, NARROW), esc(t["swipe"]), esc(t["mapN"]),
+                           "".join(parts), root, t["band"], pin(t), app_box(None, l)), path)
+    meta = {"nav": "picos", "body": "fot", "og": "web/foto-ola.jpg",
             "title": {l: T[l]["iTitle"].format(n=num(total, l), c=n_countries) for l in LANGS}, "desc": {l: T[l]["iDesc"] for l in LANGS}}
     size += write(path, meta, body, css=css(path))
     paths.append(path)
