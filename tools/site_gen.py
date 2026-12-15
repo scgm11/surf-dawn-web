@@ -62,9 +62,9 @@ TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
 # the bar: (page, word, Spanish); the menu on a phone adds Inicio, Fotógrafos (under Fotos) and Instalar
 NAV = [("como", "lDay", "Cómo funciona"), ("garmin", None, "Garmin"), ("apple", None, "Apple"), ("android", None, "Android"),
-       ("fotos", "lFotos", "Fotos"), ("entrenar", "lTrain", "Entrenar"), ("preguntas", "lFaq", "Preguntas"),
-       ("contacto", "lContact", "Contacto")]
-FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:7] + [("picos", "lSpots", "Picos"), ("instalar", "lInst", "Instalar")] + NAV[7:]
+       ("fotos", "lFotos", "Fotos"), ("entrenar", "lTrain", "Entrenar"), ("picos", "lSpots", "Picos"),
+       ("preguntas", "lFaq", "Preguntas"), ("contacto", "lContact", "Contacto")]
+FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:8] + [("instalar", "lInst", "Instalar")] + NAV[8:]
 
 
 def esc(s):

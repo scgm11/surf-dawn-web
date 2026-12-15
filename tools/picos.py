@@ -381,7 +381,7 @@ def build(write, links, rel, stamp):
                         '<main class="wrap">%s%s</main>'
                         % (esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), "".join(parts),
                            app_box(None, l)), path)
-    meta = {"nav": "", "body": "fot", "og": "web/foto-azul.jpg",
+    meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
             "title": {l: T[l]["iTitle"].format(n=num(total, l), c=n_countries) for l in LANGS}, "desc": {l: T[l]["iDesc"] for l in LANGS}}
     size += write(path, meta, body, css=css(path))
     paths.append(path)
@@ -400,7 +400,7 @@ def build(write, links, rel, stamp):
                             '<main class="wrap"><div class="list">%s</div>%s</main>'
                             % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower())]), esc(t["zEye"].format(country=z["country"][l])),
                                esc(z["name"][l]), esc(t["zLead"].format(n=num(len(z["s"]), l))), rows, app_box(z["name"][l], l)), path)
-        meta = {"nav": "", "body": "fot", "og": "web/foto-azul.jpg",
+        meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
                 "title": {l: T[l]["zTitle"].format(zone=z["name"][l], country=z["country"][l]) for l in LANGS},
                 "desc": {l: T[l]["zDesc"].format(n=num(len(z["s"]), l), zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
         size += write(path, meta, body, css=css(path))
@@ -430,7 +430,7 @@ def build(write, links, rel, stamp):
                                 % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower()), (z["name"][l], "./")]),
                                    esc(t["eye"].format(zone=z["name"][l], country=z["country"][l])), esc(name), esc(t["lead"]),
                                    esc(t["today"]), "".join(parts), app_box(name, l)), path)
-            meta = {"nav": "", "body": "fot", "og": "web/foto-azul.jpg",
+            meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
                     "title": {l: T[l]["title"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS},
                     "desc": {l: T[l]["desc"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
             size += write(path, meta, body, css=css(path))

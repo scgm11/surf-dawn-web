@@ -31,7 +31,7 @@
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
   .links { display: none; gap: 12px; font-weight: 500; }
   .links a { color: var(--label); white-space: nowrap; } .links a:hover { color: var(--text); }
-  @media (min-width: 1180px) { .links { display: flex; } }  /* from where the page is at its widest: eight links (Fotógrafos since 25/11/2026; Entrenar out, inside Qué hace, since 1/12/2026) */
+  @media (min-width: 1180px) { .links { display: flex; } }  /* from where the page is at its widest: nine links (Fotógrafos since 25/11/2026; Entrenar out, inside Qué hace, since 1/12/2026; Picos since 15/12/2026, 18 px to spare at 1180) */
   .langs { display: flex; gap: 2px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 3px; }
   .langs a { font: 600 .78rem/1 var(--head); letter-spacing: .06em; color: var(--label); border-radius: 999px; padding: 7px 10px; }
   .langs a:hover { color: var(--text); }
