@@ -1,0 +1,64 @@
+/* The spots' pages (tools/picos.py): picos/, a zone's and a spot's. Over site.css. */
+.hero { position: relative; overflow: hidden; background: #0B2530 url("foto-azul.jpg") center 45% / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(6, 19, 23, .55) 0%, rgba(6, 19, 23, .78) 55%, var(--bg) 100%); }
+.hero .wrap { position: relative; z-index: 1; padding-top: 92px; padding-bottom: 26px; }
+@media (min-width: 940px) { .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding-top: 128px; padding-bottom: 40px; }
+  .hero .lead { max-width: 40rem; } }
+.hero .eyebrow { display: block; margin-top: 14px; }
+.hero h1 { margin: 6px 0 10px; }
+.crumbs { font-size: .86rem; color: var(--label); }
+.crumbs a { color: var(--label); text-decoration: underline; text-underline-offset: 3px; }
+main.wrap > section { padding-top: 30px; }
+main.wrap > section:last-child { padding-bottom: 56px; }
+.box { margin-top: 16px; padding: 20px 18px; border-radius: 24px; background: var(--card); border: 1px solid var(--hair); }
+.say { font-size: 1.02rem; text-wrap: pretty; }
+.note { color: var(--dim); font-size: .86rem; margin-top: 12px; }
+.note a { color: var(--label); }
+@media (min-width: 900px) { main.wrap > section { max-width: 760px; } }
+
+/* how it faces: the beach from above, the swell that comes in straight and the good wind */
+.face { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
+.face svg { width: 132px; height: 132px; }
+.face dl { margin: 0; display: grid; gap: 10px; }
+.face dt { font: 600 .78rem var(--head); letter-spacing: .06em; text-transform: uppercase; }
+.face dd { margin: 2px 0 0; font-size: .98rem; }
+.face .sw dt { color: #9C70FF; } .face .wd dt { color: var(--teal); } .face .lk dt { color: var(--label); }
+
+/* the months: the days that give, and the water with its wetsuit */
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 118px; margin-top: 14px; }
+.months div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+.months i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: var(--green); }
+.months b { font: 600 .74rem var(--head); color: var(--text); }
+.mnames { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 6px; text-align: center; font-size: .72rem; color: var(--label); }
+.water { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+@media (min-width: 700px) { .water { grid-template-columns: repeat(12, 1fr); } }
+.water div { text-align: center; padding: 9px 0 7px; border-radius: 12px; font: 600 1rem var(--head); }
+.water small { display: block; font: 500 .7rem var(--head); margin-top: 2px; opacity: .85; }
+.suits { display: grid; gap: 8px; margin-top: 14px; }
+.suits div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: baseline; font-size: .95rem; }
+.suits b { font: 600 .95rem var(--head); }
+
+/* the spots near, and a country's zones on the way in, as chips */
+.near { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.near a { padding: 8px 12px; border-radius: 999px; background: var(--card2); color: var(--text); font: 600 .9rem var(--head); text-decoration: none; }
+.near a small { color: var(--label); font-weight: 500; margin-left: 6px; }
+.country { margin-top: 18px; }
+.country h3 { margin: 0; font: 600 1.05rem var(--head); color: var(--label); }
+.country .near { margin-top: 8px; }
+
+/* a zone's spots, one per row */
+.list { display: grid; margin-top: 26px; border-radius: 24px; background: var(--card); border: 1px solid var(--hair); overflow: hidden; }
+.list a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 14px 18px; color: var(--text);
+  text-decoration: none; border-bottom: 1px solid var(--hair); }
+.list a:last-child { border-bottom: 0; }
+.list a:hover { background: var(--card2); }
+.list b { font: 600 1.02rem var(--head); }
+.list span { color: var(--label); font-size: .86rem; text-align: right; }
+
+/* the app, at the end */
+.app { margin-top: 16px; padding: 22px 18px; border-radius: 24px; text-align: center;
+  background: radial-gradient(120% 120% at 15% 0%, #17404A 0%, var(--card) 55%); border: 1px solid var(--hair); }
+.app h3 { margin: 0 0 6px; font: 600 1.25rem var(--head); }
+.app p { color: var(--label); font-size: .95rem; margin: 0 0 14px; }
+.app .actions { justify-content: center; }

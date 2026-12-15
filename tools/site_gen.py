@@ -13,6 +13,8 @@
   address, which stays inside the page's language.
 - tools/site/words.json: the English and Portuguese of every data-t / data-h / data-t-label / data-t-alt of the pages
   (each page gets only the ones it uses); tools/site/alts.json: the pictures' alt in the three languages.
+- tools/picos.py: a page for every surf spot (picos/<zone>/<spot>.html), every zone's and the way in (picos/), out of
+  tools/site/picos.json, which tools/picos_data.py writes out of the data repo (run it when the spots change there).
 - tools/como_funciona.py: «Cómo funciona», a surf day in eight moments, each its own page (como-funciona/<moment>.html)
   with its screens explained, plus the way in (como-funciona/index.html). The texts of those pages are written whole in
   each language (data-l blocks), straight from there.
@@ -56,13 +58,13 @@ PHONES = "ID"
 PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "coaches", "escuelas", "preguntas", "instalar", "contacto")
 TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple": "apple.html", "android": "android.html",
           "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "coaches": "coaches.html", "escuelas": "escuelas.html", "preguntas": "preguntas.html",
-          "instalar": "instalar.html", "contacto": "contacto.html"}
+          "instalar": "instalar.html", "contacto": "contacto.html", "picos": "picos/"}
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
 # the bar: (page, word, Spanish); the menu on a phone adds Inicio, Fotógrafos (under Fotos) and Instalar
 NAV = [("como", "lDay", "Cómo funciona"), ("garmin", None, "Garmin"), ("apple", None, "Apple"), ("android", None, "Android"),
        ("fotos", "lFotos", "Fotos"), ("entrenar", "lTrain", "Entrenar"), ("preguntas", "lFaq", "Preguntas"),
        ("contacto", "lContact", "Contacto")]
-FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:7] + [("instalar", "lInst", "Instalar")] + NAV[7:]
+FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:7] + [("picos", "lSpots", "Picos"), ("instalar", "lInst", "Instalar")] + NAV[7:]
 
 
 def esc(s):
@@ -658,9 +660,12 @@ def main():
         n += write(path, meta, links(body, path), extra_words=mw, head=head)
     n += moments_pages()
     redirect_funciones()
+    import picos
+    spots, size = picos.build(write, links, rel, stamp)
     sitemap([("index.html" if p == "index" else p + ".html") for p in PAGES]
-            + ["como-funciona/index.html"] + ["como-funciona/%s.html" % m["id"] for m in MOMENTS])
-    print("%d pages + %d moments + the way in, %d KB, version %s" % (len(PAGES), len(MOMENTS), n // 1024, V))
+            + ["como-funciona/index.html"] + ["como-funciona/%s.html" % m["id"] for m in MOMENTS] + spots)
+    print("%d pages + %d moments + the way in, %d KB, version %s; %d of the spots (tools/picos.py), %d KB"
+          % (len(PAGES), len(MOMENTS), n // 1024, V, len(spots), size // 1024))
 
 
 if __name__ == "__main__":

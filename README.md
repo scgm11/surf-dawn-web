@@ -16,7 +16,7 @@ la web en un minuto.
   las tiendas, los anuncios con `?ct=`) va desde la cabecera a la página de ese idioma, con el resto de la dirección.
 
 - **Las páginas no se editan a mano** (salvo Soporte y Privacidad): `python3 tools/site_gen.py` las
-  escribe todas desde `tools/site/` y `tools/como_funciona.py`, y pone al día `sitemap.xml` (la fecha de las que
+  escribe todas desde `tools/site/`, `tools/como_funciona.py` y `tools/picos.py`, y pone al día `sitemap.xml` (la fecha de las que
   cambiaron). La cabecera, el menú del celular y el pie están una sola vez, en `tools/site/layout.html`; la parte
   de cada página, en español, en `tools/site/pages/<página>.html`, con un comentario arriba que dice su título y su
   descripción en los tres idiomas, qué enlace de la cabecera se marca y su foto para cuando se comparte. Un enlace
@@ -37,6 +37,14 @@ la web en un minuto.
   pantalla real, Garmin primero: `DAY` en `tools/como_funciona.py`) y cómo se leen los colores (el semáforo). Los textos,
   las pantallas, dónde cae cada número sobre cada imagen (`devices`, en % del ancho y del alto) y las tarjetas están
   en `tools/como_funciona.py`, escritos enteros en cada idioma. Si cambia una imagen, revisar sus números.
+- **Picos** (`picos/`, issue #109 de las apps, la A de `docs/mockups/web/picos/`, elegida el 15/12/2026): una página
+  por pico (`picos/<zona>/<pico>.html`), una por zona y la entrada, para las búsquedas como «olas El Emir». Cada pico dice
+  hacia dónde mira, el swell que le entra de frente y el viento terral (las reglas del puntaje de las apps), los días
+  que da cada mes y el agua con su traje (lo normal de su zona, Cómo viene en el teléfono), y los picos cerca. Nada de
+  hoy: lo de hoy, en la app. Salen de `tools/site/picos.json`, que escribe `python3 tools/picos_data.py ~/surf-dawn-data`
+  desde el `origin/main` del repo de datos: correrlo cuando cambien los picos o lo normal, y después el generador, que
+  borra las páginas de los picos que ya no están. Las páginas y sus textos, en `tools/picos.py`; el estilo, en
+  `web/picos.css`.
 - **Clases** (`clases/index.html`, escrita a mano como Soporte, fuera del sitemap y con `noindex`): el enlace que las
   escuelas y los coaches les mandan a sus alumnos por WhatsApp desde la app (Coaches y escuelas, issue #110 de las apps),
   `surfdawn.app/clases/#<carpeta de Google Drive>`. La carpeta va después del `#`, que el navegador no le manda a ningún

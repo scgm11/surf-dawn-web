@@ -1,0 +1,448 @@
+# -*- coding: utf-8 -*-
+"""A page for every surf spot (issue #109, 8, the A of docs/mockups/web/picos/ in surf-dawn, chosen on 15/12/2026):
+for searches such as «olas El Emir», each spot's page says which way it faces, the swell and the wind that suit it,
+the days it gives each month and the water with its wetsuit, and leads to the app for today. Nothing of today: the
+pages change only when tools/site/picos.json does (tools/picos_data.py, out of the data repo).
+
+    picos/index.html                 every zone, by continent and country
+    picos/<zone>/index.html          a zone's spots (picos/uy-mal/)
+    picos/<zone>/<spot>.html         a spot (picos/uy-mal/el-emir.html)
+
+and the same in en/ and pt/. Written by tools/site_gen.py (build()), with its layout and its sitemap.
+
+What it says is the apps' own: the swell that comes in straight, 35° each side of the spot's swell window (Score.
+swellClass: «de frente»); the offshore wind, 45° each side of the land (Score.windClass: «terral»); the days that give,
+each month's median of the zone's «lo normal» (Normals, Cómo viene); the wetsuit, Weather.suit with the month's water
+and morning air and no wind, as Cómo viene's usual one, named as Suit.name (the hood goes unsaid, as there)."""
+import html
+import json
+import math
+import os
+import re
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "site", "picos.json")
+LANGS = ("es", "en", "pt")
+CSS = "web/picos.css"
+
+T = {
+ "es": {
+  "spots": "Picos", "all": "Todos los picos",
+  "title": "Olas en {name} ({zone}, {country}) · Surf Dawn",
+  "desc": "El pico {name}, en {zone} ({country}): hacia dónde mira, qué swell y qué viento le sirven, cuántos días da cada mes y el traje para el agua.",
+  "eye": "Pico de surf en {zone}, {country}",
+  "lead": "Hacia dónde mira, qué swell y qué viento le sirven, cuántos días da cada mes y el traje para el agua.",
+  "today": "El pronóstico de hoy, en la app",
+  "howE": "Cómo es", "howH": "Mira al {dir}.",
+  "swellT": "El swell que le entra de frente", "swell": "{From}, de {a}° a {b}°.",
+  "windT": "El viento terral, el bueno", "seaT": "Con viento del mar", "sea": "{From}: se desarma.",
+  "whenE": "Cuándo hay olas",
+  "run": "De {a} a {b}, más de la mitad de los días.", "year": "Todo el año, más de la mitad de los días.",
+  "one": "En {a}, más de la mitad de los días.", "best1": "Lo mejor, {a}: {n} días de cada 30.",
+  "whenP": "Los días que da, de cada 30, en algún pico de {zone}. Lo mejor: {best}.",
+  "whenN": "Con 3 estrellas o más, de {y0} a {y1}: lo normal de Cómo viene, en la app del teléfono.",
+  "waterE": "El agua", "waterH": "De {lo} °C en {mlo} a {hi} °C en {mhi}.",
+  "waterN": "El agua de cada mes de {y0} a {y1}, y el traje que recomienda la app con el aire de la mañana.",
+  "nearE": "Cerca", "nearH": "Otros picos de {zone}.", "nearN": "{n} picos en {zone}",
+  "appH": "Hoy en {name}, hora por hora",
+  "appP": "Surf Dawn te dice cuándo entrar, en tu reloj y tu teléfono. Gratis, sin cuenta ni anuncios.",
+  "install": "Instalar gratis", "what": "Qué es Surf Dawn",
+  "zTitle": "Picos de surf en {zone} ({country}) · Surf Dawn",
+  "zDesc": "Los {n} picos de surf de {zone} ({country}): hacia dónde mira cada uno, qué swell y qué viento le sirven, cuántos días da cada mes y el agua.",
+  "zEye": "Picos de surf en {country}", "zLead": "{n} picos. Toca uno: hacia dónde mira, qué swell y qué viento le sirven, cuántos días da cada mes y el agua.",
+  "faces": "Mira al {dir}",
+  "iTitle": "Picos de surf: {n} en {c} países · Surf Dawn",
+  "iDesc": "Los picos de surf de Surf Dawn, cada uno con su página: hacia dónde mira, qué swell y qué viento le sirven, cuántos días da cada mes y el agua.",
+  "iEye": "Picos de surf", "iH": "{n} picos, cada uno con su página.",
+  "iLead": "Hacia dónde mira cada uno, qué swell y qué viento le sirven, cuántos días da cada mes y el agua. Lo de hoy, en la app.",
+  "and": " y ", "km": "km",
+  "dir16": ["norte", "nornoreste", "noreste", "estenoreste", "este", "estesureste", "sureste", "sursureste", "sur",
+            "sursuroeste", "suroeste", "oestesuroeste", "oeste", "oestenoroeste", "noroeste", "nornoroeste"],
+  "from8": ["del norte", "del noreste", "del este", "del sureste", "del sur", "del suroeste", "del oeste", "del noroeste"],
+  "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  "m1": "EFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas y guantes", "to": "{a} a {b}", "allYear": "todo el año",
+ },
+ "en": {
+  "spots": "Spots", "all": "All the spots",
+  "title": "Surf at {name} ({zone}, {country}) · Surf Dawn",
+  "desc": "{name}, a surf spot in {zone} ({country}): which way it faces, the swell and wind that suit it, how many days it works each month and the wetsuit for the water.",
+  "eye": "Surf spot in {zone}, {country}",
+  "lead": "Which way it faces, the swell and wind that suit it, how many days it works each month and the wetsuit for the water.",
+  "today": "Today's forecast, in the app",
+  "howE": "What it's like", "howH": "Faces {dir}.",
+  "swellT": "The swell that hits it head-on", "swell": "{From}, {a}° to {b}°.",
+  "windT": "The offshore wind, the good one", "seaT": "With onshore wind", "sea": "{From}: it gets messy.",
+  "whenE": "When there are waves",
+  "run": "From {a} to {b}, more than half the days.", "year": "All year, more than half the days.",
+  "one": "In {a}, more than half the days.", "best1": "Best in {a}: {n} days out of 30.",
+  "whenP": "The days it works, out of every 30, at some spot in {zone}. Best: {best}.",
+  "whenN": "With 3 stars or more, {y0} to {y1}: your normal in What's coming, in the phone app.",
+  "waterE": "The water", "waterH": "From {lo} °C in {mlo} to {hi} °C in {mhi}.",
+  "waterN": "Each month's water, {y0} to {y1}, and the wetsuit the app recommends with the morning air.",
+  "nearE": "Nearby", "nearH": "Other spots in {zone}.", "nearN": "{n} spots in {zone}",
+  "appH": "Today at {name}, hour by hour",
+  "appP": "Surf Dawn tells you when to paddle out, on your watch and your phone. Free, no account, no ads.",
+  "install": "Install free", "what": "What Surf Dawn is",
+  "zTitle": "Surf spots in {zone} ({country}) · Surf Dawn",
+  "zDesc": "The {n} surf spots of {zone} ({country}): which way each one faces, the swell and wind that suit it, how many days it works each month and the water.",
+  "zEye": "Surf spots in {country}", "zLead": "{n} spots. Tap one: which way it faces, the swell and wind that suit it, how many days it works each month and the water.",
+  "faces": "Faces {dir}",
+  "iTitle": "Surf spots: {n} in {c} countries · Surf Dawn",
+  "iDesc": "Surf Dawn's surf spots, each with its page: which way it faces, the swell and wind that suit it, how many days it works each month and the water.",
+  "iEye": "Surf spots", "iH": "{n} spots, each with its page.",
+  "iLead": "Which way each one faces, the swell and wind that suit it, how many days it works each month and the water. Today's, in the app.",
+  "and": " and ", "km": "km",
+  "dir16": ["north", "north-northeast", "northeast", "east-northeast", "east", "east-southeast", "southeast", "south-southeast",
+            "south", "south-southwest", "southwest", "west-southwest", "west", "west-northwest", "northwest", "north-northwest"],
+  "from8": ["from the north", "from the northeast", "from the east", "from the southeast", "from the south", "from the southwest",
+            "from the west", "from the northwest"],
+  "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  "m1": "JFMAMJJASOND", "lycra": "rash guard", "boots": "boots", "bootsGloves": "boots and gloves", "to": "{a} to {b}", "allYear": "all year",
+ },
+ "pt": {
+  "spots": "Picos", "all": "Todos os picos",
+  "title": "Ondas em {name} ({zone}, {country}) · Surf Dawn",
+  "desc": "O pico {name}, em {zone} ({country}): para onde está voltado, que swell e que vento funcionam, quantos dias dá por mês e a roupa para a água.",
+  "eye": "Pico de surf em {zone}, {country}",
+  "lead": "Para onde está voltado, que swell e que vento funcionam, quantos dias dá por mês e a roupa para a água.",
+  "today": "A previsão de hoje, no app",
+  "howE": "Como é", "howH": "Voltado para o {dir}.",
+  "swellT": "O swell que entra de frente", "swell": "{From}, de {a}° a {b}°.",
+  "windT": "O vento terral, o bom", "seaT": "Com vento maral", "sea": "{From}: fica mexido.",
+  "whenE": "Quando tem onda",
+  "run": "De {a} a {b}, mais da metade dos dias.", "year": "O ano todo, mais da metade dos dias.",
+  "one": "Em {a}, mais da metade dos dias.", "best1": "O melhor, {a}: {n} dias de cada 30.",
+  "whenP": "Os dias que dá, de cada 30, em algum pico de {zone}. O melhor: {best}.",
+  "whenN": "Com 3 estrelas ou mais, de {y0} a {y1}: o normal de O que vem aí, no app do celular.",
+  "waterE": "A água", "waterH": "De {lo} °C em {mlo} a {hi} °C em {mhi}.",
+  "waterN": "A água de cada mês de {y0} a {y1}, e a roupa que o app recomenda com o ar da manhã.",
+  "nearE": "Perto", "nearH": "Outros picos de {zone}.", "nearN": "{n} picos em {zone}",
+  "appH": "Hoje em {name}, hora a hora",
+  "appP": "O Surf Dawn diz quando entrar, no seu relógio e no seu celular. Grátis, sem conta nem anúncios.",
+  "install": "Instalar grátis", "what": "O que é o Surf Dawn",
+  "zTitle": "Picos de surf em {zone} ({country}) · Surf Dawn",
+  "zDesc": "Os {n} picos de surf de {zone} ({country}): para onde cada um está voltado, que swell e que vento funcionam, quantos dias dá por mês e a água.",
+  "zEye": "Picos de surf em {country}", "zLead": "{n} picos. Toque em um: para onde está voltado, que swell e que vento funcionam, quantos dias dá por mês e a água.",
+  "faces": "Voltado para o {dir}",
+  "iTitle": "Picos de surf: {n} em {c} países · Surf Dawn",
+  "iDesc": "Os picos de surf do Surf Dawn, cada um com sua página: para onde está voltado, que swell e que vento funcionam, quantos dias dá por mês e a água.",
+  "iEye": "Picos de surf", "iH": "{n} picos, cada um com sua página.",
+  "iLead": "Para onde cada um está voltado, que swell e que vento funcionam, quantos dias dá por mês e a água. O de hoje, no app.",
+  "and": " e ", "km": "km",
+  "dir16": ["norte", "nor-nordeste", "nordeste", "lés-nordeste", "leste", "lés-sudeste", "sudeste", "su-sudeste", "sul",
+            "su-sudoeste", "sudoeste", "oés-sudoeste", "oeste", "oés-noroeste", "noroeste", "nor-noroeste"],
+  "from8": ["do norte", "do nordeste", "do leste", "do sudeste", "do sul", "do sudoeste", "do oeste", "do noroeste"],
+  "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+  "m1": "JFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas e luvas", "to": "{a} a {b}", "allYear": "o ano todo",
+ },
+}
+SMALL = {"de", "del", "la", "las", "los", "el", "y", "da", "das", "do", "dos", "e", "of", "the", "and", "du", "des", "le",
+         "les", "en", "di", "von", "van", "der", "al", "à", "aux", "au", "on", "at", "aan", "op", "ter", "sur", "dei", "della"}
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def pretty(name):
+    """A spot's name as the data repo writes it (EL EMIR, PRAIA DO ROSA) for a page: El Emir, Praia do Rosa."""
+    out = []
+    for i, w in enumerate(name.lower().split(" ")):
+        if i and w in SMALL:
+            out.append(w)
+            continue
+        # a capital after a hyphen, a bracket or a dot (Pehuén-Có, T-Street), and after an apostrophe only past one
+        # letter (O'Neill, L'Anse): Swami's, Ho'okipa
+        w = re.sub(r"(^|[-(/.])([^\W\d_])", lambda m: m.group(1) + m.group(2).upper(), w)
+        out.append(re.sub(r"(^[^\W\d_]['’])([^\W\d_])", lambda m: m.group(1) + m.group(2).upper(), w))
+    return " ".join(out)
+
+
+def slug(name):
+    s = unicodedata.normalize("NFKD", name.replace("'", "").replace("’", "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "pico"
+
+
+def num(n, l):
+    s = "{:,}".format(n)
+    return s if l == "en" else s.replace(",", ".")
+
+
+def said(xs, l):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + T[l]["and"] + xs[-1]
+
+
+def off(a, b):
+    d = abs(a - b) % 360
+    return 360 - d if d > 180 else d
+
+
+def km(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[1], a[2], b[1], b[2]))
+    return 6371 * math.acos(min(1, math.sin(la1) * math.sin(la2) + math.cos(la1) * math.cos(la2) * math.cos(lo1 - lo2)))
+
+
+def dir16(deg, l):
+    return T[l]["dir16"][int((deg % 360) / 22.5 + 0.5) % 16]
+
+
+def from8(mid, half, l):
+    """The eight winds within half (°) of mid, «del oeste y del noroeste»; the nearest when none is."""
+    i8 = [i for i in range(8) if off(i * 45, mid) < half] or [int((mid % 360) / 45 + 0.5) % 8]
+    if l == "en":   # from the west and northwest
+        return "from the " + said([T[l]["from8"][i][len("from the "):] for i in i8], l)
+    return said([T[l]["from8"][i] for i in i8], l)
+
+
+def cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def suit(water, air):
+    """Weather.suit with no wind (the air as it is), named as Suit.name: (thickness, 0 / 1 boots / 2 boots and gloves)."""
+    t = water + max(-3, min(0, (air - water) / 3))
+    thick = "lycra" if t >= 24 else "shorty" if t >= 21 else "3/2" if t >= 17 else "4/3" if t >= 13 else "5/4" if t >= 10 else "6/5"
+    return thick, 2 if water < 13 else 1 if water < 15 else 0
+
+
+def months(ms, l):
+    """Months in a row (3 or more, round the year), «noviembre a marzo»; the others one by one."""
+    names, runs = T[l]["months"], []
+    if len(ms) == 12:
+        return T[l]["allYear"]
+    for i in ms:
+        if (i - 1) % 12 in ms:
+            continue
+        n = 1
+        while (i + n) % 12 in ms and n < len(ms):
+            n += 1
+        runs.append((i, n))
+    out = []
+    for i, n in runs:
+        if n > 2:
+            out.append(T[l]["to"].format(a=names[i], b=names[(i + n - 1) % 12]))
+        else:
+            out += [names[(i + k) % 12] for k in range(n)]
+    return said(out, l)
+
+
+def best_run(days):
+    """The longest run of months in a row, round the year, with more than half the days that give: (first, length)."""
+    good = [d > 15 for d in days]
+    if all(good):
+        return 0, 12
+    best = (0, 0)
+    for s in range(12):
+        if good[s] and not good[s - 1]:
+            n = 0
+            while good[(s + n) % 12]:
+                n += 1
+            best = max(best, (n, -s))
+    return -best[1], best[0]
+
+
+# ---- the parts of a spot's page ----
+
+def compass(facing, window):
+    """The beach from above: the land behind it, the swell that comes in straight (35° each side of its window) in
+    violet, the offshore wind (45° each side of the land) in teal, where it faces and the north."""
+    c = 66
+    pt = lambda b, r: (c + r * math.sin(math.radians(b)), c - r * math.cos(math.radians(b)))
+
+    def wedge(mid, half, r, color):
+        (x1, y1), (x2, y2) = pt(mid - half, r), pt(mid + half, r)
+        return '<path d="M66 66L%.1f %.1fA%d %d 0 0 1 %.1f %.1fZ" fill="%s"/>' % (x1, y1, r, r, x2, y2, color)
+    (lx1, ly1), (lx2, ly2) = pt(facing - 90, 60), pt(facing + 90, 60)
+    nx, ny = pt(0, 51)
+    fx, fy = pt(facing, 34)
+    return ('<svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="60" fill="rgba(61,123,255,.22)"/>'
+            + wedge(facing + 180, 90, 60, "rgba(196,168,120,.38)") + wedge(window, 35, 56, "rgba(138,85,255,.7)")
+            + wedge(facing + 180, 45, 56, "rgba(61,214,208,.6)")
+            + '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#C4A878" stroke-width="3" stroke-linecap="round"/>' % (lx1, ly1, lx2, ly2)
+            + '<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+              '<path d="M0 0L10 5L0 10z" fill="#F2F5F7"/></marker></defs>'
+            + '<line x1="66" y1="66" x2="%.1f" y2="%.1f" stroke="#F2F5F7" stroke-width="2.5" marker-end="url(#ah)"/>' % (fx, fy)
+            + '<text x="%.1f" y="%.1f" text-anchor="middle" dominant-baseline="middle" fill="#A3B3B9" font-size="11" font-weight="600">N</text>' % (nx, ny)
+            + '<circle cx="66" cy="66" r="60" fill="none" stroke="rgba(154,171,178,.3)"/></svg>')
+
+
+def face(spot, l):
+    t = T[l]
+    facing, window = spot[3], spot[4]
+    a, b = (window - 35) % 360, (window + 35) % 360
+    return ('<section id="como"><span class="eyebrow">%s</span><h2>%s</h2><div class="box face">%s<dl>'
+            '<div class="sw"><dt>%s</dt><dd>%s</dd></div><div class="wd"><dt>%s</dt><dd>%s.</dd></div>'
+            '<div class="lk"><dt>%s</dt><dd>%s</dd></div></dl></div></section>'
+            % (esc(t["howE"]), esc(t["howH"].format(dir=dir16(facing, l))), compass(facing, window),
+               esc(t["swellT"]), esc(t["swell"].format(From=cap(from8(window, 35, l)), a=a, b=b)),
+               esc(t["windT"]), esc(cap(from8(facing + 180, 45, l))),
+               esc(t["seaT"]), esc(t["sea"].format(From=cap(from8(facing, 45, l))))))
+
+
+def when(zone, l):
+    t = T[l]
+    days, names = zone["m"], t["months"]
+    first, n = best_run(days)
+    top = max(range(12), key=lambda i: days[i])
+    if n == 12:
+        h = t["year"]
+    elif n > 1:
+        h = t["run"].format(a=names[first], b=names[(first + n - 1) % 12])
+    elif n == 1:
+        h = t["one"].format(a=names[first])
+    else:
+        h = t["best1"].format(a=names[top], n=round(days[top]))
+    most = max(days) or 1
+    bars = "".join('<div><b>%d</b><i style="height:%d%%"></i></div>' % (round(d), max(2, round(84 * d / most))) for d in days)
+    best = sorted(sorted(range(12), key=lambda i: -days[i])[:3])
+    y0, y1 = zone["y"].split("-")
+    return ('<section id="cuando"><span class="eyebrow">%s</span><h2>%s</h2><div class="box"><p class="say">%s</p>'
+            '<div class="months">%s</div><div class="mnames">%s</div><p class="note">%s</p></div></section>'
+            % (esc(t["whenE"]), esc(h), esc(t["whenP"].format(zone=zone["name"][l], best=said([names[i] for i in best], l))),
+               bars, "".join("<span>%s</span>" % m for m in t["m1"]), esc(t["whenN"].format(y0=y0, y1=y1))))
+
+
+def water(zone, l):
+    t = T[l]
+    w, air, names = zone["tw"], zone["tn"], t["months"]
+    lo, hi = min(range(12), key=lambda i: w[i]), max(range(12), key=lambda i: w[i])
+    warm = lambda x: "#FF9240" if x >= 21 else "#FFD60A" if x >= 17 else "#3DD6D0" if x >= 13 else "#6CC4FF"
+    cells = "".join('<div style="background:%s26;color:%s">%d°<small>%s</small></div>' % (warm(x), warm(x), round(x), t["m1"][i])
+                    for i, x in enumerate(w))
+    groups = {}
+    for i in range(12):
+        groups.setdefault(suit(w[i], air[i]), []).append(i)
+    rows = "".join('<div><b>%s</b><span>%s</span></div>'
+                   % (esc((t["lycra"] if thick == "lycra" else thick) + ("" if not k else " + " + (t["boots"] if k == 1 else t["bootsGloves"]))),
+                      esc(cap(months(ms, l)))) for (thick, k), ms in groups.items())
+    y0, y1 = zone["yw"].split("-")
+    return ('<section id="agua"><span class="eyebrow">%s</span><h2>%s</h2><div class="box"><div class="water">%s</div>'
+            '<div class="suits">%s</div><p class="note">%s</p></div></section>'
+            % (esc(t["waterE"]), esc(t["waterH"].format(lo=round(w[lo]), mlo=names[lo], hi=round(w[hi]), mhi=names[hi])),
+               cells, rows, esc(t["waterN"].format(y0=y0, y1=y1))))
+
+
+def app_box(name, l):
+    """The app, at the end: today at the spot (name; None: the way in, today's forecast)."""
+    t = T[l]
+    return ('<section id="app"><div class="app"><h3>%s</h3><p>%s</p><div class="actions"><a class="btn" href="@instalar">%s</a>'
+            '<a class="btn ghost" href="@index">%s</a></div></div></section>'
+            % (esc(t["appH"].format(name=name) if name else t["today"]), esc(t["appP"]), esc(t["install"]), esc(t["what"])))
+
+
+def crumbs(items):
+    return '<div class="crumbs">%s</div>' % " › ".join('<a href="%s">%s</a>' % (h, esc(n)) for n, h in items)
+
+
+# ---- the pages ----
+
+def load():
+    d = json.load(open(DATA, encoding="utf-8"))
+    for rid, z in d["regions"].items():
+        z["id"] = rid
+        z["name"] = dict(zip(LANGS, z["n"]))
+        z["country"] = dict(zip(LANGS, d["countries"][z["c"]][:3]))
+        seen = {}
+        z["pages"] = []
+        for s in z["s"]:
+            k = slug(s[0])
+            seen[k] = seen.get(k, 0) + 1
+            z["pages"].append(k if seen[k] == 1 else "%s-%d" % (k, seen[k]))
+    return d
+
+
+def build(write, links, rel, stamp):
+    """Every spot's page, every zone's and the way in, with site_gen's write (its layout, its languages); the paths,
+    for the sitemap. links, rel and stamp are site_gen's too."""
+    d = load()
+    css = lambda path: '<link rel="stylesheet" href="%s%s?v=%s">' % (rel("", path) if "/" in path else "", CSS, stamp(CSS))
+    total, n_countries = sum(len(z["s"]) for z in d["regions"].values()), len({z["c"] for z in d["regions"].values()})
+    paths, size = [], 0
+    # the way in
+    path = "picos/index.html"
+    body = {}
+    for l in LANGS:
+        t = T[l]
+        parts = []
+        for code, *cn in d["continents"]:
+            zs = [z for z in d["regions"].values() if d["countries"][z["c"]][3] == code]
+            if not zs:
+                continue
+            by = {}
+            for z in zs:
+                by.setdefault(z["c"], []).append(z)
+            rows = "".join('<div class="country" id="%s"><h3>%s</h3><div class="near">%s</div></div>'
+                           % (c.lower(), esc(d["countries"][c][LANGS.index(l)]),
+                              "".join('<a href="%s">%s<small>%d</small></a>' % (rel("picos/%s/" % z["id"].lower(), path), esc(z["name"][l]), len(z["s"]))
+                                      for z in zz)) for c, zz in by.items())
+            parts.append('<section><h2>%s</h2>%s</section>' % (esc(cn[LANGS.index(l)]), rows))
+        body[l] = links('<header class="hero"><div class="wrap"><div><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p></div></div></header>'
+                        '<main class="wrap">%s%s</main>'
+                        % (esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), "".join(parts),
+                           app_box(None, l)), path)
+    meta = {"nav": "", "body": "fot", "og": "web/foto-azul.jpg",
+            "title": {l: T[l]["iTitle"].format(n=num(total, l), c=n_countries) for l in LANGS}, "desc": {l: T[l]["iDesc"] for l in LANGS}}
+    size += write(path, meta, body, css=css(path))
+    paths.append(path)
+    for z in d["regions"].values():
+        zdir = "picos/%s/" % z["id"].lower()
+        if not z["s"]:
+            continue
+        # the zone
+        path = zdir + "index.html"
+        body = {}
+        for l in LANGS:
+            t = T[l]
+            rows = "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (p + ".html", esc(pretty(s[0])), esc(t["faces"].format(dir=dir16(s[3], l))))
+                           for s, p in sorted(zip(z["s"], z["pages"]), key=lambda x: pretty(x[0][0])))
+            body[l] = links('<header class="hero"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p></div></div></header>'
+                            '<main class="wrap"><div class="list">%s</div>%s</main>'
+                            % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower())]), esc(t["zEye"].format(country=z["country"][l])),
+                               esc(z["name"][l]), esc(t["zLead"].format(n=num(len(z["s"]), l))), rows, app_box(z["name"][l], l)), path)
+        meta = {"nav": "", "body": "fot", "og": "web/foto-azul.jpg",
+                "title": {l: T[l]["zTitle"].format(zone=z["name"][l], country=z["country"][l]) for l in LANGS},
+                "desc": {l: T[l]["zDesc"].format(n=num(len(z["s"]), l), zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
+        size += write(path, meta, body, css=css(path))
+        paths.append(path)
+        # its spots
+        for i, (s, p) in enumerate(zip(z["s"], z["pages"])):
+            path = zdir + p + ".html"
+            name = pretty(s[0])
+            near = sorted((j for j in range(len(z["s"])) if j != i), key=lambda j: km(s, z["s"][j]))[:8]
+            body = {}
+            for l in LANGS:
+                t = T[l]
+                chips = "".join('<a href="%s.html">%s<small>%.1f %s</small></a>' % (z["pages"][j], esc(pretty(z["s"][j][0])), km(s, z["s"][j]), t["km"])
+                                for j in near)
+                parts = [face(s, l)]
+                if z["m"]:
+                    parts.append(when(z, l))
+                if z["tw"] and z["tn"]:
+                    parts.append(water(z, l))
+                if near:
+                    parts.append('<section id="cerca"><span class="eyebrow">%s</span><h2>%s</h2><div class="near">%s</div>'
+                                 '<p class="note"><a href="./">%s</a> · <a href="../">%s</a></p></section>'
+                                 % (esc(t["nearE"]), esc(t["nearH"].format(zone=z["name"][l])), chips,
+                                    esc(t["nearN"].format(n=num(len(z["s"]), l), zone=z["name"][l])), esc(t["all"])))
+                body[l] = links('<header class="hero"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
+                                '<div class="actions"><a class="btn" href="@instalar">%s</a></div></div></div></header><main class="wrap">%s%s</main>'
+                                % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower()), (z["name"][l], "./")]),
+                                   esc(t["eye"].format(zone=z["name"][l], country=z["country"][l])), esc(name), esc(t["lead"]),
+                                   esc(t["today"]), "".join(parts), app_box(name, l)), path)
+            meta = {"nav": "", "body": "fot", "og": "web/foto-azul.jpg",
+                    "title": {l: T[l]["title"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS},
+                    "desc": {l: T[l]["desc"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
+            size += write(path, meta, body, css=css(path))
+            paths.append(path)
+    # a spot or a zone that is gone from the data (renamed, moved to another zone): its page goes too
+    root, keep = os.path.dirname(HERE), set(paths)
+    for prefix in ("", "en/", "pt/"):
+        for top, _, files in os.walk(os.path.join(root, prefix + "picos")):
+            for f in files:
+                rel_path = os.path.relpath(os.path.join(top, f), os.path.join(root, prefix))
+                if f.endswith(".html") and rel_path not in keep:
+                    os.remove(os.path.join(top, f))
+            if not os.listdir(top):
+                os.rmdir(top)
+    return paths, size
