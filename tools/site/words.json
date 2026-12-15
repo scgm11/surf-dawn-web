@@ -1443,8 +1443,8 @@
    "pt": "O que você nos manda."
   },
   "c1": {
-   "en": "Your logo and your cover <small>· at the top of your folder, as “logo” and “cover”</small>",
-   "pt": "O seu logo e a sua capa <small>· no alto da sua pasta, como «logo» e «capa»</small>"
+   "en": "Your logo and your cover <small>· two images in your Google Drive folder, as shown below</small>",
+   "pt": "O seu logo e a sua capa <small>· duas imagens na sua pasta do Google Drive, como se vê abaixo</small>"
   },
   "c3": {
    "en": "Your name or @, your countries and your areas",
@@ -1661,6 +1661,54 @@
   "altSuma": {
    "en": "Add your photos in Surf Dawn, with the four steps done: your folder, public and view-only, it's yours and you",
    "pt": "Adicione suas fotos no Surf Dawn, com os quatro passos prontos: sua pasta, pública e somente leitura, é sua e você"
+  },
+  "mL": {
+   "en": "Logo",
+   "pt": "Logo"
+  },
+  "mL1": {
+   "en": "The file is called <code>logo</code> (.jpg, .png or .webp)",
+   "pt": "O arquivo se chama <code>logo</code> (.jpg, .png ou .webp)"
+  },
+  "mL2": {
+   "en": "Square, 512 × 512 px or more",
+   "pt": "Quadrado, de 512 × 512 px ou mais"
+  },
+  "mL3": {
+   "en": "It's shown in a circle: keep what matters in the middle, the corners are cut off",
+   "pt": "Aparece num círculo: o importante no meio, os cantos são cortados"
+  },
+  "mL4": {
+   "en": "Transparent turns white: if your logo is white, give it a colored background",
+   "pt": "O transparente fica branco: se o seu logo é branco, ponha um fundo de cor"
+  },
+  "mB": {
+   "en": "In the list",
+   "pt": "Na lista"
+  },
+  "mC": {
+   "en": "Cover",
+   "pt": "Capa"
+  },
+  "mC1": {
+   "en": "The file is called <code>cover</code> (.jpg, .png or .webp)",
+   "pt": "O arquivo se chama <code>capa</code> (.jpg, .png ou .webp)"
+  },
+  "mC2": {
+   "en": "Landscape, 1200 px wide or more",
+   "pt": "Horizontal, de 1200 px de largura ou mais"
+  },
+  "mC3": {
+   "en": "Whole on your page; in the list, only the middle strip: put what matters there",
+   "pt": "Inteira na sua página; na lista, só a faixa do meio: o importante vai aí"
+  },
+  "mC4": {
+   "en": "One of your surf photos, with no text: your logo goes on top, bottom left",
+   "pt": "Uma foto sua de surf, sem textos: o seu logo vai por cima, embaixo à esquerda"
+  },
+  "mN": {
+   "en": "Both go loose at the top of your Google Drive folder, not inside an album. As JPG, PNG or WebP (not HEIC, the iPhone's photo format), up to 25 MB. To change one, upload another with the same name: the app shows it the next day.",
+   "pt": "As duas ficam soltas no topo da sua pasta do Google Drive, não dentro de um álbum. Em JPG, PNG ou WebP (não em HEIC, o formato das fotos do iPhone) e de até 25 MB. Para trocar uma, envie outra com o mesmo nome: o app mostra no dia seguinte."
   }
  },
  "coaches": {

@@ -66,6 +66,19 @@
   .checks li { display: flex; gap: 12px; align-items: flex-start; }
   .checks svg { flex: none; width: 22px; height: 22px; color: var(--teal); margin-top: 2px; }
   .checks small { color: var(--label); font-size: .95rem; }
+  .marks { display: grid; gap: 14px; margin-top: 22px; }
+  @media (min-width: 760px) { .marks { grid-template-columns: 1fr 1fr; } }
+  .marks figure { margin: 0; padding: 20px; border-radius: 22px; background: var(--card); border: 1px solid var(--hair); display: grid; gap: 16px; align-content: start; }
+  .marks .sq { position: relative; width: 128px; height: 128px; }
+  .marks .sq img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .marks .sq .out { opacity: .28; border-radius: 6px; outline: 1.5px dashed rgba(255, 255, 255, .35); outline-offset: 2px; }
+  .marks .sq .in { border-radius: 50%; box-shadow: 0 0 0 3px var(--teal); }
+  .marks .wide { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; background: #0B2530 center / cover no-repeat; overflow: hidden; }
+  .marks .strip { position: absolute; left: 0; right: 0; top: 27.78%; height: 44.44%; outline: 2px dashed var(--teal); outline-offset: -2px;
+    box-shadow: 0 0 0 999px rgba(6, 19, 23, .5); display: flex; align-items: flex-end; padding: 6px 10px; font: 600 .78rem var(--head); color: #fff; }
+  .marks b { display: block; font: 600 1.2rem var(--head); margin-bottom: 6px; }
+  .marks ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--label); font-size: .95rem; }
+  .marks code { font: 600 .92em ui-monospace, Menlo, monospace; color: var(--text); background: rgba(255, 255, 255, .07); padding: 1px 6px; border-radius: 6px; }
   .rules { display: grid; gap: 12px; margin-top: 26px; }
   @media (min-width: 760px) { .rules { grid-template-columns: 1fr 1fr; } }
   .rule { display: flex; gap: 14px; padding: 18px; border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid var(--hair); }
@@ -187,11 +200,38 @@
     <span class="eyebrow">Para participar</span>
     <h2>O que você nos manda.</h2>
     <ul class="checks">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O seu logo e a sua capa <small>· no alto da sua pasta, como «logo» e «capa»</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O seu logo e a sua capa <small>· duas imagens na sua pasta do Google Drive, como se vê abaixo</small></span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O seu nome ou @, os seus países e as suas regiões</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O seu WhatsApp ou Instagram <small>· para os pedidos</small></span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O link da sua pasta de amostras no Google Drive</span></li>
     </ul>
+    <div class="marks">
+      <figure>
+        <div class="sq"><img class="out" src="../web/vistaleste-logo.jpg?v=a0bf0509" alt="" width="128" height="128"><img class="in" src="../web/vistaleste-logo.jpg?v=a0bf0509" alt="" width="128" height="128"></div>
+        <figcaption>
+          <b>Logo</b>
+          <ul>
+            <li>O arquivo se chama <code>logo</code> (.jpg, .png ou .webp)</li>
+            <li>Quadrado, de 512 × 512 px ou mais</li>
+            <li>Aparece num círculo: o importante no meio, os cantos são cortados</li>
+            <li>O transparente fica branco: se o seu logo é branco, ponha um fundo de cor</li>
+          </ul>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="wide" style="background-image:url('../web/vistaleste-portada.jpg?v=8ddc141d')"><span class="strip">Na lista</span></div>
+        <figcaption>
+          <b>Capa</b>
+          <ul>
+            <li>O arquivo se chama <code>capa</code> (.jpg, .png ou .webp)</li>
+            <li>Horizontal, de 1200 px de largura ou mais</li>
+            <li>Inteira na sua página; na lista, só a faixa do meio: o importante vai aí</li>
+            <li>Uma foto sua de surf, sem textos: o seu logo vai por cima, embaixo à esquerda</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="note">As duas ficam soltas no topo da sua pasta do Google Drive, não dentro de um álbum. Em JPG, PNG ou WebP (não em HEIC, o formato das fotos do iPhone) e de até 25 MB. Para trocar uma, envie outra com o mesmo nome: o app mostra no dia seguinte.</p>
     <div class="rules">
       <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Só amostras</b><p>Pequenas e com a sua marca atravessando a foto. Nunca os originais.</p></div></div>
       <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><div><b>Suas fotos, seu preço</b><p>O pedido vai direto para você. O Surf Dawn não cobra nada.</p></div></div>
