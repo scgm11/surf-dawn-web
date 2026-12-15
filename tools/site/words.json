@@ -1859,6 +1859,184 @@
   "k4p": {
    "en": "It's measured right there, offline: nothing is uploaded anywhere.",
    "pt": "É medido ali mesmo, sem internet: nada é enviado para lugar nenhum."
+  },
+  "ssW": {
+   "en": "Have a school?",
+   "pt": "Tem uma escola?"
+  },
+  "ssH": {
+   "en": "Your students' classes, on their phone.",
+   "pt": "As aulas dos seus alunos, no celular deles."
+  },
+  "ssP": {
+   "en": "A Google Drive folder per student, and they watch it in Surf Dawn. And surfers in your country ask you for classes.",
+   "pt": "Uma pasta do Google Drive por aluno, e ele vê no Surf Dawn. E os surfistas do seu país pedem aulas para você."
+  }
+ },
+ "escuelas": {
+  "e": {
+   "en": "For surf schools and coaches",
+   "pt": "Para escolas e professores de surf"
+  },
+  "h1": {
+   "en": "Your students' classes, <em>on their phone.</em>",
+   "pt": "As aulas dos seus alunos, <em>no celular deles.</em>"
+  },
+  "lead": {
+   "en": "You upload each class's videos to their Google Drive folder and your student watches them in Surf Dawn, frame by frame. And surfers in your country ask you for classes.",
+   "pt": "Você sobe os vídeos de cada aula na pasta do Google Drive dele e o seu aluno vê no Surf Dawn, quadro a quadro. E os surfistas do seu país pedem aulas para você."
+  },
+  "join": {
+   "en": "Add your school",
+   "pt": "Adicione sua escola"
+  },
+  "how": {
+   "en": "How it works",
+   "pt": "Como funciona"
+  },
+  "altEscuela": {
+   "en": "A school's page in Surf Dawn: its cover, its logo, who it teaches, its coaches and Ask for a class",
+   "pt": "A ficha de uma escola no Surf Dawn: a capa, o logo, para quem dá aulas, os professores e Pedir uma aula"
+  },
+  "hE": {
+   "en": "How it works",
+   "pt": "Como funciona"
+  },
+  "hH": {
+   "en": "One folder per student. One per class.",
+   "pt": "Uma pasta por aluno. Uma por aula."
+  },
+  "altAlumnos": {
+   "en": "Your students in Surf Dawn: Add a student, who you sent them to and how to set up the folders",
+   "pt": "Seus alunos no Surf Dawn: Adicionar um aluno, para quem você mandou e como montar as pastas"
+  },
+  "k1": {
+   "en": "In your Google Drive, a folder per student with their name: “Sofía”.",
+   "pt": "No seu Google Drive, uma pasta por aluno com o nome dele: «Sofía»."
+  },
+  "k2": {
+   "en": "Inside, a folder per class with the day and the beach: “2026-12-13 La Olla”. The videos and photos, straight from your phone.",
+   "pt": "Dentro, uma pasta por aula com o dia e a praia: «2026-12-13 La Olla». Os vídeos e as fotos, do jeito que saem do celular."
+  },
+  "k3": {
+   "en": "You share it with “Anyone with the link”, as viewer, and in the app tap Add a student: it checks it and you send it by WhatsApp.",
+   "pt": "Você compartilha com «Qualquer pessoa com o link», como leitor, e no app toca em Adicionar um aluno: ele confere e você manda pelo WhatsApp."
+  },
+  "kNote": {
+   "en": "The folders stay in your Drive: every new class you upload shows up for your student.",
+   "pt": "As pastas continuam no seu Drive: cada aula nova que você sobe aparece para o seu aluno."
+  },
+  "aE": {
+   "en": "What your student sees",
+   "pt": "O que o seu aluno vê"
+  },
+  "aH": {
+   "en": "They tap the link, and there are their classes.",
+   "pt": "Ele toca no link, e lá estão as aulas dele."
+  },
+  "altInvitacion": {
+   "en": "A school's invitation in Surf Dawn, with its classes and Add my classes",
+   "pt": "O convite de uma escola no Surf Dawn, com as aulas e Adicionar minhas aulas"
+  },
+  "a1": {
+   "en": "Add my classes",
+   "pt": "Adicionar minhas aulas"
+  },
+  "a1p": {
+   "en": "It reaches them by WhatsApp. One tap and they see them in Train; they remove them whenever they like.",
+   "pt": "Chega pelo WhatsApp. Um toque e ele vê em Treinar; tira quando quiser."
+  },
+  "altClases": {
+   "en": "Your classes in Surf Dawn: each class with its day, its beach and its videos",
+   "pt": "Suas aulas no Surf Dawn: cada aula com o dia, a praia e os vídeos"
+  },
+  "a2": {
+   "en": "Your classes",
+   "pt": "Suas aulas"
+  },
+  "a2p": {
+   "en": "Each class with its day, its beach and its videos. From any video, their technique frame by frame.",
+   "pt": "Cada aula com o dia, a praia e os vídeos. De qualquer vídeo, a técnica dele quadro a quadro."
+  },
+  "jE": {
+   "en": "From the app",
+   "pt": "Pelo app"
+  },
+  "jH": {
+   "en": "You join in three steps.",
+   "pt": "Você entra em três passos."
+  },
+  "altAlta": {
+   "en": "Add your school in Surf Dawn: your school, your Google Drive and you",
+   "pt": "Adicione sua escola no Surf Dawn: sua escola, seu Google Drive e você"
+  },
+  "jP": {
+   "en": "In the app, Train › Coaches and schools › Your students › Add your school to the list. The app checks every step and puts the request together.",
+   "pt": "No app, Treinar › Coaches e escolas › Seus alunos › Adicione sua escola à lista. O app confere cada passo e monta o pedido."
+  },
+  "j1": {
+   "en": "Your school: a school or a coach on your own, your country, your beaches, who you teach and your coaches.",
+   "pt": "Sua escola: escola ou professor por conta própria, seu país, suas praias, para quem você dá aulas e seus professores."
+  },
+  "j2": {
+   "en": "It's your Google Drive: a folder with the name the app gives you, shared with “Anyone with the link”. You paste its link.",
+   "pt": "É o seu Google Drive: uma pasta com o nome que o app te dá, compartilhada com «Qualquer pessoa com o link». Você cola o link dela."
+  },
+  "j3": {
+   "en": "You: your Instagram and your WhatsApp to ask for classes. You send the request by email.",
+   "pt": "Você: seu Instagram e seu WhatsApp para pedirem aulas. Você manda o pedido por e-mail."
+  },
+  "j4": {
+   "en": "If you like, your logo and your cover: two images, “logo” and “cover”, in that folder.",
+   "pt": "Se quiser, seu logo e sua capa: duas imagens, «logo» e «capa», nessa pasta."
+  },
+  "jNote": {
+   "en": "We'll message your Instagram from @surfdawn.app to confirm. With your yes, you show up on the list without waiting for a new version of the app.",
+   "pt": "Escrevemos para o seu Instagram de @surfdawn.app para confirmar. Com o seu sim, você aparece na lista sem esperar uma versão nova do app."
+  },
+  "rE": {
+   "en": "Good to know",
+   "pt": "Bom saber"
+  },
+  "rH": {
+   "en": "Your students, your classes.",
+   "pt": "Seus alunos, suas aulas."
+  },
+  "r1": {
+   "en": "Only with the link",
+   "pt": "Só com o link"
+  },
+  "r1p": {
+   "en": "A student's folder isn't on any list: whoever has the link sees it.",
+   "pt": "A pasta de um aluno não aparece em nenhuma lista: vê quem tem o link."
+  },
+  "r2": {
+   "en": "Minors, with permission",
+   "pt": "Menores, com permissão"
+  },
+  "r2p": {
+   "en": "You film your students with their permission, and their parents' if they are minors.",
+   "pt": "Você filma seus alunos com a permissão deles, e a dos pais se forem menores."
+  },
+  "r3": {
+   "en": "You charge for the class",
+   "pt": "A aula quem cobra é você"
+  },
+  "r3p": {
+   "en": "It's arranged directly with you. Surf Dawn charges nothing and takes nothing.",
+   "pt": "Se combina direto com você. O Surf Dawn não cobra nem fica com nada."
+  },
+  "r4": {
+   "en": "Without joining, too",
+   "pt": "Sem entrar, também"
+  },
+  "r4p": {
+   "en": "Your student sees their classes anyway, without your school's name.",
+   "pt": "Seu aluno vê as aulas igual, sem o nome da sua escola."
+  },
+  "write": {
+   "en": "Message us at @surfdawn.app",
+   "pt": "Escreva para @surfdawn.app"
   }
  }
 }

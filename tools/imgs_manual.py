@@ -58,6 +58,10 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           # Tus picos with the demo's trips around the world (-screenshots -demo -mundo): the world (-page spots), Bali
           # (-page spots-zona -zona ID-BAL-BUK: the spots you're missing)
           "iphone-viajes": "mundo", "iphone-porconocer": "bali",
+          # Escuelas (15/12/2026, the demo's school, -screenshots -demo -page X): its page (escuela), Tus alumnos
+          # (alumnos), the student's invitation (invitacion), Tus clases (clases) and Suma tu escuela (escuela-alta)
+          "iphone-escuela": "escuela", "iphone-alumnos": "alumnos", "iphone-invitacion": "invitacion",
+          "iphone-clases": "clases", "iphone-escuela-alta": "escuela-alta",
           # the weather map at La Plage, the real forecast (no -demo): -page tiempo -capa waves|wind -quieto, and «El swell
           # que viene» (-page tiempo-swell -quieto)
           "iphone-viento": "tiempo-viento", "iphone-swell": "tiempo-swell",
