@@ -1475,28 +1475,12 @@
    "pt": "O Surf Dawn não vende fotos, não cobra comissão e não guarda os seus originais."
   },
   "sE": {
-   "en": "To join",
-   "pt": "Para participar"
+   "en": "If you like",
+   "pt": "Se quiser"
   },
   "sH": {
-   "en": "What you send us.",
-   "pt": "O que você nos manda."
-  },
-  "c1": {
-   "en": "Your logo and your cover <small>· two images in your Google Drive folder, as shown below</small>",
-   "pt": "O seu logo e a sua capa <small>· duas imagens na sua pasta do Google Drive, como se vê abaixo</small>"
-  },
-  "c3": {
-   "en": "Your name or @, your countries and your areas",
-   "pt": "O seu nome ou @, os seus países e as suas regiões"
-  },
-  "c4": {
-   "en": "Your WhatsApp or Instagram <small>· for requests</small>",
-   "pt": "O seu WhatsApp ou Instagram <small>· para os pedidos</small>"
-  },
-  "c5": {
-   "en": "The link to your samples folder on Google Drive",
-   "pt": "O link da sua pasta de amostras no Google Drive"
+   "en": "Your logo and your cover, in your folder.",
+   "pt": "Seu logo e sua capa, na sua pasta."
   },
   "r1": {
    "en": "Samples only",
