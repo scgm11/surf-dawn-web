@@ -546,7 +546,7 @@ MOMENTS = [
      spot("ID", ("Compártela", "Una imagen para tus historias, con tu foto en grande."), ("Share it", "An image for your stories, with your photo, big."), ("Compartilhe", "Uma imagem para os seus stories, com a sua foto em grande.")),
     ]},
    {"id": "fotos", "name": T("Fotos", "Photos", "Fotos"),
-    "devices": [("I", "web/iphone-fotos-{l}.webp", IPW, IPH, [(30, 20), (50, 37), (30, 61), (85, 65), (73, 20)]),
+    "devices": [("I", "web/iphone-fotos-{l}.webp", IPW, IPH, [(30, 14.3), (50, 27), (30, 56), (88, 61), (73, 14.3)]),
                 ("D", "web/androidf-fotos-{l}.webp", ADW, ADH, [(30, 15), (50, 30), (30, 55), (85, 60), (73, 15)])],
     "spots": [
      spot("ID", ("Los álbumes del día", "Los fotógrafos de tu playa suben sus fotos, por día y por lugar."), ("The day's albums", "The photographers at your beach upload their photos, by day and by spot."), ("Os álbuns do dia", "Os fotógrafos da sua praia sobem as fotos, por dia e por lugar.")),
@@ -696,7 +696,7 @@ MOMENTS = [
      spot("ID", ("Pregúntale", "Para conversar con el coach sobre esta sesión."), ("Ask it", "To talk with the coach about this session."), ("Pergunte", "Para conversar com o coach sobre esta sessão.")),
     ]},
    {"id": "chat", "name": T("Pregúntale", "Ask it", "Pergunte"),
-    "devices": [("I", "web/iphone-chat-{l}.webp", IPW, IPH, [(27, 23.3), (92, 33), (79, 18), (50, 83)]),
+    "devices": [("I", "web/iphone-chat-{l}.webp", IPW, IPH, [(27, 21.6), (92, 33), (79, 18), (50, 83)]),
                 ("D", "web/androidf-chat-{l}.webp", ADW, ADH, [(22, 17.7), (92, 25), (83, 12.8), (50, 83.5)])],
     "spots": [
      spot("ID", ("Tu pregunta", "La que quieras, de tu surf."), ("Your question", "Whatever you want, about your surfing."), ("A sua pergunta", "O que quiser, sobre o seu surf.")),
@@ -708,7 +708,7 @@ MOMENTS = [
      spot("ID", ("Preguntas listas", "La de tu foco primero: un toque y pregunta."), ("Ready questions", "Your focus's first: one tap and it asks."), ("Perguntas prontas", "A do seu foco primeiro: um toque e pergunta.")),
     ]},
    {"id": "foco", "name": T("Qué practicar", "What to practice", "O que praticar"),
-    "devices": [("I", "web/iphone-foco-{l}.webp", IPW, IPH, [(75, 18), (87, 30), (86, 47), (72, 65.5), (62, 77)]),
+    "devices": [("I", "web/iphone-foco-{l}.webp", IPW, IPH, [(70, 17), (84, 27), (86, 42.5), (66, 60), (55, 71)]),
                 ("D", "web/androidf-foco-{l}.webp", ADW, ADH, [(80, 12), (82, 30), (88, 38.5), (75, 55.5), (62, 66)])],
     "spots": [
      spot("ID", ("Tu foco", "Lo que trabajas, y desde cuándo."), ("Your focus", "What you're working on, and since when."), ("O seu foco", "O que você trabalha, e desde quando.")),

@@ -71,8 +71,8 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-gemela": "gemela",
           # the coach with AI (-screenshots -demo -coach-ai phone: the phone's own model answers, with the coach's words):
           # a session's Coach page (-page session-coach), its conversation with the focus's question asked (-page
-          # coach-chat, then the first question touched), Tu foco (the manual's train-focus) and Ajustes → Coach
-          "iphone-coach": "session-coach", "iphone-chat": "coach-chat", "iphone-foco": "train-focus", "iphone-ia": "coach-ajustes",
+          # coach-chat, then the first question touched), Tu foco (train-foco, the page the Entrenar card opens) and Ajustes → Coach
+          "iphone-coach": "session-coach", "iphone-chat": "coach-chat", "iphone-foco": "train-foco", "iphone-ia": "coach-ajustes",
           # Tu técnica on real surfers (Entrenar and coaches.html): six analyses of @vistaleste's album samples (25 and
           # 26/11/2026; the video, a burst of one ride at 4 frames a second) made on the Mac by the app's own
           # TechniqueEye.swift (the simulator has no body pose), put where the app keeps them (Application
