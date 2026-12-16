@@ -764,6 +764,17 @@ HOME_MOVED = {"dia": "como-funciona/", "funciones": "como-funciona/", "semaforo"
               "android": "android.html", "preguntas": "preguntas.html", "instalar": "instalar.html"}
 
 
+def clases():
+    """clases/index.html is edited by hand (the link a school sends its students), but its web/ files carry ?v= as the
+    pages' do: their hash, and V for the CSS, written again in place on each run."""
+    f = os.path.join(ROOT, "clases", "index.html")
+    s = open(f, encoding="utf-8").read()
+    t = re.sub(r'((?:web|video)/[A-Za-z0-9_{}./-]+\.(?:css|webp|jpg|jpeg|png|gif|svg|mp4))\?v=[0-9a-f]+', r"\1", s)
+    t = stamped(t).replace('web/site.css"', 'web/site.css?v=%s"' % V)
+    if t != s:
+        open(f, "w", encoding="utf-8").write(t)
+
+
 def main():
     n = 0
     nav_svg()
@@ -780,6 +791,7 @@ def main():
         n += write(path, meta, links(body, path), extra_words=mw, head=head)
     n += moments_pages()
     redirect_funciones()
+    clases()
     import picos
     spots, size = picos.build(write, links, rel, stamp)
     sitemap([("index.html" if p == "index" else p + ".html") for p in PAGES]

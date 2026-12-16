@@ -8,11 +8,11 @@
 <meta name="description" content="Tu escuela te comparte los videos de tus clases. Se ven en Surf Dawn, gratis.">
 <meta property="og:title" content="Tus clases de surf, en Surf Dawn">
 <meta property="og:description" content="Tu escuela te comparte los videos de tus clases. Tócalo y se abren en Surf Dawn.">
-<meta property="og:image" content="https://surfdawn.app/web/foto-azul.jpg">
+<meta property="og:image" content="https://surfdawn.app/web/foto-azul.jpg?v=714f816a">
 <meta property="og:type" content="website">
-<link rel="icon" href="../web/icono.png">
-<link rel="apple-touch-icon" href="../web/apple-touch-icon.png">
-<link rel="stylesheet" href="../web/site.css">
+<link rel="icon" href="../web/icono.png?v=78bc35c1">
+<link rel="apple-touch-icon" href="../web/apple-touch-icon.png?v=0fe1a30c">
+<link rel="stylesheet" href="../web/site.css?v=37719b1b">
 <!-- A school's link (Coaches y escuelas, issue #110 of the apps): surfdawn.app/clases/#<folder of Google Drive>, sent to
      the student by WhatsApp. The folder goes after the #, which the browser never sends to a server: it opens
      surfdawn://clases/<folder> in the app (on Android through intent://, which goes to Google Play if the app is not
@@ -43,7 +43,7 @@
 </head>
 <body>
 <main>
-  <img class="icon" src="../web/icono.png" width="84" height="84" alt="Surf Dawn">
+  <img class="icon" src="../web/icono.png?v=78bc35c1" width="84" height="84" alt="Surf Dawn">
   <h1 data-t="h">Tus clases de surf</h1>
   <p class="lead" data-t="lead">Tu escuela te comparte los videos de tus clases. Se ven en Surf Dawn, gratis.</p>
   <a id="open" class="btn big" href="#" data-t="open">Abrir mis clases</a>
@@ -53,8 +53,8 @@
     <b data-t="noApp">¿No tienes Surf Dawn?</b>
     <p data-t="noAppP">Bájala gratis:</p>
     <div class="badges">
-      <a id="ios" href="https://apps.apple.com/app/apple-store/id6829862130?pt=118548910&amp;ct=clases&amp;mt=8"><img data-img="app-store" src="../web/app-store-es.svg" width="144" height="48" alt="App Store"></a>
-      <a id="android" href="https://play.google.com/store/apps/details?id=app.surfdawn&amp;referrer=utm_source%3Dclases"><img data-img="google-play" src="../web/google-play-es.png" width="162" height="48" alt="Google Play"></a>
+      <a id="ios" href="https://apps.apple.com/app/apple-store/id6829862130?pt=118548910&amp;ct=clases&amp;mt=8"><img data-img="../web/app-store-{l}.svg?v=5d8de2ef" src="../web/app-store-es.svg?v=dd08e76e" width="144" height="48" alt="App Store"></a>
+      <a id="android" href="https://play.google.com/store/apps/details?id=app.surfdawn&amp;referrer=utm_source%3Dclases"><img data-img="../web/google-play-{l}.png?v=295b7ca7" src="../web/google-play-es.png?v=f4e983e3" width="162" height="48" alt="Google Play"></a>
     </div>
     <ol class="steps">
       <li data-t="s1">Cuando esté instalada, vuelve a tocar el enlace del mensaje.</li>
@@ -112,7 +112,7 @@
     document.querySelectorAll("[data-t]").forEach(function (e) { if (w[e.dataset.t]) e.textContent = w[e.dataset.t]; });
     document.querySelectorAll("[data-t-html]").forEach(function (e) { if (w[e.dataset.tHtml]) e.innerHTML = w[e.dataset.tHtml]; });
     document.querySelectorAll("img[data-img]").forEach(function (e) {
-      e.src = "../web/" + e.dataset.img + "-" + lang + (e.dataset.img === "app-store" ? ".svg" : ".png");
+      e.src = e.dataset.img.replace("{l}", lang);
     });
   }
 
