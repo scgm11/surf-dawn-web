@@ -909,8 +909,8 @@
    "pt": "Quanto custa?"
   },
   "a1": {
-   "en": "Nothing. All the apps are free, with no ads and no accounts, in memory of Gonzalo Moratorio.",
-   "pt": "Nada. Todos os apps são grátis, sem anúncios e sem conta, em memória de Gonzalo Moratorio."
+   "en": "Nothing. All the apps are free, with no ads and no accounts, in memory of Gonzalo Moratorio. If you'd like to support it, you can leave a tip from the phone app, in Profile → Support Surf Dawn: it unlocks nothing.",
+   "pt": "Nada. Todos os apps são grátis, sem anúncios e sem conta, em memória de Gonzalo Moratorio. Se quiser apoiar, você pode deixar uma gorjeta pelo app do celular, em Perfil → Apoie o Surf Dawn: não desbloqueia nada."
   },
   "memE": {
    "en": "In memory of",
@@ -953,8 +953,8 @@
    "pt": "Tem um manual?"
   },
   "a9": {
-   "en": "Yes, a PDF: how to install and use each app, on Garmin, the Apple Watch, the iPhone, Wear OS and Android. Its first page tells you where to start, depending on what you have.",
-   "pt": "Sim, em PDF: como instalar e usar cada app, no Garmin, no Apple Watch, no iPhone, no Wear OS e no Android. A primeira página diz por onde começar, conforme o que você tem."
+   "en": "Yes, a PDF: how to install and use each app, on Garmin, the Apple Watch, the iPhone, Wear OS and Android. Its first page tells you where to start, depending on what you have. In the phone app, Ask the manual answers you with its pages, and on YouTube there are videos of how it works.",
+   "pt": "Sim, em PDF: como instalar e usar cada app, no Garmin, no Apple Watch, no iPhone, no Wear OS e no Android. A primeira página diz por onde começar, conforme o que você tem. No app do celular, Pergunte ao manual responde com as páginas dele, e no YouTube há vídeos de como se usa."
   },
   "q3": {
    "en": "Does it work at my beach?",
@@ -985,8 +985,8 @@
    "pt": "E os meus dados?"
   },
   "a6": {
-   "en": "It stays on your watch, on your phone and in your own cloud (iCloud, or your Google account's backup). We have no servers and no accounts. If you connect the coach to Claude, OpenAI or Gemini with your key, what you ask it and your sessions' numbers go to that company; your photos and videos never do.",
-   "pt": "Ficam no seu relógio, no seu celular e na sua própria nuvem (o iCloud ou o backup da sua conta do Google). Não temos servidores nem contas. Se você conectar o coach ao Claude, à OpenAI ou ao Gemini com a sua chave, o que você pergunta e os números das suas sessões vão para essa empresa; as suas fotos e vídeos, nunca."
+   "en": "It stays on your watch, on your phone and in your own cloud (iCloud, or your Google account's backup). We have no servers and no accounts. If you connect the coach to Claude, OpenAI or Gemini with your key, what you ask it and your sessions' numbers go to that company, and to judge a wave, some frames of your video, cropped around you; never the whole video.",
+   "pt": "Ficam no seu relógio, no seu celular e na sua própria nuvem (o iCloud ou o backup da sua conta do Google). Não temos servidores nem contas. Se você conectar o coach ao Claude, à OpenAI ou ao Gemini com a sua chave, o que você pergunta e os números das suas sessões vão para essa empresa e, para julgar uma onda, alguns quadros do seu vídeo, recortados ao seu redor; nunca o vídeo inteiro."
   },
   "privL": {
    "en": "Privacy",
@@ -1165,8 +1165,8 @@
    "pt": "Como funciona o coach com IA?"
   },
   "a17": {
-   "en": "It's on the phone. After every session it tells you one thing to improve next time, and in Train, what to practice: it comes from your numbers, worked out on your phone, and it's free. To chat, your phone's own AI if it has one, or your Claude, OpenAI or Gemini key. In Your technique you pick a photo or a video of your wave and it shows you, frame by frame, what to fix: they're never uploaded.",
-   "pt": "Fica no celular. Depois de cada sessão ele diz uma coisa para melhorar na próxima e, em Treinar, o que praticar: sai dos seus números, calculados no seu celular, e é grátis. Para conversar, a IA do seu celular se ele tiver, ou a sua chave do Claude, OpenAI ou Gemini. Em Sua técnica você escolhe uma foto ou um vídeo da sua onda e ele mostra, quadro a quadro, o que corrigir: nunca são enviados."
+   "en": "It's on the phone. After every session it tells you one thing to improve next time, and in Train, what to practice: it comes from your numbers, worked out on your phone, and it's free. In Your technique you pick a photo or a video of your wave and it shows you, frame by frame, what to fix. With your Claude, OpenAI or Gemini key you can also chat with the coach, and your AI judges your waves and your session as an ISA or WSL judge would; without a key, you chat with your phone's own AI if it has one.",
+   "pt": "Fica no celular. Depois de cada sessão ele diz uma coisa para melhorar na próxima e, em Treinar, o que praticar: sai dos seus números, calculados no seu celular, e é grátis. Em Sua técnica você escolhe uma foto ou um vídeo da sua onda e ele mostra, quadro a quadro, o que corrigir. Com a sua chave do Claude, OpenAI ou Gemini, você também conversa com o coach e a sua IA julga as suas ondas e a sua sessão como um juiz da ISA ou da WSL; sem chave, você conversa com a IA do seu celular, se ele tiver."
   },
   "q12": {
    "en": "Can I set a goal for the session?",
@@ -1383,6 +1383,42 @@
   "ccP": {
    "en": "Your students' video, frame by frame.",
    "pt": "O vídeo dos seus alunos, quadro a quadro."
+  },
+  "q18": {
+   "en": "Is it for me if I'm just starting?",
+   "pt": "Serve para mim se estou começando?"
+  },
+  "a18": {
+   "en": "Yes. On the phone, the Surfer's guide (Profile → Learn) takes you from zero to advanced in short lessons with a moving drawing, with the manoeuvres, first aid and the beach flags of your country. And in Train, short routines for before and after surfing, and apnea on dry land.",
+   "pt": "Sim. No celular, o Guia do surfista (Perfil → Aprender) leva você do zero ao avançado em lições curtas com um desenho que se mexe, com as manobras, primeiros socorros e as bandeiras da praia do seu país. E em Treinar, rotinas curtas para antes e depois de surfar, e apneia fora da água."
+  },
+  "q19": {
+   "en": "Do you teach surfing?",
+   "pt": "Você dá aulas de surf?"
+  },
+  "a19": {
+   "en": "Surf Dawn is free for schools and coaches, with no commission. You upload each class's videos to your student's Google Drive folder and they watch it on their phone, in Train, with their technique frame by frame. And surfers in your country find you in the app to ask you for classes.",
+   "pt": "O Surf Dawn é grátis para escolas e professores, sem comissão. Você sobe os vídeos de cada aula na pasta do Google Drive do seu aluno e ele vê no celular, em Treinar, com a técnica quadro a quadro. E os surfistas do seu país encontram você no app para pedir aulas."
+  },
+  "lSchools": {
+   "en": "For schools and coaches",
+   "pt": "Para escolas e professores"
+  },
+  "q20": {
+   "en": "Do you shoot surf photos?",
+   "pt": "Você fotografa surf?"
+  },
+  "a20": {
+   "en": "Surf Dawn shows your album to whoever was in the water, with the photos that fall on their waves, and they ask you for them, on WhatsApp or Instagram: you set the price and the delivery. Only small samples with your watermark, from a Google Drive folder of yours.",
+   "pt": "O Surf Dawn mostra o seu álbum para quem estava na água, com as fotos que caem nas ondas de cada um, e eles pedem para você, pelo WhatsApp ou Instagram: o preço e o envio são com você. Só amostras pequenas com a sua marca, de uma pasta sua no Google Drive."
+  },
+  "q21": {
+   "en": "Which languages is it in?",
+   "pt": "Em que idiomas está?"
+  },
+  "a21": {
+   "en": "Spanish, English and Portuguese. Each app follows your phone's or your watch's language, and you can change it in its Settings.",
+   "pt": "Em espanhol, inglês e português. Cada app segue o idioma do seu celular ou do seu relógio, e você muda nos Ajustes dele."
   }
  },
  "fotografos": {
