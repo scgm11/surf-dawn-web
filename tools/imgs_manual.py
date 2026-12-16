@@ -35,17 +35,19 @@ SCREENS = os.path.join(REPO, "docs", "screens")
 # web name: the screen's file (without its extension)
 GARMIN = {"g-esfera": "esfera", "g-esfera-digital": "esfera_digital", "g-pronostico": "pronostico", "g-hoy": "hoy",
           "g-aviso": "aviso_dia", "g-inicio": "inicio", "g-sesion": "sesion_auto",
-          "g-ola": "ola", "g-takeoff": "takeoff", "g-avisos": "aviso_luz", "g-calificar": "calificar", "g-resumen": "resumen_auto",
+          "g-ola": "ola", "g-takeoff": "takeoff", "g-avisos": "aviso", "g-calificar": "calificar", "g-resumen": "resumen_auto",
           "g-historial": "historial", "g-pre": "rutina_pre", "g-apnea": "apnea_resultado",
           # a past session on the watch (its page, its waves, their map) and a goal met in the water
-          "g-hsesion": "historial_sesion", "g-holas": "historial_olas", "g-hmapa": "historial_mapa", "g-metas": "aviso_objetivo"}
+          "g-hsesion": "historial_sesion", "g-holas": "historial_olas", "g-hmapa": "historial_mapa", "g-metas": "objetivo_aviso",
+          # En el agua, the page after Olas (14/12/2026): the time in the water, its ring and the three times
+          "g-enagua": "en_el_agua"}
 # the data fields and the Anillos face, a little smaller on the page (radius 110), from the simulator too: the fields at a
 # spot with the activity's position given (a temporary build), Anillos with a day of activity typed in
 GARMIN_SMALL = {"g-marea": "marea", "g-olas": "olas_viento", "g-agua": "agua", "g-anillos": "anillos"}
 APPLE_WATCH = {"aw-pronostico": "pronostico", "aw-hoy": "hoy", "aw-sesion": "agua", "aw-post": "entrenar-post-lado",
                "aw-aviso": "aviso", "aw-inicio": "sesion", "aw-resumen": "resumen", "aw-ola": "ola", "aw-takeoff": "takeoff",
                "aw-avisos": "aviso-agua", "aw-calificar": "calificar", "aw-historial": "historial", "aw-esfera": "esfera",
-               "aw-hsesion": "historial-sesion", "aw-holas": "historial-olas"}
+               "aw-hsesion": "historial-sesion", "aw-holas": "historial-olas", "aw-enagua": "en-el-agua"}
 IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesion": "session", "iphone-records": "records",
           "iphone-outlook": "outlook", "iphone-pico": "spot", "iphone-entrenar": "train", "iphone-sesiones": "sessions", "iphone-pocomar": "spot-poco-mar",
           "iphone-anio": "anio-mes", "iphone-mispicos": "profile-spots",
@@ -69,8 +71,8 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-gemela": "gemela",
           # the coach with AI (-screenshots -demo -coach-ai phone: the phone's own model answers, with the coach's words):
           # a session's Coach page (-page session-coach), its conversation with the focus's question asked (-page
-          # coach-chat, then the first question touched), Entrenar with the focus (-page train) and Ajustes → Coach
-          "iphone-coach": "session-coach", "iphone-chat": "coach-chat", "iphone-foco": "train-foco", "iphone-ia": "coach-ajustes",
+          # coach-chat, then the first question touched), Tu foco (the manual's train-focus) and Ajustes → Coach
+          "iphone-coach": "session-coach", "iphone-chat": "coach-chat", "iphone-foco": "train-focus", "iphone-ia": "coach-ajustes",
           # Tu técnica on real surfers (Entrenar and coaches.html): six analyses of @vistaleste's album samples (25 and
           # 26/11/2026; the video, a burst of one ride at 4 frames a second) made on the Mac by the app's own
           # TechniqueEye.swift (the simulator has no body pose), put where the app keeps them (Application
@@ -88,7 +90,8 @@ ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-gemela": "gemela", 
                 # the coach, as the iPhone's (--es coach-ai phone: Gemini Nano answers, with the coach's words)
                 "androidf-coach": "session-coach", "androidf-chat": "coach-chat", "androidf-foco": "train-foco", "androidf-ia": "coach-ajustes"}
 WEAR = {"wear-hoy": "hoy", "wear-pronostico": "pronostico", "wear-sesion": "agua", "wear-inicio": "sesion", "wear-aviso": "aviso", "wear-ola": "ola", "wear-takeoff": "takeoff", "wear-avisos": "aviso-agua",
-        "wear-resumen": "resumen", "wear-calificar": "calificar", "wear-entrenar": "entrenar-pre", "wear-historial": "historial"}
+        "wear-resumen": "resumen", "wear-calificar": "calificar", "wear-entrenar": "entrenar-pre", "wear-historial": "historial",
+        "wear-enagua": "en-el-agua"}
 
 
 def folder(lang, platform):

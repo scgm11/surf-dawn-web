@@ -294,7 +294,7 @@ MOMENTS = [
   "screens": [
    {"id": "inicio", "name": T("Antes de entrar", "Before you go in", "Antes de entrar"),
     "devices": [("A", "web/aw-inicio-{l}.webp", AW, AWH, [(30, 27), (80, 27), (30, 62), (76, 62), (17, 15), (47, 82)]),
-                ("G", "web/g-inicio-{l}.webp", GW, GH, [(20, 42), (80, 42), (62, 22), (62, 76), None, None]),
+                ("G", "web/g-inicio-{l}.webp", GW, GH, [(20, 42), (80, 42), (62, 22), (62, 76), (26, 26), (56, 53)]),
                 ("W", "web/wear-inicio-{l}.webp", WR, WR, [(15, 40), (84, 38), (62, 15), (60, 58), (20, 23), (57, 48)])],
     "spots": [
      spot("GAW", ("Las olas", "De la ola común a las más grandes, y si entran de frente a tu playa."), ("The waves", "From the usual wave to the biggest ones, and whether they come straight into your beach."), ("As ondas", "Da onda comum às maiores, e se entram de frente na sua praia.")),
@@ -329,7 +329,7 @@ MOMENTS = [
     "spots": [
      spot("GAW", ("Cuántas olas llevas", "El reloj vibra con cada una y la suma."), ("How many waves so far", "The watch buzzes with each one and adds it."), ("Quantas ondas até agora", "O relógio vibra com cada uma e soma.")),
      spot("GAW", ("Para qué lado fuiste", "Izquierda o derecha, mirando a la playa."), ("Which way you went", "Left or right, facing the beach."), ("Para que lado você foi", "Esquerda ou direita, olhando para a praia.")),
-     spot("GAW", ("Surfeando, remando, esperando", "Cuánto de cada cosa. Los minutos, en la página siguiente."), ("Surfing, paddling, waiting", "How much of each. The minutes, on the next page."), ("Surfando, remando, esperando", "Quanto de cada coisa. Os minutos, na página seguinte.")),
+     spot("GAW", ("Surfeando, remando, esperando", "Cuánto de cada cosa. Los minutos, en la página En el agua."), ("Surfing, paddling, waiting", "How much of each. The minutes, on the In the water page."), ("Surfando, remando, esperando", "Quanto de cada coisa. Os minutos, na página Na água.")),
      spot("GAW", ("Hace cuánto la última, y cada cuánto viene una", "El reloj que vuelve atrás: desde que terminó tu última ola. Las flechas: cada cuánto agarraste una, en promedio."),
           ("Since the last one, and how often they come", "The clock going back: since your last wave ended. The arrows: how often you caught one, on average."),
           ("Há quanto a última, e a cada quanto vem uma", "O relógio que volta: desde que terminou a sua última onda. As setas: a cada quanto você pegou uma, em média.")),
@@ -337,6 +337,20 @@ MOMENTS = [
      spot("GAW", ("Tus pulsaciones", ""), ("Your heart rate", ""), ("O seu pulso", "")),
      spot("GA", ("La temperatura del agua", "La mide el reloj, en los que tienen termómetro (muchos Garmin y los Apple Watch Ultra)."), ("The water temperature", "The watch measures it, on those with a thermometer (many Garmins and the Apple Watch Ultra)."), ("A temperatura da água", "O relógio mede, nos que têm termômetro (muitos Garmin e os Apple Watch Ultra).")),
      spot("GAW", ("Cuánto remaste", "Y tus brazadas."), ("How far you paddled", "And your strokes."), ("Quanto você remou", "E as suas braçadas.")),
+    ]},
+   # En el agua, the page after Olas (14/12/2026): the three times that left the session's screen
+   {"id": "tiempos", "name": T("Tus tiempos", "Your times", "Os seus tempos"),
+    "devices": [("G", "web/g-enagua-{l}.webp", GW, GH, [(72, 33), (18, 42), (58, 50), (69, 65)]),
+               ("A", "web/aw-enagua-{l}.webp", AW, AWH, [(76, 26), (9, 34), (61, 52), (78, 73)]),
+                ("W", "web/wear-enagua-{l}.webp", WR, WR, [(75, 31), (8, 45), (62, 54), (73, 73)])],
+    "spots": [
+     spot("GAW", ("Cuánto llevas en el agua", "Desde que empezaste. En amarillo, si pausaste."), ("How long you've been in the water", "Since you started. In yellow if you paused."),
+          ("Há quanto tempo você está na água", "Desde que começou. Em amarelo, se você pausou.")),
+     spot("GAW", ("Cuánto de cada cosa", "Surfeando, remando y esperando, en el borde (en el Apple Watch, una barra). Encendido, lo que haces ahora."),
+          ("How much of each", "Surfing, paddling and waiting, around the edge (on the Apple Watch, a bar). Lit, what you're doing now."),
+          ("Quanto de cada coisa", "Surfando, remando e esperando, na borda (no Apple Watch, uma barra). Aceso, o que você faz agora.")),
+     spot("GAW", ("Los minutos de cada una", "Y su parte del total."), ("The minutes of each", "And its share of the whole."), ("Os minutos de cada uma", "E a sua parte do total.")),
+     spot("GAW", ("Lo que haces ahora", "Y desde hace cuánto."), ("What you're doing now", "And for how long."), ("O que você faz agora", "E há quanto tempo.")),
     ]},
    {"id": "ola", "name": T("Cuando agarras una ola", "When you catch a wave", "Quando você pega uma onda"),
     "devices": [("G", "web/g-ola-{l}.webp", GW, GH, [(74, 30), (62, 44), (26, 66), (74, 70)]),
@@ -694,7 +708,7 @@ MOMENTS = [
      spot("ID", ("Preguntas listas", "La de tu foco primero: un toque y pregunta."), ("Ready questions", "Your focus's first: one tap and it asks."), ("Perguntas prontas", "A do seu foco primeiro: um toque e pergunta.")),
     ]},
    {"id": "foco", "name": T("Qué practicar", "What to practice", "O que praticar"),
-    "devices": [("I", "web/iphone-foco-{l}.webp", IPW, IPH, [(60, 27), None, None, None, None]),
+    "devices": [("I", "web/iphone-foco-{l}.webp", IPW, IPH, [(75, 18), (87, 30), (86, 47), (72, 65.5), (62, 77)]),
                 ("D", "web/androidf-foco-{l}.webp", ADW, ADH, [(80, 12), (82, 30), (88, 38.5), (75, 55.5), (62, 66)])],
     "spots": [
      spot("ID", ("Tu foco", "Lo que trabajas, y desde cuándo."), ("Your focus", "What you're working on, and since when."), ("O seu foco", "O que você trabalha, e desde quando.")),
