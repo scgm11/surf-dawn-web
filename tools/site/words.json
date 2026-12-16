@@ -8,10 +8,6 @@
    "en": "Photos",
    "pt": "Fotos"
   },
-  "foNew": {
-   "en": "New",
-   "pt": "Novo"
-  },
   "foH": {
    "en": "Your wave, in a photo.",
    "pt": "Sua onda, em foto."
@@ -1419,6 +1415,122 @@
   "a21": {
    "en": "Spanish, English and Portuguese. Each app follows your phone's or your watch's language, and you can change it in its Settings.",
    "pt": "Em espanhol, inglês e português. Cada app segue o idioma do seu celular ou do seu relógio, e você muda nos Ajustes dele."
+  },
+  "gApp": {
+   "en": "The app",
+   "pt": "O app"
+  },
+  "gDev": {
+   "en": "Watches and phones",
+   "pt": "Relógios e celulares"
+  },
+  "gJoin": {
+   "en": "Join in",
+   "pt": "Participe"
+  },
+  "gHelp": {
+   "en": "Help",
+   "pt": "Ajuda"
+  },
+  "lApple": {
+   "en": "iPhone and Apple Watch",
+   "pt": "iPhone e Apple Watch"
+  },
+  "lAndroid": {
+   "en": "Android and Wear OS",
+   "pt": "Android e Wear OS"
+  },
+  "lCoach": {
+   "en": "Coaches",
+   "pt": "Coaches"
+  },
+  "lSchool": {
+   "en": "Schools",
+   "pt": "Escolas"
+  },
+  "dDay": {
+   "en": "A surf day, from the night before to back home",
+   "pt": "Um dia de surf, da noite anterior até a volta para casa"
+  },
+  "dFotos": {
+   "en": "The photos taken of you, on your waves",
+   "pt": "As fotos que tiraram de você, nas suas ondas"
+  },
+  "dTrain": {
+   "en": "Routines, apnea, the coach and Your technique",
+   "pt": "Rotinas, apneia, o coach e Sua técnica"
+  },
+  "dSpots": {
+   "en": "What each spot is like and when it works",
+   "pt": "Como é cada pico e quando funciona"
+  },
+  "dApple": {
+   "en": "One app, with the Apple Watch inside",
+   "pt": "Um só app, com o Apple Watch dentro"
+  },
+  "dAndroid": {
+   "en": "The phone and the Wear OS watch, on Google Play",
+   "pt": "O celular e o relógio Wear OS, no Google Play"
+  },
+  "dPhot": {
+   "en": "Your photos, next to every surfer's wave",
+   "pt": "Suas fotos, ao lado da onda de cada surfista"
+  },
+  "dCoach": {
+   "en": "Your students' video, frame by frame",
+   "pt": "O vídeo dos seus alunos, quadro a quadro"
+  },
+  "dSchool": {
+   "en": "Your students' classes, on their phone",
+   "pt": "As aulas dos seus alunos, no celular deles"
+  },
+  "dFaq": {
+   "en": "What you're wondering",
+   "pt": "O que você está se perguntando"
+  },
+  "dMan": {
+   "en": "How to use it, as a PDF",
+   "pt": "Como se usa, em PDF"
+  },
+  "dContact": {
+   "en": "By email or on Instagram",
+   "pt": "Por e-mail ou pelo Instagram"
+  },
+  "dSup": {
+   "en": "If something isn't working",
+   "pt": "Se algo não funciona"
+  },
+  "dInst": {
+   "en": "Connect IQ, App Store and Google Play",
+   "pt": "Connect IQ, App Store e Google Play"
+  },
+  "crumbs": {
+   "en": "You are here",
+   "pt": "Você está em"
+  },
+  "nextH": {
+   "en": "Keep going",
+   "pt": "Continue"
+  },
+  "paH": {
+   "en": "Five parts, one app.",
+   "pt": "Cinco partes, um app."
+  },
+  "paLead": {
+   "en": "The same names you'll see on your watch and your phone.",
+   "pt": "Os mesmos nomes que você vai ver no seu relógio e no seu celular."
+  },
+  "paFcst": {
+   "en": "Your spot's best hours, and in the morning where to go",
+   "pt": "As melhores horas do seu pico e, de manhã, aonde ir"
+  },
+  "paSess": {
+   "en": "Counts your waves in the water; then each one on the map",
+   "pt": "Conta suas ondas na água; depois, cada uma no mapa"
+  },
+  "forClP": {
+   "en": "For coaches and schools: your students' video, frame by frame",
+   "pt": "Para coaches e escolas: o vídeo dos seus alunos, quadro a quadro"
   }
  },
  "fotografos": {

@@ -60,11 +60,44 @@ TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple
           "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "coaches": "coaches.html", "escuelas": "escuelas.html", "preguntas": "preguntas.html",
           "instalar": "instalar.html", "contacto": "contacto.html", "picos": "picos/"}
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
-# the bar: (page, word, Spanish); the menu on a phone adds Inicio, Fotógrafos (under Fotos) and Instalar
-NAV = [("como", "lDay", "Cómo funciona"), ("garmin", None, "Garmin"), ("apple", None, "Apple"), ("android", None, "Android"),
-       ("fotos", "lFotos", "Fotos"), ("entrenar", "lTrain", "Entrenar"), ("picos", "lSpots", "Picos"),
-       ("preguntas", "lFaq", "Preguntas"), ("contacto", "lContact", "Contacto")]
-FOOT = NAV[:5] + [("fotografos", "lPhot", "Fotógrafos")] + NAV[5:8] + [("instalar", "lInst", "Instalar")] + NAV[8:]
+MANUAL = "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"
+# The bar in four groups (the A of the layout's mockups, chosen 15/12/2026 after «no me convence el layout de la web para
+# encontrar algunas cosas y volver atrás»; Picos only inside La app, «no repitas picos que ya está en app»): on a wide
+# screen each group opens its pages, each with a line of what is there; on a phone the menu has the same four, without
+# the lines (one markup for both); the footer, the same map. Each page: (page, name word, Spanish name, line word,
+# Spanish line, icon in web/nav.svg). manual and soporte are not pages of the site (the PDF, support.html).
+GROUPS = [
+    ("gApp", "La app", [
+        ("como", "lDay", "Cómo funciona", "dDay", "Un día de surf, de la noche antes a tu casa", "dia"),
+        ("fotos", "lFotos", "Fotos", "dFotos", "Las fotos que te sacaron, en tus olas", "foto"),
+        ("entrenar", "lTrain", "Entrenar", "dTrain", "Rutinas, apnea, el coach y Tu técnica", "entrenar"),
+        ("picos", "lSpots", "Picos", "dSpots", "Cómo es cada pico y cuándo da", "pin")]),
+    ("gDev", "Relojes y teléfonos", [
+        ("garmin", None, "Garmin", "nodeG", "Siete apps: la esfera, Pronóstico, Sesión y los campos de datos", "G"),
+        ("apple", "lApple", "iPhone y Apple Watch", "dApple", "Una sola app, con el Apple Watch adentro", "A"),
+        ("android", "lAndroid", "Android y Wear OS", "dAndroid", "El teléfono y el reloj Wear OS, en Google Play", "D")]),
+    ("gJoin", "Súmate", [
+        ("fotografos", "lPhot", "Fotógrafos", "dPhot", "Tus fotos, al lado de la ola de cada surfista", "lente"),
+        ("coaches", "lCoach", "Coaches", "dCoach", "El video de tus alumnos, cuadro por cuadro", "video"),
+        ("escuelas", "lSchool", "Escuelas", "dSchool", "Las clases de tus alumnos, en su teléfono", "escuela")]),
+    ("gHelp", "Ayuda", [
+        ("preguntas", "lFaq", "Preguntas", "dFaq", "Lo que te estás preguntando", "pregunta"),
+        ("manual", "lMan", "Manual", "dMan", "Cómo se usa, en PDF", "libro"),
+        ("contacto", "lContact", "Contacto", "dContact", "Por mail o por Instagram", "mensaje"),
+        ("soporte", "sup", "Soporte", "dSup", "Si algo no anda", "boya")]),
+]
+ITEM = {p[0]: p for _, _, pages in GROUPS for p in pages}
+ITEM["instalar"] = ("instalar", "lInst", "Instalar", "dInst", "Connect IQ, App Store y Google Play", "instalar")
+ITEM["index"] = ("index", "lHome", "Inicio", None, "", "")
+# one step back (the crumbs on top of each page: Inicio › … › the page); any other page hangs from Inicio
+UP = {"fotografos": "fotos", "coaches": "entrenar", "escuelas": "coaches"}
+# «Sigue con» at the end of a page, so none ends without a way on (the moments have before and after; the spots, theirs)
+NEXT = {"garmin": ["como", "apple", "android"], "apple": ["como", "garmin", "fotos"], "android": ["como", "garmin", "fotos"],
+        "fotos": ["entrenar", "fotografos", "instalar"], "fotografos": ["fotos", "preguntas", "contacto"],
+        "entrenar": ["coaches", "fotos", "instalar"], "coaches": ["escuelas", "entrenar", "preguntas"],
+        "escuelas": ["coaches", "preguntas", "contacto"], "preguntas": ["como", "instalar", "contacto"],
+        "instalar": ["como", "preguntas", "contacto"], "contacto": ["preguntas", "como", "instalar"],
+        "como": ["garmin", "apple", "android"]}
 
 
 def esc(s):
@@ -192,27 +225,112 @@ def stamped(lay):
     return MEDIA.sub(lambda m: m.group(1) + m.group(2) + "?v=" + stamp(m.group(2)), lay)
 
 
-def nav_links(cur, here):
-    o = []
-    for page, word, es in NAV:
-        o.append('<a href="@%s"%s%s>%s</a>' % (page, ' data-t="%s"' % word if word else "", ' aria-current="page"' if page == here else "", esc(es)))
-    return "".join(o)
+# ---- the bar, the menu, the footer, the crumbs and «Sigue con» ----
+
+# web/nav.svg: the icons of the menu, «Sigue con» and the home page's parts, in one file the browser keeps, so the
+# spots' 8.580 pages don't each carry them; the moments' and the devices' icons from tools/como_funciona.py, and these
+NAV_ICONS = {
+    "lente": "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M12 3l3.5 6M21 12h-6.9M16.5 19.8L13 13.7M7.5 19.8l3.5-6.1M3 12h6.9M7.5 4.2L11 10.3",
+    "video": "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM10 9.5v5l4.5-2.5z",
+    "escuela": "M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5M21 9v5",
+    "pregunta": "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01",
+    "boya": "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6",
+    "instalar": "M12 4v11M7 10l5 5 5-5M5 20h14",
+}
 
 
-def menu_links(here):
-    o = ['<a href="@index"%s data-t="lHome">Inicio</a>' % (' aria-current="page"' if here == "home" else "")]
-    for page, word, es in NAV:
-        o.append('<a href="@%s"%s%s>%s</a>' % (page, ' data-t="%s"' % word if word else "", ' aria-current="page"' if page == here else "", esc(es)))
-        if page == "fotos":
-            o.append('<a class="sub" href="@fotografos" data-t="lPhot">Fotógrafos</a>')
-    o.append('<a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf" data-t="lMan">Manual</a>')
+def nav_svg():
+    """web/nav.svg, written before any page (their ?v= is its hash)"""
+    mom = {m["id"]: ICONS.get(m["icon"], m["icon"]) for m in MOMENTS}
+    paths = dict(NAV_ICONS, dia=mom["playa"], entrenar=mom["entrenar"], olas=mom["agua"],
+                 **{k: ICONS[k] for k in ("foto", "pin", "libro", "mensaje", "barras")})
+    o = ['<svg xmlns="http://www.w3.org/2000/svg">\n<!-- Written by tools/site_gen.py (nav_svg): the menu\'s icons. -->']
+    for k in sorted(paths):
+        o.append('<symbol id="%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+                 'stroke-linejoin="round"><path d="%s"/></symbol>' % (k, paths[k]))
+    for c in "GAD":
+        o.append('<symbol id="%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+                 'stroke-linejoin="round">%s</symbol>' % (c, GLYPH[c]))
+    s = "\n".join(o) + "\n</svg>\n"
+    f = os.path.join(ROOT, "web", "nav.svg")
+    if not os.path.exists(f) or open(f, encoding="utf-8").read() != s:
+        open(f, "w", encoding="utf-8").write(s)
+
+
+def icon(name, root):
+    return '<svg class="mi" aria-hidden="true"><use href="%sweb/nav.svg#%s"/></svg>' % (root, name)
+
+
+def href(page):
+    if page == "manual":
+        return 'class="pdf-link" href="%s"' % MANUAL
+    if page == "soporte":
+        return 'href="support.html#es"'
+    return 'href="@%s"' % page
+
+
+def name_tag(tag, page):
+    """a page's name, in its word"""
+    _, word, es, *_ = ITEM[page]
+    return '<%s%s>%s</%s>' % (tag, ' data-t="%s"' % word if word else "", esc(es), tag)
+
+
+def nav_links(here, root):
+    """the four groups: in the bar from a wide screen on, in the menu on a phone (web/site.css), the page you are on
+    and its group marked"""
+    o = ['<a class="home" href="@index"%s data-t="lHome">Inicio</a>' % (' aria-current="page"' if here == "home" else "")]
+    for gword, ges, pages in GROUPS:
+        cur = any(p[0] == here for p in pages)
+        o.append('<div class="grp %s%s"><button type="button" class="gbt" aria-expanded="false"><span data-t="%s">%s</span></button><div class="dd">'
+                 % (gword.lower(), " cur" if cur else "", gword, esc(ges)))
+        for page, word, es, dword, des, ic in pages:
+            o.append('<a %s%s>%s<span>%s<small data-t="%s">%s</small></span></a>'
+                     % (href(page), ' aria-current="page"' if page == here else "", icon(ic, root), name_tag("b", page), dword, esc(des)))
+        o.append('</div></div>')
     o.append('<a class="cta" href="@instalar" data-t="install">Instalar gratis</a>')
     return "".join(o)
 
 
 def foot_links(here):
-    return " ".join('<a href="@%s"%s%s>%s</a>' % (p, ' data-t="%s"' % w if w else "", ' aria-current="page"' if p == here else "", esc(es))
-                    for p, w, es in FOOT)
+    """the footer: the same map, in columns (and Instalar, which the bar has as its button)"""
+    o = []
+    for gword, ges, pages in GROUPS:
+        names = [p[0] for p in pages] + (["instalar"] if gword == "gDev" else [])
+        o.append('<div><span class="fh" data-t="%s">%s</span>%s</div>' % (gword, esc(ges), "".join(
+            '<a %s%s>%s</a>' % (href(p), ' aria-current="page"' if p == here else "", name_tag("span", p)) for p in names)))
+    return "".join(o)
+
+
+def crumbs(page, last=None):
+    """Inicio › … › the page, on top of each page (as the spots' pages, tools/picos.py): the steps up from UP, and
+    last for a page under page (a moment's name, already in its language)"""
+    steps, p = [], page
+    while p != "index":
+        steps.insert(0, p)
+        p = UP.get(p, "index")
+    if last:
+        steps.append(None)
+    o = ['<nav class="crumbs" aria-label="Estás en" data-t-label="crumbs"><a href="@index" data-t="lHome">Inicio</a>']
+    for i, p in enumerate(steps):
+        o.append('<span class="sep" aria-hidden="true">›</span>')
+        if i == len(steps) - 1:
+            o.append('<span aria-current="page">%s</span>' % esc(last) if last else name_tag("span", p).replace("<span", '<span aria-current="page"', 1))
+        else:
+            _, word, es, *_ = ITEM[p]
+            o.append('<a href="@%s"%s>%s</a>' % (p, ' data-t="%s"' % word if word else "", esc(es)))
+    o.append('</nav>')
+    return "".join(o)
+
+
+def next_cards(page, root=""):
+    """«Sigue con»: two or three pages near this one, each with its line"""
+    o = ['<section class="sigue" aria-labelledby="sigue-h"><h2 id="sigue-h" data-t="nextH">Sigue con</h2><div class="row">']
+    for p in NEXT[page]:
+        _, word, es, dword, des, ic = ITEM[p]
+        o.append('<a %s>%s<span>%s<small data-t="%s">%s</small></span><span class="go" aria-hidden="true">→</span></a>'
+                 % (href(p), icon(ic, root), name_tag("b", p), dword, esc(des)))
+    o.append('</div></section>')
+    return "".join(o)
 
 
 def url_of(path, l):
@@ -355,7 +473,7 @@ def write(path, meta, body, extra_words=None, css="", js="", head=""):
             ogimage=meta.get("og", "web/foto-arriba.jpg"),
             root=root, v=V, head=head + meta.get("head", "") + structured(meta, path, l), css=css + (("<style>\n" + meta["css"] + "</style>") if meta.get("css") else ""),
             bodyclass=meta.get("body", "page"), sprite=sprite() if "#gl-" in part else "",
-            links=nav_links(path, here), menu=menu_links(here), flinks=foot_links(here),
+            links=nav_links(here, root), flinks=foot_links(here),
             home="@index", install="@instalar", installcur=' aria-current="page"' if here == "instalar" else "",
             body=part, dialog=DIALOG if "data-video=" in part else "", js=js, page="$page", **lang_head(path, l))
         lay = lay.replace('href="support.html', 'href="%ssupport.html' % root).replace('href="privacy.html', 'href="%sprivacy.html' % root)
@@ -508,8 +626,8 @@ def fab(l, idx):
 def moment(l, idx, m, path, root):
     t = TX[l]
     o = [strip(l, m["id"], path), '<main class="wrap"><section class="mom" data-m="%s" aria-labelledby="%s-h">' % (m["id"], l)]
-    o.append('<div class="mhead"><span class="n">%s · %s</span><h1 id="%s-h">%s</h1><p>%s</p></div>'
-             % (esc(t["step"] % (idx + 1, len(MOMENTS))), esc(m["when"][l]), l, esc(m["h2"][l]), esc(m["lead"][l])))
+    o.append('<div class="mhead">%s<span class="n">%s · %s</span><h1 id="%s-h">%s</h1><p>%s</p></div>'
+             % (crumbs("como", m["when"][l]), esc(t["step"] % (idx + 1, len(MOMENTS))), esc(m["when"][l]), l, esc(m["h2"][l]), esc(m["lead"][l])))
     if len(m["screens"]) > 1:
         o.append('<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (attr(t["screens"]), "".join(
             '<button type="button" role="tab" data-s="%s"><i>%d</i>%s</button>' % (s["id"], i + 1, esc(s["name"][l]))
@@ -614,13 +732,13 @@ def moments_pages():
     o = {}
     for l in LANGS:
         t = TX[l]
-        o[l] = ('<div data-l="%s"><main class="wrap"><section class="intro"><span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>%s'
+        o[l] = ('<div data-l="%s"><main class="wrap"><section class="intro">%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>%s'
                  '<div class="actions" style="margin-top:22px"><a class="btn" href="@m/%s">%s</a></div></section></main></div>'
-                 % (l, esc(t["eye"]), t["h1"], esc(t["lead"]),
+                 % (l, crumbs("como"), esc(t["eye"]), t["h1"], esc(t["lead"]),
                     # no «Muy pronto» here (10/12/2026, «no parece ir»): nothing on this page carries it, and on a
                     # moment's page it is on the picture itself
                     day_line(l, "../"), MOMENTS[0]["id"], esc(t["start"])))
-    body = {l: links(o[l] + '\n<main class="wrap">\n' + sem + "\n</main>", path) for l in LANGS}
+    body = {l: links(o[l] + '\n<main class="wrap">\n' + sem + "\n" + next_cards("como", "../") + "\n</main>", path) for l in LANGS}
     meta = {"nav": "como", "og": "web/foto-azul.jpg", "title": {l: TX[l]["title"] for l in LANGS}, "desc": {l: TX[l]["desc"] for l in LANGS}}
     n += write(path, meta, body, css='<link rel="stylesheet" href="../web/pasos.css?v=%s">' % V)
     return n
@@ -648,10 +766,12 @@ HOME_MOVED = {"dia": "como-funciona/", "funciones": "como-funciona/", "semaforo"
 
 def main():
     n = 0
+    nav_svg()
     mw = moment_words()
     for name in PAGES:
         meta, body = read_page(name)
         path = "index.html" if name == "index" else name + ".html"
+        body = body.replace("<!--CRUMBS-->", crumbs(name)).replace("<!--NEXT-->", next_cards(name) if name in NEXT else "")
         head = ""
         if name == "index":
             body = body.replace("<!--MOMENTS-->", open(os.path.join(SITE, "pages", "_dia.html"), encoding="utf-8").read().replace("<!--LIST-->", home_strip()))

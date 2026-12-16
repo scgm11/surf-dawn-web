@@ -44,13 +44,40 @@
   const drawNums = () => nums.forEach(e => { e.textContent = Math.round(e.dataset.n * counted).toLocaleString(L === "en" ? "en-US" : "de-DE"); });
   drawNums();
 
-  // the menu on a phone: it closes on a pick, outside it or with Escape
-  const menu = D.querySelector("details.menu");
-  if (menu) {
-    menu.addEventListener("click", e => { if (e.target.closest(".panel a")) menu.open = false; });
-    D.addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-    D.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+  // the four groups: on a wide screen each opens under its name (the pointer over it, a click, or Enter), one at a
+  // time, and Escape, leaving it or a click outside closes it; on a phone the round button opens the menu with the four, which
+  // closes on a pick, outside it or with Escape
+  const bar = D.getElementById("bar");
+  const menuBtn = bar && bar.querySelector("button.menu");
+  const groups = bar ? [...bar.querySelectorAll(".grp")] : [];
+  const shut = (g, keep) => { g.classList.remove("open"); g.querySelector(".gbt").setAttribute("aria-expanded", "false"); if (keep) g.classList.add("shut"); };
+  // on a phone the groups are the menu's headings, all open with it
+  const setMenu = on => { bar.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on); groups.forEach(g => g.querySelector(".gbt").setAttribute("aria-expanded", on)); };
+  groups.forEach(g => {
+    const b = g.querySelector(".gbt");
+    b.addEventListener("click", () => {
+      const on = !g.classList.contains("open");
+      groups.forEach(o => o !== g && shut(o));
+      g.classList.toggle("open", on); g.classList.remove("shut");
+      b.setAttribute("aria-expanded", on);
+      if (!on) g.classList.add("shut");
+    });
+    g.addEventListener("mouseleave", () => { g.classList.remove("shut"); shut(g); });
+    g.addEventListener("focusout", e => { if (!g.contains(e.relatedTarget)) { g.classList.remove("shut"); shut(g); } });
+  });
+  if (menuBtn) {
+    menuBtn.addEventListener("click", () => setMenu(!bar.classList.contains("open")));
+    bar.querySelector(".nav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
   }
+  D.addEventListener("click", e => {
+    if (bar && !bar.contains(e.target)) { groups.forEach(g => shut(g)); if (menuBtn) setMenu(false); }
+  });
+  D.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || !bar) return;
+    const g = groups.find(o => o.classList.contains("open") || o.matches(":hover") || o.contains(D.activeElement));
+    if (g && matchMedia("(min-width: 1000px)").matches) { shut(g, true); g.querySelector(".gbt").focus(); }
+    else if (bar.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+  });
 
   // Entrenar on a phone: each exercise a row that opens in its place (from 900 px wide the three are open, side by side)
   D.querySelectorAll(".dhead button").forEach(b => b.addEventListener("click", () => {
@@ -60,7 +87,6 @@
   }));
 
   // over a page's top photo (the home page, Fotógrafos) the bar is see-through and turns solid once it scrolls
-  const bar = D.getElementById("bar");
   if (!D.body.classList.contains("page")) {
     const solid = () => bar.classList.toggle("solid", window.scrollY > 40);
     addEventListener("scroll", solid, { passive: true }); solid();

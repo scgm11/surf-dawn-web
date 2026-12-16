@@ -352,8 +352,11 @@ def app_box(name, l):
             % (esc(t["appH"].format(name=name) if name else t["today"]), esc(t["appP"]), esc(t["install"]), esc(t["what"])))
 
 
-def crumbs(items):
-    return '<div class="crumbs">%s</div>' % " › ".join('<a href="%s">%s</a>' % (h, esc(n)) for n, h in items)
+def crumbs(items, cur):
+    """Inicio › the steps up › the page, as on every page of the site (site_gen.crumbs; its words: lHome, crumbs)"""
+    sep = '<span class="sep" aria-hidden="true">›</span>'
+    return ('<nav class="crumbs" aria-label="Estás en" data-t-label="crumbs"><a href="@index" data-t="lHome">Inicio</a>%s%s'
+            '<span aria-current="page">%s</span></nav>' % (sep, "".join('<a href="%s">%s</a>%s' % (h, esc(n), sep) for n, h in items), esc(cur)))
 
 
 # ---- the way in: the world ----
@@ -505,14 +508,14 @@ def build(write, links, rel, stamp):
             parts.append('<section class="cont" id="c-%s"><span class="eyebrow">%s · %s</span><h2>%s</h2><div class="countries">%s</div></section>'
                          % (code.lower(), esc(plural(t["nSpots"], sum(len(z["s"]) for z in zs), l)), esc(plural(t["nCountries"], len(by), l)),
                             esc(cn[li]), cards))
-        body[l] = links('<header class="hero ola"><div class="wrap"><div><span class="eyebrow">%s</span><h1>%s</h1>'
+        body[l] = links('<header class="hero ola"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1>'
                         '<p class="lead">%s</p>%s</div></div></header>'
                         '<main class="wrap"><section id="mapa"><span class="eyebrow">%s</span><h2>%s</h2><div class="box mapbox">'
                         '<div class="mapscroll"><div class="mapa"><img src="%sweb/mundo.svg" alt="" width="360" height="140">%s%s</div></div>'
                         '<p class="note"><span class="swipe">%s </span>%s <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p></div></section>'
                         '%s<div class="photoband" style="background-image:url(\'%sweb/foto-espera.jpg\')">'
                         '<p>%s</p>%s</div>%s</main>'
-                        % (esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), pin(t),
+                        % (crumbs([], t["spots"]), esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), pin(t),
                            esc(t["mapE"]), esc(t["mapH"]), root, world(d, l, path, WIDE), world(d, l, path, NARROW), esc(t["swipe"]), esc(t["mapN"]),
                            "".join(parts), root, t["band"], pin(t), app_box(None, l)), path)
     meta = {"nav": "picos", "body": "fot", "og": "web/foto-ola.jpg",
@@ -532,7 +535,7 @@ def build(write, links, rel, stamp):
                            for s, p in sorted(zip(z["s"], z["pages"]), key=lambda x: pretty(x[0][0])))
             body[l] = links('<header class="hero"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p></div></div></header>'
                             '<main class="wrap"><div class="list">%s</div>%s</main>'
-                            % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower())]), esc(t["zEye"].format(country=z["country"][l])),
+                            % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower())], z["name"][l]), esc(t["zEye"].format(country=z["country"][l])),
                                esc(z["name"][l]), esc(t["zLead"].format(n=num(len(z["s"]), l))), rows, app_box(z["name"][l], l)), path)
         meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
                 "title": {l: T[l]["zTitle"].format(zone=z["name"][l], country=z["country"][l]) for l in LANGS},
@@ -561,7 +564,7 @@ def build(write, links, rel, stamp):
                                     esc(t["nearN"].format(n=num(len(z["s"]), l), zone=z["name"][l])), esc(t["all"])))
                 body[l] = links('<header class="hero"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
                                 '<div class="actions"><a class="btn" href="@instalar">%s</a></div></div></div></header><main class="wrap">%s%s</main>'
-                                % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower()), (z["name"][l], "./")]),
+                                % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower()), (z["name"][l], "./")], name),
                                    esc(t["eye"].format(zone=z["name"][l], country=z["country"][l])), esc(name), esc(t["lead"]),
                                    esc(t["today"]), "".join(parts), app_box(name, l)), path)
             meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",

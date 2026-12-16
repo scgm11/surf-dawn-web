@@ -101,7 +101,7 @@
   addEventListener("scroll", () => {
     const y = scrollY;
     if (bar && phone.matches) {
-      if (y > lastY + 4 && y > 90) bar.classList.add("hid");
+      if (y > lastY + 4 && y > 90 && !bar.classList.contains("open")) bar.classList.add("hid");  // never with the menu open
       else if (y < lastY - 4 || y < 30) bar.classList.remove("hid");
     }
     lastY = y;
