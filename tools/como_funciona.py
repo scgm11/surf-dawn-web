@@ -269,6 +269,8 @@ MOMENTS = [
    card("nube", "GAW", ("Aunque no haya conexión", "A la noche baja el de mañana: avisa igual, con el de anoche."), ("Even with no connection", "At night it downloads tomorrow's: it alerts anyway, with last night's."), ("Mesmo sem conexão", "À noite baixa o de amanhã: avisa igual, com o de ontem à noite.")),
    card("silencio", "GAW", ("Si el día no da, no vibra", "Igual ves el mejor que hay, en rojo."), ("If the day is off, no buzz", "You still see the best there is, in red."), ("Se o dia não dá, não vibra", "Você vê o melhor que tem, em vermelho.")),
    card("capas", "GAW", ("A la vista todo el día", "En la lista de Garmin, el Smart Stack del Apple Watch o un Tile de Wear OS."), ("In view all day", "In Garmin's glances, the Apple Watch's Smart Stack or a Wear OS Tile."), ("À vista o dia todo", "Na lista do Garmin, no Smart Stack do Apple Watch ou num Tile do Wear OS.")),
+   card("widget", "ID", ("El widget de Pronóstico", "El mejor lugar cerca, o el que elijas, con su ventana de hoy, en tu pantalla de inicio. En el iPhone, también en CarPlay."), ("The Forecast widget", "The best spot nearby, or the one you pick, with today's window, on your home screen. On the iPhone, in CarPlay too."), ("O widget da Previsão", "O melhor lugar por perto, ou o que você escolher, com a janela de hoje, na sua tela inicial. No iPhone, também no CarPlay."), soon=True),
+   card("auto", "D", ("Android Auto", "En la pantalla del auto, los mejores lugares de hoy sobre el mapa, cada uno con su día."), ("Android Auto", "On your car's screen, today's best spots on the map, each with its day."), ("Android Auto", "Na tela do carro, os melhores lugares de hoje no mapa, cada um com o seu dia."), soon=True),
    card("info", "GAW", ("Si no llegó", "Ajustes dice cuándo probó y qué pasó."), ("If it didn't arrive", "Settings says when it tried and what happened."), ("Se não chegou", "Os ajustes dizem quando tentou e o que aconteceu.")),
    card("alarma", "ID", ("Mañana toca", "El teléfono te recuerda los ejercicios 20 minutos antes de la mejor hora."), ("Tomorrow", "The phone reminds you of the exercises 20 minutes before the best hour."), ("Amanhã", "O celular lembra dos exercícios 20 minutos antes da melhor hora.")),
    card("casa", "G", ("La hora de casa", "De viaje, una aguja más con la hora de tu casa."), ("Home time", "When you travel, an extra hand with the time at home."), ("A hora de casa", "Em viagem, um ponteiro a mais com a hora da sua casa.")),
@@ -872,5 +874,7 @@ ICONS = {  # the cards' icons, Tabler-like strokes
     "paleta": "M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3.5 3H15a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 21zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01",
     "radar": "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8M12 12l6-6",
     "libro": "M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13",
+    "widget": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    "auto": "M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 17H3v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2M15 17H9M3 11h15M12 11V6",
     "regalo": "M4 8h16v4H4zM5 12v9h14v-9M12 8v13M12 8C10 4 7 4 7 6s3 2 5 2c2 0 5 0 5-2s-3-2-5 2",
 }
