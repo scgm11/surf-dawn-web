@@ -7,6 +7,7 @@ pages change only when tools/site/picos.json does (tools/picos_data.py, out of t
     picos/index.html                 every zone, by continent and country
     picos/<zone>/index.html          a zone's spots (picos/uy-mal/)
     picos/<zone>/<spot>.html         a spot (picos/uy-mal/el-emir.html)
+    camaras.html                     the spots with a live cam, each to its owner's page (cams())
 
 and the same in en/ and pt/. Written by tools/site_gen.py (build()), with its layout and its sitemap.
 
@@ -68,6 +69,12 @@ T = {
             "sursuroeste", "suroeste", "oestesuroeste", "oeste", "oestenoroeste", "noroeste", "nornoroeste"],
   "from8": ["del norte", "del noreste", "del este", "del sureste", "del sur", "del suroeste", "del oeste", "del noroeste"],
   "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  "cams": "Cámaras", "cEye": "Cámaras en vivo", "cH": "El mar ahora, en {n} picos.",
+  "cTitle": "Cámaras de surf en vivo: {n} picos en {c} países · Surf Dawn",
+  "cDesc": "Las cámaras en vivo de {n} picos de surf, por país. Cada una se abre en la página de su dueño.",
+  "cLead": "Las cámaras de sus dueños, por país. Cada una se abre en su página, en otra pestaña. En la app del teléfono están en la página de cada pico.",
+  "cNote": "Las cámaras son de sus dueños: Surf Dawn solo te lleva a su página. ¿Una no anda o conoces otra?", "cWrite": "Escríbenos",
+  "nCams": ("{n} cámara", "{n} cámaras"), "open": "{name}, en otra pestaña",
   "m1": "EFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas y guantes", "to": "{a} a {b}", "allYear": "todo el año",
  },
  "en": {
@@ -112,6 +119,12 @@ T = {
   "from8": ["from the north", "from the northeast", "from the east", "from the southeast", "from the south", "from the southwest",
             "from the west", "from the northwest"],
   "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  "cams": "Cameras", "cEye": "Live cams", "cH": "The sea right now, at {n} spots.",
+  "cTitle": "Live surf cams: {n} spots in {c} countries · Surf Dawn",
+  "cDesc": "Live cams at {n} surf spots, by country. Each one opens on its owner's page.",
+  "cLead": "Cams by their owners, by country. Each one opens on its own page, in a new tab. In the phone app they're on each spot's page.",
+  "cNote": "The cams belong to their owners: Surf Dawn only takes you to their page. One doesn't work, or you know another?", "cWrite": "Write to us",
+  "nCams": ("{n} cam", "{n} cams"), "open": "{name}, in a new tab",
   "m1": "JFMAMJJASOND", "lycra": "rash guard", "boots": "boots", "bootsGloves": "boots and gloves", "to": "{a} to {b}", "allYear": "all year",
  },
  "pt": {
@@ -155,6 +168,12 @@ T = {
             "su-sudoeste", "sudoeste", "oés-sudoeste", "oeste", "oés-noroeste", "noroeste", "nor-noroeste"],
   "from8": ["do norte", "do nordeste", "do leste", "do sudeste", "do sul", "do sudoeste", "do oeste", "do noroeste"],
   "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+  "cams": "Câmeras", "cEye": "Câmeras ao vivo", "cH": "O mar agora, em {n} picos.",
+  "cTitle": "Câmeras de surf ao vivo: {n} picos em {c} países · Surf Dawn",
+  "cDesc": "As câmeras ao vivo de {n} picos de surf, por país. Cada uma abre na página do seu dono.",
+  "cLead": "As câmeras dos seus donos, por país. Cada uma abre na própria página, em outra aba. No app do celular, elas estão na página de cada pico.",
+  "cNote": "As câmeras são dos seus donos: o Surf Dawn só leva você até a página delas. Uma não funciona ou você conhece outra?", "cWrite": "Escreva para nós",
+  "nCams": ("{n} câmera", "{n} câmeras"), "open": "{name}, em outra aba",
   "m1": "JFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas e luvas", "to": "{a} a {b}", "allYear": "o ano todo",
  },
 }
@@ -479,6 +498,55 @@ def load():
     return d
 
 
+OUT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '
+       'aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>')
+
+
+def cams(d, write, links, rel, css, paths):
+    """camaras.html, next to Picos in the bar: every spot with a live cam (the data repo's camaras/camaras.json, the
+    phones' Cámara en vivo), by continent and country, its name to its page and each cam to its owner's page in a new
+    tab (the phones play YouTube's inside the app; the site only leads to them). The size written."""
+    path = "camaras.html"
+    by = {}
+    for spot, owner, url in d.get("cams", []):
+        by.setdefault(spot, []).append((owner, url))
+    rows = [(z, s[0], "picos/%s/%s.html" % (z["id"].lower(), p), by[z["id"] + "/" + s[0]])
+            for z in d["regions"].values() for s, p in zip(z["s"], z["pages"]) if z["id"] + "/" + s[0] in by]
+    n_countries = len({z["c"] for z, *_ in rows})
+    body = {}
+    for l in LANGS:
+        t = T[l]
+        li = LANGS.index(l)
+        parts = []
+        for code, *cn in d["continents"]:
+            here = [r for r in rows if d["countries"][r[0]["c"]][3] == code]
+            if not here:
+                continue
+            countries = {}
+            for r in here:
+                countries.setdefault(r[0]["c"], []).append(r)
+            cards = []
+            for c, rs in countries.items():
+                items = "".join('<li><a class="sp" href="%s"><b>%s</b><small>%s</small></a><span class="by">%s</span></li>'
+                                % (rel(page, path), esc(pretty(name)), esc(z["name"][l]),
+                                   "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s%s</a>'
+                                           % (html.escape(url), html.escape(t["open"].format(name=owner)), esc(owner), OUT) for owner, url in cs))
+                                for z, name, page, cs in rs)
+                cards.append('<div class="country" id="%s"><h3><span class="flag">%s</span>%s<small>%s</small></h3><ul class="cams">%s</ul></div>'
+                             % (c.lower(), flag(c), esc(d["countries"][c][li]), esc(plural(t["nCams"], sum(len(r[3]) for r in rs), l)), items))
+            parts.append('<section class="cont" id="c-%s"><span class="eyebrow">%s · %s</span><h2>%s</h2><div class="countries">%s</div></section>'
+                         % (code.lower(), esc(plural(t["nSpots"], len(here), l)), esc(plural(t["nCountries"], len(countries), l)), esc(cn[li]), "".join(cards)))
+        body[l] = links('<header class="hero ola"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p></div></div></header>'
+                        '<main class="wrap">%s<p class="note camsnote">%s <a href="@contacto">%s</a></p>%s</main>'
+                        % (crumbs([], t["cams"]), esc(t["cEye"]), esc(t["cH"].format(n=num(len(rows), l))), esc(t["cLead"]),
+                           "".join(parts), esc(t["cNote"]), esc(t["cWrite"]), app_box(None, l)), path)
+    meta = {"nav": "camaras", "body": "fot", "og": "web/foto-ola.jpg",
+            "title": {l: T[l]["cTitle"].format(n=num(len(rows), l), c=n_countries) for l in LANGS},
+            "desc": {l: T[l]["cDesc"].format(n=num(len(rows), l)) for l in LANGS}}
+    paths.append(path)
+    return write(path, meta, body, css=css(path))
+
+
 def build(write, links, rel, stamp):
     """Every spot's page, every zone's and the way in, with site_gen's write (its layout, its languages); the paths,
     for the sitemap. links, rel and stamp are site_gen's too."""
@@ -522,6 +590,7 @@ def build(write, links, rel, stamp):
             "title": {l: T[l]["iTitle"].format(n=num(total, l), c=n_countries) for l in LANGS}, "desc": {l: T[l]["iDesc"] for l in LANGS}}
     size += write(path, meta, body, css=css(path))
     paths.append(path)
+    size += cams(d, write, links, rel, css, paths)
     for z in d["regions"].values():
         zdir = "picos/%s/" % z["id"].lower()
         if not z["s"]:

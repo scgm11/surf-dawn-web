@@ -32,6 +32,10 @@
    "en": "Spots",
    "pt": "Picos"
   },
+  "lCams": {
+   "en": "Cameras",
+   "pt": "Câmeras"
+  },
   "lDay": {
    "en": "How it works",
    "pt": "Como funciona"
@@ -1463,6 +1467,10 @@
   "dSpots": {
    "en": "What each spot is like and when it works",
    "pt": "Como é cada pico e quando funciona"
+  },
+  "dCams": {
+   "en": "The sea live, spot by spot",
+   "pt": "O mar ao vivo, pico a pico"
   },
   "dApple": {
    "en": "One app, with the Apple Watch inside",

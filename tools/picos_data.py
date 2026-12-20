@@ -12,6 +12,7 @@ again): it reads the data repo's origin/main, never its working copy.
 - spots/idx.json and spots/idx/<continent>.json: the continents, countries and zones, their names in Spanish and
   English and the Portuguese ones that differ (Tr.name in the apps: Portuguese, else Spanish).
 - spots/r/<zone>.json: each spot's name, position and facing, and its swell window (the zone's "sw") where it has one.
+- camaras/camaras.json: the live cams (the phones' Cámara en vivo), each [spot, owner, address], for camaras.html.
 - normals/normals.json: each zone's «lo normal» (Cómo viene on the phones): the days it gives each month (the median
   of the years), the water and the morning's air (each month's median), and the years they come from.
 
@@ -51,7 +52,8 @@ def snapshot(show):
                 "tn": [m[1] for m in n["tn"]] if n else None,
                 "y": n.get("y") if n else None, "yw": n.get("yw") if n else None,
             }
-    return {"continents": continents, "countries": countries, "regions": regions}
+    cams = [[c["spot"], c["name"], c["url"]] for c in show("camaras/camaras.json")]
+    return {"continents": continents, "countries": countries, "regions": regions, "cams": cams}
 
 
 def main():
@@ -67,8 +69,8 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-    print("%d zones, %d spots (surf-dawn-data %s) → %s" % (len(regions), sum(len(r["s"]) for r in regions.values()), head,
-                                                             os.path.relpath(OUT)))
+    print("%d zones, %d spots, %d cams (surf-dawn-data %s) → %s" % (len(regions), sum(len(r["s"]) for r in regions.values()),
+                                                                     len(out["cams"]), head, os.path.relpath(OUT)))
 
 
 if __name__ == "__main__":

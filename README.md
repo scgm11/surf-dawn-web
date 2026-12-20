@@ -45,6 +45,12 @@ la web en un minuto.
   desde el `origin/main` del repo de datos: correrlo cuando cambien los picos o lo normal, y después el generador, que
   borra las páginas de los picos que ya no están. Las páginas y sus textos, en `tools/picos.py`; el estilo, en
   `web/picos.css`.
+- **Cámaras** (`camaras.html`, en el menú al lado de Picos, desde el 20/12/2026: «agregar sección cámaras en la web y
+  tener la lista de ellos con su link a abrirlos en otra pestaña»): cada pico con cámara en vivo (Cámara en vivo en los
+  teléfonos), por continente y país; el nombre lleva a la página del pico y cada cámara a la página de su dueño, en otra
+  pestaña (las de YouTube se ven dentro de la app; la web solo lleva hasta ellas). Sale de `camaras/camaras.json` del
+  repo de datos, por `tools/picos_data.py` como los picos: correrlo cuando cambie esa lista (`tools/parity.py picos` de
+  las apps avisa). La escribe `cams()` de `tools/picos.py`.
 - **Clases** (`clases/index.html`, escrita a mano como Soporte, fuera del sitemap y con `noindex`): el enlace que las
   escuelas y los coaches les mandan a sus alumnos por WhatsApp desde la app (Coaches y escuelas, issue #110 de las apps),
   `surfdawn.app/clases/#<carpeta de Google Drive>`. La carpeta va después del `#`, que el navegador no le manda a ningún

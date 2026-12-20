@@ -58,7 +58,7 @@ PHONES = "ID"
 PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "coaches", "escuelas", "preguntas", "instalar", "contacto")
 TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple": "apple.html", "android": "android.html",
           "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "coaches": "coaches.html", "escuelas": "escuelas.html", "preguntas": "preguntas.html",
-          "instalar": "instalar.html", "contacto": "contacto.html", "picos": "picos/"}
+          "instalar": "instalar.html", "contacto": "contacto.html", "picos": "picos/", "camaras": "camaras.html"}
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
 MANUAL = "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"
 # The bar in four groups (the A of the layout's mockups, chosen 15/12/2026 after «no me convence el layout de la web para
@@ -71,7 +71,8 @@ GROUPS = [
         ("como", "lDay", "Cómo funciona", "dDay", "Un día de surf, de la noche antes a tu casa", "dia"),
         ("fotos", "lFotos", "Fotos", "dFotos", "Las fotos que te sacaron, en tus olas", "foto"),
         ("entrenar", "lTrain", "Entrenar", "dTrain", "Rutinas, apnea, el coach y Tu técnica", "entrenar"),
-        ("picos", "lSpots", "Picos", "dSpots", "Cómo es cada pico y cuándo da", "pin")]),
+        ("picos", "lSpots", "Picos", "dSpots", "Cómo es cada pico y cuándo da", "pin"),
+        ("camaras", "lCams", "Cámaras", "dCams", "El mar en vivo, pico por pico", "camara")]),
     ("gDev", "Relojes y teléfonos", [
         ("garmin", None, "Garmin", "nodeG", "Siete apps: la esfera, Pronóstico, Sesión y los campos de datos", "G"),
         ("apple", "lApple", "iPhone y Apple Watch", "dApple", "Una sola app, con el Apple Watch adentro", "A"),
@@ -236,6 +237,7 @@ NAV_ICONS = {
     "pregunta": "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01",
     "boya": "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M12 16a4 4 0 1 0 0-8a4 4 0 0 0 0 8M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6",
     "instalar": "M12 4v11M7 10l5 5 5-5M5 20h14",
+    "camara": "M4 7h11a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM16 10.5l5-3v9l-5-3",
 }
 
 
