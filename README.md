@@ -47,8 +47,12 @@ la web en un minuto.
   `web/picos.css`.
 - **Cámaras** (`camaras.html`, en el menú al lado de Picos, desde el 20/12/2026: «agregar sección cámaras en la web y
   tener la lista de ellos con su link a abrirlos en otra pestaña»): cada pico con cámara en vivo (Cámara en vivo en los
-  teléfonos), por continente y país; el nombre lleva a la página del pico y cada cámara a la página de su dueño, en otra
-  pestaña (las de YouTube se ven dentro de la app; la web solo lleva hasta ellas). Sale de `camaras/camaras.json` del
+  teléfonos), en el mundo y por continente y país; cada cámara lleva a la página de su dueño, en otra pestaña (las de
+  YouTube se ven dentro de la app; la web solo lleva hasta ellas). Desde el mismo día con la C de
+  `docs/mockups/web/camaras/` de las apps («mejora la web que sean colapsables y vengan colapsados […] o en un mundo
+  mapa»): el mundo grande debajo del título, con un punto que respira por pico; al tocarlo, una tarjeta con sus cámaras
+  y su página (`web/camaras.js`). Debajo, cada país es una fila que se abre en su lugar, cerrada al entrar
+  (`camaras.html#br` la abre). Sale de `camaras/camaras.json` del
   repo de datos, por `tools/picos_data.py` como los picos: correrlo cuando cambie esa lista (`tools/parity.py picos` de
   las apps avisa). La escribe `cams()` de `tools/picos.py`.
 - **Clases** (`clases/index.html`, escrita a mano como Soporte, fuera del sitemap y con `noindex`): el enlace que las

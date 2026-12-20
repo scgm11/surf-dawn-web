@@ -7,7 +7,7 @@ pages change only when tools/site/picos.json does (tools/picos_data.py, out of t
     picos/index.html                 every zone, by continent and country
     picos/<zone>/index.html          a zone's spots (picos/uy-mal/)
     picos/<zone>/<spot>.html         a spot (picos/uy-mal/el-emir.html)
-    camaras.html                     the spots with a live cam, each to its owner's page (cams())
+    camaras.html                     the spots with a live cam on the world, each to its owner's page (cams())
 
 and the same in en/ and pt/. Written by tools/site_gen.py (build()), with its layout and its sitemap.
 
@@ -72,7 +72,8 @@ T = {
   "cams": "Cámaras", "cEye": "Cámaras en vivo", "cH": "El mar ahora, en {n} picos.",
   "cTitle": "Cámaras de surf en vivo: {n} picos en {c} países · Surf Dawn",
   "cDesc": "Las cámaras en vivo de {n} picos de surf, por país. Cada una se abre en la página de su dueño.",
-  "cLead": "Las cámaras de sus dueños, por país. Cada una se abre en su página, en otra pestaña. En la app del teléfono están en la página de cada pico.",
+  "cLead": "Toca un punto o abre un país: cada cámara se abre en la página de su dueño, en otra pestaña. En la app del teléfono están en la página de cada pico.",
+  "cMapN": "Cada punto es un pico con cámara: tócalo.", "cGo": "Cómo es {name} y cuándo da", "close": "Cerrar",
   "cNote": "Las cámaras son de sus dueños: Surf Dawn solo te lleva a su página. ¿Una no anda o conoces otra?", "cWrite": "Escríbenos",
   "nCams": ("{n} cámara", "{n} cámaras"), "open": "{name}, en otra pestaña",
   "m1": "EFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas y guantes", "to": "{a} a {b}", "allYear": "todo el año",
@@ -122,7 +123,8 @@ T = {
   "cams": "Cameras", "cEye": "Live cams", "cH": "The sea right now, at {n} spots.",
   "cTitle": "Live surf cams: {n} spots in {c} countries · Surf Dawn",
   "cDesc": "Live cams at {n} surf spots, by country. Each one opens on its owner's page.",
-  "cLead": "Cams by their owners, by country. Each one opens on its own page, in a new tab. In the phone app they're on each spot's page.",
+  "cLead": "Tap a dot or open a country: each cam opens on its owner's page, in a new tab. In the phone app they're on each spot's page.",
+  "cMapN": "Each dot is a spot with a cam: tap it.", "cGo": "What {name} is like and when it works", "close": "Close",
   "cNote": "The cams belong to their owners: Surf Dawn only takes you to their page. One doesn't work, or you know another?", "cWrite": "Write to us",
   "nCams": ("{n} cam", "{n} cams"), "open": "{name}, in a new tab",
   "m1": "JFMAMJJASOND", "lycra": "rash guard", "boots": "boots", "bootsGloves": "boots and gloves", "to": "{a} to {b}", "allYear": "all year",
@@ -171,7 +173,8 @@ T = {
   "cams": "Câmeras", "cEye": "Câmeras ao vivo", "cH": "O mar agora, em {n} picos.",
   "cTitle": "Câmeras de surf ao vivo: {n} picos em {c} países · Surf Dawn",
   "cDesc": "As câmeras ao vivo de {n} picos de surf, por país. Cada uma abre na página do seu dono.",
-  "cLead": "As câmeras dos seus donos, por país. Cada uma abre na própria página, em outra aba. No app do celular, elas estão na página de cada pico.",
+  "cLead": "Toque em um ponto ou abra um país: cada câmera abre na página do seu dono, em outra aba. No app do celular, elas estão na página de cada pico.",
+  "cMapN": "Cada ponto é um pico com câmera: toque nele.", "cGo": "Como é {name} e quando funciona", "close": "Fechar",
   "cNote": "As câmeras são dos seus donos: o Surf Dawn só leva você até a página delas. Uma não funciona ou você conhece outra?", "cWrite": "Escreva para nós",
   "nCams": ("{n} câmera", "{n} câmeras"), "open": "{name}, em outra aba",
   "m1": "JFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas e luvas", "to": "{a} a {b}", "allYear": "o ano todo",
@@ -500,19 +503,36 @@ def load():
 
 OUT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '
        'aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>')
+CHEV = ('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+        'stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>')
+CAMS_JS = "web/camaras.js"
 
 
-def cams(d, write, links, rel, css, paths):
-    """camaras.html, next to Picos in the bar: every spot with a live cam (the data repo's camaras/camaras.json, the
-    phones' Cámara en vivo), by continent and country, its name to its page and each cam to its owner's page in a new
-    tab (the phones play YouTube's inside the app; the site only leads to them). The size written."""
+def cam_dots(rows, cls, px, path, rel):
+    """The spots with a cam as dots over the world (the way in's map and its degrees): each a link to its spot's page,
+    which web/camaras.js turns into its card; the dot 4 px and its halo 6 px on a map px wide."""
+    k = 360 / px
+    return ('<svg class="dots %s" viewBox="%d %d %d %d">%s</svg>' % (cls, VIEW[0], VIEW[1], VIEW[2], VIEW[3], "".join(
+        '<a href="%s" data-k="%d"><title>%s</title><circle class="halo" cx="%.2f" cy="%.2f" r="%.2f"/><circle class="dot" cx="%.2f" '
+        'cy="%.2f" r="%.2f"/></a>' % (rel(page, path), i, esc(pretty(sp[0])), sp[2], -sp[1], 6 * k, sp[2], -sp[1], 4 * k)
+        for i, (z, sp, page, cs) in enumerate(rows))))
+
+
+def cams(d, write, links, rel, css, stamp, paths):
+    """camaras.html, next to Picos in the bar (the C of docs/mockups/web/camaras/ in surf-dawn, chosen on 20/12/2026):
+    the world big under the title with every spot with a live cam (the data repo's camaras/camaras.json, the phones'
+    Cámara en vivo) as a dot that breathes; one touched, its card with its cams, each to its owner's page in a new tab
+    (the phones play YouTube's inside the app; the site only leads to them), and its page (web/camaras.js). Under it,
+    each continent's countries as rows that open in their place, closed at first. The size written."""
     path = "camaras.html"
+    root = ""  # at the site's root: write() and translate() give en/ and pt/ their way up
     by = {}
     for spot, owner, url in d.get("cams", []):
         by.setdefault(spot, []).append((owner, url))
-    rows = [(z, s[0], "picos/%s/%s.html" % (z["id"].lower(), p), by[z["id"] + "/" + s[0]])
-            for z in d["regions"].values() for s, p in zip(z["s"], z["pages"]) if z["id"] + "/" + s[0] in by]
-    n_countries = len({z["c"] for z, *_ in rows})
+    rows = [(z, sp, "picos/%s/%s.html" % (z["id"].lower(), pg), by[z["id"] + "/" + sp[0]])
+            for z in d["regions"].values() for sp, pg in zip(z["s"], z["pages"]) if z["id"] + "/" + sp[0] in by]
+    n_countries = len({r[0]["c"] for r in rows})
+    live = '<i class="live" aria-hidden="true"></i>'
     body = {}
     for l in LANGS:
         t = T[l]
@@ -527,24 +547,39 @@ def cams(d, write, links, rel, css, paths):
                 countries.setdefault(r[0]["c"], []).append(r)
             cards = []
             for c, rs in countries.items():
+                names = [pretty(r[1][0]) for r in rs]
+                n = sum(len(r[3]) for r in rs)
                 items = "".join('<li><a class="sp" href="%s"><b>%s</b><small>%s</small></a><span class="by">%s</span></li>'
-                                % (rel(page, path), esc(pretty(name)), esc(z["name"][l]),
+                                % (rel(page, path), esc(pretty(sp[0])), esc(z["name"][l]),
                                    "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s">%s%s</a>'
                                            % (html.escape(url), html.escape(t["open"].format(name=owner)), esc(owner), OUT) for owner, url in cs))
-                                for z, name, page, cs in rs)
-                cards.append('<div class="country" id="%s"><h3><span class="flag">%s</span>%s<small>%s</small></h3><ul class="cams">%s</ul></div>'
-                             % (c.lower(), flag(c), esc(d["countries"][c][li]), esc(plural(t["nCams"], sum(len(r[3]) for r in rs), l)), items))
+                                for z, sp, page, cs in rs)
+                cards.append('<details class="country" id="%s"><summary class="krow"><span class="flag">%s</span><span class="kt"><b>%s</b>'
+                             '<small>%s</small></span><span class="kn" title="%s">%s%d</span>%s</summary><ul class="cams">%s</ul></details>'
+                             % (c.lower(), flag(c), esc(d["countries"][c][li]),
+                                esc(", ".join(names[:3]) + (t["more"].format(n=len(names) - 3) if len(names) > 3 else "")),
+                                html.escape(plural(t["nCams"], n, l)), live, n, CHEV, items))
             parts.append('<section class="cont" id="c-%s"><span class="eyebrow">%s · %s</span><h2>%s</h2><div class="countries">%s</div></section>'
-                         % (code.lower(), esc(plural(t["nSpots"], len(here), l)), esc(plural(t["nCountries"], len(countries), l)), esc(cn[li]), "".join(cards)))
-        body[l] = links('<header class="hero ola"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p></div></div></header>'
-                        '<main class="wrap">%s<p class="note camsnote">%s <a href="@contacto">%s</a></p>%s</main>'
-                        % (crumbs([], t["cams"]), esc(t["cEye"]), esc(t["cH"].format(n=num(len(rows), l))), esc(t["cLead"]),
-                           "".join(parts), esc(t["cNote"]), esc(t["cWrite"]), app_box(None, l)), path)
+                         % (code.lower(), esc(plural(t["nSpots"], len(here), l)), esc(plural(t["nCountries"], len(countries), l)), esc(cn[li]),
+                            "".join(cards)))
+        data = {"s": [{"n": pretty(sp[0]), "z": z["name"][l], "c": d["countries"][z["c"]][li], "f": flag(z["c"]), "p": rel(page, path),
+                       "k": [list(c) for c in cs]} for z, sp, page, cs in rows],
+                "w": {"one": t["nCams"][0], "many": t["nCams"][1], "go": t["cGo"], "close": t["close"], "open": t["open"]}}
+        body[l] = links('<header class="hero camh"><div class="wrap"><div>%s<span class="eyebrow">%s%s</span><h1>%s</h1><p class="lead">%s</p>'
+                        '<div class="kmap"><div class="mapscroll"><div class="mapa"><img src="%sweb/mundo.svg" alt="" width="360" height="140">%s%s</div></div>'
+                        '<p class="note"><span class="swipe">%s </span>%s <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p></div>'
+                        '</div></div></header><main class="wrap">%s<p class="note camsnote">%s <a href="@contacto">%s</a></p>%s</main>'
+                        '<div class="ksheet" role="dialog" aria-labelledby="ksheet-h"><div class="pan"></div></div>'
+                        '<script type="application/json" id="camsdata">%s</script>'
+                        % (crumbs([], t["cams"]), live, esc(t["cEye"]), esc(t["cH"].format(n=num(len(rows), l))), esc(t["cLead"]),
+                           root, cam_dots(rows, "wide", 1000, path, rel), cam_dots(rows, "narrow", 820, path, rel), esc(t["swipe"]), esc(t["cMapN"]),
+                           "".join(parts), esc(t["cNote"]), esc(t["cWrite"]), app_box(None, l),
+                           json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")), path)
     meta = {"nav": "camaras", "body": "fot", "og": "web/foto-ola.jpg",
             "title": {l: T[l]["cTitle"].format(n=num(len(rows), l), c=n_countries) for l in LANGS},
             "desc": {l: T[l]["cDesc"].format(n=num(len(rows), l)) for l in LANGS}}
     paths.append(path)
-    return write(path, meta, body, css=css(path))
+    return write(path, meta, body, css=css(path), js='<script src="%s%s?v=%s"></script>' % (root, CAMS_JS, stamp(CAMS_JS)))
 
 
 def build(write, links, rel, stamp):
@@ -590,7 +625,7 @@ def build(write, links, rel, stamp):
             "title": {l: T[l]["iTitle"].format(n=num(total, l), c=n_countries) for l in LANGS}, "desc": {l: T[l]["iDesc"] for l in LANGS}}
     size += write(path, meta, body, css=css(path))
     paths.append(path)
-    size += cams(d, write, links, rel, css, paths)
+    size += cams(d, write, links, rel, css, stamp, paths)
     for z in d["regions"].values():
         zdir = "picos/%s/" % z["id"].lower()
         if not z["s"]:
