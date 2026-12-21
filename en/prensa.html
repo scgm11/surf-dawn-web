@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Surf Dawn · Press</title>
-<meta name="description" content="To write about Surf Dawn: the coverage so far, the facts about the app, full-resolution screenshots for your story and the press email.">
+<meta name="description" content="The stories published about Surf Dawn, and the press kit to write yours.">
 <meta name="theme-color" content="#061317">
 <meta property="og:title" content="Surf Dawn · Press">
 <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_LA">
 <meta property="og:locale:alternate" content="pt_BR">
-<meta property="og:description" content="To write about Surf Dawn: the coverage so far, the facts about the app, full-resolution screenshots for your story and the press email.">
+<meta property="og:description" content="The stories published about Surf Dawn, and the press kit to write yours.">
 <meta property="og:image" content="https://surfdawn.app/web/foto-azul.jpg?v=714f816a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -38,8 +38,6 @@
 .px { padding-top: 40px; }
 .px h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.06; margin: 0 0 12px; letter-spacing: -.015em; text-wrap: balance; }
 .px h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); margin: 56px 0 16px; }
-.px h3 { font: 600 .8rem var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 28px 0 14px; }
-.px .actions .btn { white-space: normal; word-break: break-word; }
 .news { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .news a { display: block; padding: 20px 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--hair); color: inherit; text-decoration: none; }
 .news a:hover { border-color: rgba(61, 214, 208, .5); }
@@ -48,29 +46,15 @@
 .news b { display: block; font: 600 1.3rem/1.25 var(--head); margin: 8px 0 6px; text-wrap: balance; }
 .news p { color: var(--label); font-size: .97rem; text-wrap: pretty; }
 .news time { display: block; margin-top: 10px; color: var(--dim); font-size: .9rem; }
-.facts { display: grid; gap: 10px; margin: 0; }
-.facts div { padding: 16px 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--hair); }
-.facts dt { font: 600 .76rem var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
-.facts dd { margin: 4px 0 0; font-size: 1rem; text-wrap: pretty; }
-.kit { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
-.kit a { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
-.kit img { display: block; width: 100%; height: auto; border-radius: 20px; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .4)); }
-.kit .icon { justify-content: flex-end; }
-.kit .icon img { border-radius: 22%; }
-.kit.wt img { width: auto; max-width: 100%; max-height: 190px; margin: 0 auto; border-radius: 0; }
-.kit a:hover img { filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .4)) brightness(1.08); }
-.kit b { font: 600 .98rem/1.3 var(--head); text-wrap: balance; }
-.kit small { display: flex; align-items: center; gap: 6px; color: var(--teal); font-size: .84rem; font-weight: 600; }
-.kit small svg { width: 16px; height: 16px; flex: none; }
-.kit-note { margin-top: 26px; color: var(--label); display: grid; gap: 8px; }
-@media (min-width: 700px) {
-  .kit.ph { grid-template-columns: repeat(3, 1fr); }
-  .kit.wt { grid-template-columns: repeat(4, 1fr); }
-}
+.news { margin-top: 30px; }
+.kitcard { display: flex; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 24px; background: radial-gradient(120% 120% at 15% 0%, #17404A 0%, var(--card) 55%); border: 1px solid var(--hair); color: inherit; text-decoration: none; }
+.kitcard:hover { border-color: rgba(61, 214, 208, .5); }
+.kitcard svg { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 14px; background: rgba(61, 214, 208, .14); color: var(--teal); }
+.kitcard b { display: block; font: 600 1.3rem var(--head); }
+.kitcard small { display: block; margin-top: 2px; color: var(--label); font-size: .97rem; text-wrap: pretty; }
+.kitcard .go { margin-left: auto; color: var(--teal); font-size: 1.3rem; }
 @media (min-width: 960px) {
   .px h2 { margin-top: 80px; }
-  .facts { grid-template-columns: 1fr 1fr; }
-  .kit.ph { grid-template-columns: repeat(6, 1fr); }
 }
 </style>
 <script>document.documentElement.classList.add("js");</script>
@@ -79,7 +63,7 @@
 
 <nav class="bar" id="bar"><div class="wrap">
   <a class="brand" href="./"><img src="../web/icono.png?v=78bc35c1" width="32" height="32" alt=""><span>Surf Dawn</span></a>
-  <div class="nav" id="nav"><a class="home" href="./">Home</a><div class="grp gapp"><button type="button" class="gbt" aria-expanded="false"><span>The app</span></button><div class="dd"><a href="como-funciona/"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#dia"/></svg><span><b>How it works</b><small>A surf day, from the night before to back home</small></span></a><a href="fotos.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#foto"/></svg><span><b>Photos</b><small>The photos taken of you, on your waves</small></span></a><a href="entrenar.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#entrenar"/></svg><span><b>Train</b><small>Routines, apnea, the coach and Your technique</small></span></a><a href="picos/"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#pin"/></svg><span><b>Spots</b><small>What each spot is like and when it works</small></span></a><a href="camaras.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#camara"/></svg><span><b>Cameras</b><small>The sea live, spot by spot</small></span></a></div></div><div class="grp gdev"><button type="button" class="gbt" aria-expanded="false"><span>Watches and phones</span></button><div class="dd"><a href="garmin.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#G"/></svg><span><b>Garmin</b><small>Seven apps: the watch face, Forecast, Session and the data fields</small></span></a><a href="apple.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#A"/></svg><span><b>iPhone and Apple Watch</b><small>One app, with the Apple Watch inside</small></span></a><a href="android.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#D"/></svg><span><b>Android and Wear OS</b><small>The phone and the Wear OS watch, on Google Play</small></span></a></div></div><div class="grp gjoin"><button type="button" class="gbt" aria-expanded="false"><span>Join in</span></button><div class="dd"><a href="fotografos.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#lente"/></svg><span><b>Photographers</b><small>Your photos, next to every surfer's wave</small></span></a><a href="coaches.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#video"/></svg><span><b>Coaches</b><small>Your students' video, frame by frame</small></span></a><a href="escuelas.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#escuela"/></svg><span><b>Schools</b><small>Your students' classes, on their phone</small></span></a></div></div><div class="grp ghelp cur"><button type="button" class="gbt" aria-expanded="false"><span>Help</span></button><div class="dd"><a href="preguntas.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#pregunta"/></svg><span><b>Questions</b><small>What you're wondering</small></span></a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-en.pdf" target="_blank" rel="noopener"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#libro"/></svg><span><b>Manual</b><small>How to use it, as a PDF</small></span></a><a href="contacto.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#mensaje"/></svg><span><b>Contact</b><small>By email or on Instagram</small></span></a><a href="prensa.html" aria-current="page"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#prensa"/></svg><span><b>Press</b><small>Coverage, facts and images for your story</small></span></a><a href="../support.html#en"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#boya"/></svg><span><b>Support</b><small>If something isn't working</small></span></a></div></div><a class="cta" href="instalar.html">Install for free</a></div>
+  <div class="nav" id="nav"><a class="home" href="./">Home</a><div class="grp gapp"><button type="button" class="gbt" aria-expanded="false"><span>The app</span></button><div class="dd"><a href="como-funciona/"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#dia"/></svg><span><b>How it works</b><small>A surf day, from the night before to back home</small></span></a><a href="fotos.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#foto"/></svg><span><b>Photos</b><small>The photos taken of you, on your waves</small></span></a><a href="entrenar.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#entrenar"/></svg><span><b>Train</b><small>Routines, apnea, the coach and Your technique</small></span></a><a href="picos/"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#pin"/></svg><span><b>Spots</b><small>What each spot is like and when it works</small></span></a><a href="camaras.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#camara"/></svg><span><b>Cameras</b><small>The sea live, spot by spot</small></span></a></div></div><div class="grp gdev"><button type="button" class="gbt" aria-expanded="false"><span>Watches and phones</span></button><div class="dd"><a href="garmin.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#G"/></svg><span><b>Garmin</b><small>Seven apps: the watch face, Forecast, Session and the data fields</small></span></a><a href="apple.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#A"/></svg><span><b>iPhone and Apple Watch</b><small>One app, with the Apple Watch inside</small></span></a><a href="android.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#D"/></svg><span><b>Android and Wear OS</b><small>The phone and the Wear OS watch, on Google Play</small></span></a></div></div><div class="grp gjoin"><button type="button" class="gbt" aria-expanded="false"><span>Join in</span></button><div class="dd"><a href="fotografos.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#lente"/></svg><span><b>Photographers</b><small>Your photos, next to every surfer's wave</small></span></a><a href="coaches.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#video"/></svg><span><b>Coaches</b><small>Your students' video, frame by frame</small></span></a><a href="escuelas.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#escuela"/></svg><span><b>Schools</b><small>Your students' classes, on their phone</small></span></a></div></div><div class="grp ghelp cur"><button type="button" class="gbt" aria-expanded="false"><span>Help</span></button><div class="dd"><a href="preguntas.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#pregunta"/></svg><span><b>Questions</b><small>What you're wondering</small></span></a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-en.pdf" target="_blank" rel="noopener"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#libro"/></svg><span><b>Manual</b><small>How to use it, as a PDF</small></span></a><a href="contacto.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#mensaje"/></svg><span><b>Contact</b><small>By email or on Instagram</small></span></a><a href="prensa.html" aria-current="page"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#prensa"/></svg><span><b>Press</b><small>Stories about Surf Dawn and the press kit</small></span></a><a href="../support.html#en"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#boya"/></svg><span><b>Support</b><small>If something isn't working</small></span></a></div></div><a class="cta" href="instalar.html">Install for free</a></div>
   <div class="langs" role="group" aria-label="Idioma / Language"><a href="../prensa.html" hreflang="es" lang="es" title="Español">ES</a><a href="prensa.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="../pt/prensa.html" hreflang="pt" lang="pt" title="Português">PT</a></div>
   <a class="btn ghost small nav-man pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-en.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/></svg><span>Manual</span></a>
   <a class="btn small nav-cta" href="instalar.html"><span>Install for free</span></a>
@@ -89,11 +73,8 @@
 <main class="wrap">
 <section class="px" aria-labelledby="px-h">
   <nav class="crumbs" aria-label="You are here"><a href="./">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Press</span></nav><span class="eyebrow">Press</span>
-  <h1 id="px-h">To write about Surf Dawn.</h1>
-  <p class="lead">The coverage so far, what to know about the app and full-resolution screenshots for your story.</p>
-  <div class="actions"><a class="btn" href="mailto:surfdawnapp@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>surfdawnapp@gmail.com</span></a></div>
-
-  <h2>In the news</h2>
+  <h1 id="px-h">Surf Dawn in the press.</h1>
+  <p class="lead">The stories published about Surf Dawn.</p>
   <ul class="news">
     <li><a href="https://correopuntadeleste.com/surf-dawn-una-aplicacion-creada-en-punta-del-este-que-homenajea-a-gonzalo-moratorio/" target="_blank" rel="noopener">
       <span class="src">Correo de Punta del Este <span class="lng" title="Español">ES</span></span>
@@ -103,40 +84,8 @@
     </a></li>
   </ul>
 
-  <h2>Surf Dawn in a few words</h2>
-  <dl class="facts">
-    <div><dt>What it is</dt><dd>The forecast, the session and the coach for surfing, on the watch and on the phone: the best spot each morning, your waves counted in the water, the photos of your waves and your technique frame by frame.</dd></div>
-    <div><dt>Where</dt><dd>Garmin watches (Connect IQ store), iPhone and Apple Watch (App Store), Android phones and Wear OS watches (Google Play).</dd></div>
-    <div><dt>Price</dt><dd>Free, with no ads and no accounts: what you save stays on your phone.</dd></div>
-    <div><dt>Spots</dt><dd>Over 2,500 in 63 countries, 75 of them in Uruguay.</dd></div>
-    <div><dt>Languages</dt><dd>Spanish, English and Portuguese.</dd></div>
-    <div><dt>Since</dt><dd>Started in October 2026; version 1.0 came out in December 2026.</dd></div>
-    <div><dt>Who made it</dt><dd>Sebastián Gutiérrez, in Punta del Este, Uruguay. He was CEO of Integra CCS, a contact center software company acquired by IDT.</dd></div>
-    <div><dt>Why it is free</dt><dd>It is dedicated to Gonzalo Moratorio (1982–2026): Surf Dawn is free in his memory.</dd></div>
-  </dl>
-
-  <h2>Images for your story</h2>
-  <p class="lead">Screenshots of the app as it is, with no text on top and at full resolution, from the demo mode: a morning at El Emir, Maldonado. You can use them in stories about Surf Dawn.</p>
-  <h3>On the phone</h3>
-  <div class="kit ph">
-    <a href="../web/prensa/surf-dawn-forecast-en.jpg?v=512d675e" download><img src="../web/prensa/thumb-forecast-en.webp?v=97a0afc3" width="360" height="782" alt="" loading="lazy"><b>Forecast: today's best spot and the ones nearby</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>JPG · 1320 × 2868</small></a>
-    <a href="../web/prensa/surf-dawn-spot-en.jpg?v=d30a59a0" download><img src="../web/prensa/thumb-spot-en.webp?v=2a038c61" width="360" height="782" alt="" loading="lazy"><b>A spot: the day hour by hour</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>JPG · 1320 × 2868</small></a>
-    <a href="../web/prensa/surf-dawn-session-en.jpg?v=76fe61b0" download><img src="../web/prensa/thumb-session-en.webp?v=9b466290" width="360" height="782" alt="" loading="lazy"><b>A session: every wave on the map</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>JPG · 1320 × 2868</small></a>
-    <a href="../web/prensa/surf-dawn-technique-en.jpg?v=5ca0e946" download><img src="../web/prensa/thumb-technique-en.webp?v=4c33933f" width="360" height="782" alt="" loading="lazy"><b>Your technique: the wave, frame by frame</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>JPG · 1320 × 2868</small></a>
-    <a href="../web/prensa/surf-dawn-guide-en.jpg?v=d016e58f" download><img src="../web/prensa/thumb-guide-en.webp?v=c61f9b3f" width="360" height="782" alt="" loading="lazy"><b>Surfer's guide: first aid and beach flags</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>JPG · 1320 × 2868</small></a>
-    <a class="icon" href="../web/prensa/surf-dawn-icon.png?v=566f9210" download><img src="../web/prensa/surf-dawn-icon.png?v=566f9210" width="1024" height="1024" alt="" loading="lazy"><b>The app icon</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG · 1024 × 1024</small></a>
-  </div>
-  <h3>On the watch</h3>
-  <div class="kit wt">
-    <a href="../web/prensa/surf-dawn-garmin-en.png?v=2907bce1" download><img src="../web/prensa/surf-dawn-garmin-en.png?v=2907bce1" width="454" height="454" alt="" loading="lazy"><b>Garmin: the watch face with today's sea</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG · 454 × 454</small></a>
-    <a href="../web/prensa/surf-dawn-garmin-waves-en.png?v=b33b8fe1" download><img src="../web/prensa/surf-dawn-garmin-waves-en.png?v=b33b8fe1" width="454" height="454" alt="" loading="lazy"><b>Garmin: your waves, counted in the water</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG · 454 × 454</small></a>
-    <a href="../web/prensa/surf-dawn-apple-watch-en.png?v=7b2b4a85" download><img src="../web/prensa/surf-dawn-apple-watch-en.png?v=7b2b4a85" width="328" height="400" alt="" loading="lazy"><b>Apple Watch: today's best spot</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG · 328 × 400</small></a>
-    <a href="../web/prensa/surf-dawn-wear-os-en.png?v=b0682054" download><img src="../web/prensa/surf-dawn-wear-os-en.png?v=b0682054" width="320" height="320" alt="" loading="lazy"><b>Wear OS: the day hour by hour</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG · 320 × 320</small></a>
-  </div>
-  <div class="kit-note">
-    <p><span>Need a surf photo, a photo of the maker or an interview?</span> <a href="mailto:surfdawnapp@gmail.com">surfdawnapp@gmail.com</a></p>
-    <p><span>The app's videos:</span> <a href="https://www.youtube.com/@surfdawn" rel="noopener">YouTube</a></p>
-  </div>
+  <h2>Writing about Surf Dawn?</h2>
+  <a class="kitcard" href="periodistas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Press kit</b><small>The facts about the app, full-resolution screenshots and the press email.</small></span><span class="go" aria-hidden="true">→</span></a>
 </section>
 <section class="sigue" aria-labelledby="sigue-h"><h2 id="sigue-h">Keep going</h2><div class="row"><a href="como-funciona/"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#dia"/></svg><span><b>How it works</b><small>A surf day, from the night before to back home</small></span><span class="go" aria-hidden="true">→</span></a><a href="picos/"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#pin"/></svg><span><b>Spots</b><small>What each spot is like and when it works</small></span><span class="go" aria-hidden="true">→</span></a><a href="contacto.html"><svg class="mi" aria-hidden="true"><use href="../web/nav.svg?v=917573d9#mensaje"/></svg><span><b>Contact</b><small>By email or on Instagram</small></span><span class="go" aria-hidden="true">→</span></a></div></section>
 </main>

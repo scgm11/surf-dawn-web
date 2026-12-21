@@ -55,10 +55,10 @@ LANG_NAME = {"es": "Español", "en": "English", "pt": "Português"}
 PL = {"G": "Garmin", "A": "Apple Watch", "W": "Wear OS", "I": "iPhone", "D": "Android"}
 ORDER = "GAWID"
 PHONES = "ID"
-PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "coaches", "escuelas", "preguntas", "instalar", "contacto", "prensa")
+PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "coaches", "escuelas", "preguntas", "instalar", "contacto", "prensa", "periodistas")
 TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple": "apple.html", "android": "android.html",
           "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "coaches": "coaches.html", "escuelas": "escuelas.html", "preguntas": "preguntas.html",
-          "instalar": "instalar.html", "contacto": "contacto.html", "prensa": "prensa.html", "picos": "picos/", "camaras": "camaras.html"}
+          "instalar": "instalar.html", "contacto": "contacto.html", "prensa": "prensa.html", "periodistas": "periodistas.html", "picos": "picos/", "camaras": "camaras.html"}
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
 MANUAL = "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"
 # The bar in four groups (the A of the layout's mockups, chosen 15/12/2026 after «no me convence el layout de la web para
@@ -85,21 +85,22 @@ GROUPS = [
         ("preguntas", "lFaq", "Preguntas", "dFaq", "Lo que te estás preguntando", "pregunta"),
         ("manual", "lMan", "Manual", "dMan", "Cómo se usa, en PDF", "libro"),
         ("contacto", "lContact", "Contacto", "dContact", "Por mail o por Instagram", "mensaje"),
-        ("prensa", "lPress", "Prensa", "dPress", "Notas, datos e imágenes para tu nota", "prensa"),
+        ("prensa", "lPress", "Prensa", "dPress", "Las notas sobre Surf Dawn y el kit de prensa", "prensa"),
         ("soporte", "sup", "Soporte", "dSup", "Si algo no anda", "boya")]),
 ]
 ITEM = {p[0]: p for _, _, pages in GROUPS for p in pages}
 ITEM["instalar"] = ("instalar", "lInst", "Instalar", "dInst", "Connect IQ, App Store y Google Play", "instalar")
+ITEM["periodistas"] = ("periodistas", "lKit", "Kit de prensa", "dKit", "Datos, imágenes y contacto para tu nota", "instalar")
 ITEM["index"] = ("index", "lHome", "Inicio", None, "", "")
 # one step back (the crumbs on top of each page: Inicio › … › the page); any other page hangs from Inicio
-UP = {"fotografos": "fotos", "coaches": "entrenar", "escuelas": "coaches"}
+UP = {"fotografos": "fotos", "coaches": "entrenar", "escuelas": "coaches", "periodistas": "prensa"}
 # «Sigue con» at the end of a page, so none ends without a way on (the moments have before and after; the spots, theirs)
 NEXT = {"garmin": ["como", "apple", "android"], "apple": ["como", "garmin", "fotos"], "android": ["como", "garmin", "fotos"],
         "fotos": ["entrenar", "fotografos", "instalar"], "fotografos": ["fotos", "preguntas", "contacto"],
         "entrenar": ["coaches", "fotos", "instalar"], "coaches": ["escuelas", "entrenar", "preguntas"],
         "escuelas": ["coaches", "preguntas", "contacto"], "preguntas": ["como", "instalar", "contacto"],
         "instalar": ["como", "preguntas", "contacto"], "contacto": ["preguntas", "como", "instalar"],
-        "prensa": ["como", "picos", "contacto"],
+        "prensa": ["como", "picos", "contacto"], "periodistas": ["prensa", "como", "contacto"],
         "como": ["garmin", "apple", "android"]}
 
 

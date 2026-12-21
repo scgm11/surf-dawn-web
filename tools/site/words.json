@@ -1553,12 +1553,20 @@
    "pt": "Imprensa"
   },
   "dPress": {
-   "en": "Coverage, facts and images for your story",
-   "pt": "Matérias, dados e imagens para a sua matéria"
+   "en": "Stories about Surf Dawn and the press kit",
+   "pt": "As matérias sobre o Surf Dawn e o kit de imprensa"
   },
   "ctPress": {
    "en": "Writing about surf or tech?",
    "pt": "Escreve sobre surf ou tecnologia?"
+  },
+  "lKit": {
+   "en": "Press kit",
+   "pt": "Kit de imprensa"
+  },
+  "dKit": {
+   "en": "Facts, images and contact for your story",
+   "pt": "Dados, imagens e contato para a sua matéria"
   }
  },
  "fotografos": {
@@ -2264,14 +2272,6 @@
    "en": "To write about Surf Dawn.",
    "pt": "Para escrever sobre o Surf Dawn."
   },
-  "lead": {
-   "en": "The coverage so far, what to know about the app and full-resolution screenshots for your story.",
-   "pt": "O que saiu na imprensa, o que é preciso saber do app e capturas em resolução completa para a sua matéria."
-  },
-  "newsH": {
-   "en": "In the news",
-   "pt": "Na imprensa"
-  },
   "n1p": {
    "en": "How the app was born in Punta del Este, why it is free and what it gives the surfers of Maldonado.",
    "pt": "Como o app nasceu em Punta del Este, por que é grátis e o que ele dá aos surfistas de Maldonado."
@@ -2411,6 +2411,34 @@
   "kVideo": {
    "en": "The app's videos:",
    "pt": "Os vídeos do app:"
+  },
+  "pH1": {
+   "en": "Surf Dawn in the press.",
+   "pt": "O Surf Dawn na imprensa."
+  },
+  "pLead": {
+   "en": "The stories published about Surf Dawn.",
+   "pt": "As matérias que saíram sobre o Surf Dawn."
+  },
+  "wH": {
+   "en": "Writing about Surf Dawn?",
+   "pt": "Vai escrever sobre o Surf Dawn?"
+  },
+  "kitCard": {
+   "en": "Press kit",
+   "pt": "Kit de imprensa"
+  },
+  "kitCardP": {
+   "en": "The facts about the app, full-resolution screenshots and the press email.",
+   "pt": "Os dados do app, capturas em resolução completa e o e-mail para a imprensa."
+  },
+  "kE": {
+   "en": "Press kit",
+   "pt": "Kit de imprensa"
+  },
+  "kLead": {
+   "en": "The facts about the app, full-resolution screenshots for your story and who to write to.",
+   "pt": "Os dados do app, capturas em resolução completa para a sua matéria e para quem escrever."
   }
  }
 }
