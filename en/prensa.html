@@ -39,7 +39,7 @@
 .px h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.06; margin: 0 0 12px; letter-spacing: -.015em; text-wrap: balance; }
 .px h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); margin: 56px 0 16px; }
 .news { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-.news a { display: block; padding: 20px 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--hair); color: inherit; text-decoration: none; }
+.news a { display: block; height: 100%; overflow: hidden; border-radius: 22px; background: var(--card); border: 1px solid var(--hair); color: inherit; text-decoration: none; }
 .news a:hover { border-color: rgba(61, 214, 208, .5); }
 .news .src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--teal); font: 600 .78rem var(--head); letter-spacing: .12em; text-transform: uppercase; }
 .news .lng { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--hair); color: var(--label); letter-spacing: .06em; }
@@ -47,12 +47,20 @@
 .news p { color: var(--label); font-size: .97rem; text-wrap: pretty; }
 .news time { display: block; margin-top: 10px; color: var(--dim); font-size: .9rem; }
 .news { margin-top: 30px; }
+.news .ph { position: relative; }
+.news .ph img { display: block; width: 100%; height: 180px; object-fit: cover; object-position: 50% 45%; }
+.news .cr { position: absolute; right: 12px; bottom: 8px; color: rgba(255, 255, 255, .88); font-size: .72rem; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.news .tx { padding: 18px 22px 20px; }
 .kitcard { display: flex; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 24px; background: radial-gradient(120% 120% at 15% 0%, #17404A 0%, var(--card) 55%); border: 1px solid var(--hair); color: inherit; text-decoration: none; }
 .kitcard:hover { border-color: rgba(61, 214, 208, .5); }
 .kitcard svg { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 14px; background: rgba(61, 214, 208, .14); color: var(--teal); }
 .kitcard b { display: block; font: 600 1.3rem var(--head); }
 .kitcard small { display: block; margin-top: 2px; color: var(--label); font-size: .97rem; text-wrap: pretty; }
 .kitcard .go { margin-left: auto; color: var(--teal); font-size: 1.3rem; }
+@media (min-width: 700px) {
+  .news { grid-template-columns: repeat(2, 1fr); }
+  .news .ph img { height: 200px; }
+}
 @media (min-width: 960px) {
   .px h2 { margin-top: 80px; }
 }
@@ -77,10 +85,11 @@
   <p class="lead">The stories published about Surf Dawn.</p>
   <ul class="news">
     <li><a href="https://correopuntadeleste.com/surf-dawn-una-aplicacion-creada-en-punta-del-este-que-homenajea-a-gonzalo-moratorio/" target="_blank" rel="noopener">
-      <span class="src">Correo de Punta del Este <span class="lng" title="Español">ES</span></span>
+      <div class="ph"><img src="../web/prensa/nota-correo.webp?v=df651e10" width="1000" height="666" alt=""><span class="cr">Photo @vistaleste</span></div>
+      <div class="tx"><span class="src">Correo de Punta del Este <span class="lng" title="Español">ES</span></span>
       <b lang="es">Surf Dawn: una aplicación creada en Punta del Este que homenajea a Gonzalo Moratorio</b>
       <p>How the app was born in Punta del Este, why it is free and what it gives the surfers of Maldonado.</p>
-      <time datetime="2026-12-15">December 15, 2026</time>
+      <time datetime="2026-12-15">December 15, 2026</time></div>
     </a></li>
   </ul>
 
