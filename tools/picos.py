@@ -73,6 +73,10 @@ T = {
   "vEye": "Los picos, en video", "vH": "Mira cómo es antes de ir.", "vSoon": "Muy pronto",
   "vP": "En la app del teléfono, el botón ▶ de la página del pico abre su video: el lugar, lo que hay alrededor y sus olas en varios días. El primero, LA POSTA, en Uruguay.",
   "vAsk": "Haz el video de tu pico", "vAlt": "El video de LA POSTA, con la playa y las rocas desde el aire",
+  "vSee": "Mira el de {name}",
+  # a spot's own film, on its page (21/12/2026, «a los picos con video también ponerles desde YouTube»)
+  "vidE": "El video del pico", "vidH": "Así es {name}.", "vidT": "{name}, el video",
+  "vidBy": "Video de {by}, en el canal de Surf Dawn.", "vidYT": "Ábrelo en YouTube",
   "cams": "Cámaras", "cEye": "Cámaras en vivo", "cH": "El mar ahora, en {n} picos.",
   "cTitle": "Cámaras de surf en vivo: {n} picos en {c} países · Surf Dawn",
   "cDesc": "Las cámaras en vivo de {n} picos de surf, por país. Cada una se abre en la página de su dueño.",
@@ -145,6 +149,9 @@ T = {
   "vEye": "The spots, on video", "vH": "See what it's like before you go.", "vSoon": "Coming soon",
   "vP": "In the phone app, the ▶ button on the spot's page opens its video: the place, what's around and its waves on several days. The first one, LA POSTA, in Uruguay.",
   "vAsk": "Make your spot's video", "vAlt": "The video of LA POSTA, with the beach and the rocks from the air",
+  "vSee": "Watch {name}",
+  "vidE": "The spot's video", "vidH": "This is {name}.", "vidT": "{name}, the video",
+  "vidBy": "Video by {by}, on Surf Dawn's channel.", "vidYT": "Open it on YouTube",
   "cams": "Cameras", "cEye": "Live cams", "cH": "The sea right now, at {n} spots.",
   "cTitle": "Live surf cams: {n} spots in {c} countries · Surf Dawn",
   "cDesc": "Live cams at {n} surf spots, by country. Each one opens on its owner's page.",
@@ -215,6 +222,9 @@ T = {
   "vEye": "Os picos, em vídeo", "vH": "Veja como é antes de ir.", "vSoon": "Em breve",
   "vP": "No app do celular, o botão ▶ da página do pico abre o vídeo dele: o lugar, o que há em volta e as ondas em vários dias. O primeiro, LA POSTA, no Uruguai.",
   "vAsk": "Faça o vídeo do seu pico", "vAlt": "O vídeo de LA POSTA, com a praia e as pedras vistas do alto",
+  "vSee": "Veja o de {name}",
+  "vidE": "O vídeo do pico", "vidH": "Assim é {name}.", "vidT": "{name}, o vídeo",
+  "vidBy": "Vídeo de {by}, no canal do Surf Dawn.", "vidYT": "Abra no YouTube",
   "cams": "Câmeras", "cEye": "Câmeras ao vivo", "cH": "O mar agora, em {n} picos.",
   "cTitle": "Câmeras de surf ao vivo: {n} picos em {c} países · Surf Dawn",
   "cDesc": "As câmeras ao vivo de {n} picos de surf, por país. Cada uma abre na página do seu dono.",
@@ -672,25 +682,48 @@ def cams(d, write, links, rel, css, stamp, paths):
 
 # its style goes in the way in's own <style>: in web/picos.css it would change the version of every spot's page
 VIDEOS_CSS = (".spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }\n"
-              ".spotvideo img { display: block; width: 100%; height: auto; }\n")
+              ".spotvideo img { display: block; width: 100%; height: auto; }\n"
+              ".spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }\n"
+              )
 
 
-def spot_videos(l, root):
+def spot_videos(l, root, films):
     """Los picos, en video (21/12/2026, «agregar lo que falte a la web que es esto de los videos de los picos»): what the
     phones' ▶ on a spot's page opens, with LA POSTA's, the first; how to send one, on Fotógrafos (#video). «Muy pronto»
-    until the phones' version with it is out and LA POSTA's is on the channel."""
+    until the phones' version with it is out. films: [(name, its page from here)] of the spots with a film, played on
+    their page (spot_film): LA POSTA's picture and a button to each."""
     t = T[l]
+    first = films[0][1] if films else None
+    pic = '<img src="%sweb/pico-laposta.webp" width="1200" height="675" alt="%s" loading="lazy">' % (root, html.escape(t["vAlt"]))
+    see = "".join('<a class="btn" href="%s">%s</a>' % (page, esc(t["vSee"].format(name=name))) for name, page in films)
     return ('<section id="videos" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2>'
             '<p class="next"><span class="soon">%s</span><span>%s</span></p>'
-            '<figure class="spotvideo"><img src="%sweb/pico-laposta.webp" width="1200" height="675" alt="%s" loading="lazy"></figure>'
-            '<div class="actions"><a class="btn ghost" href="@fotografos#video">%s</a></div></section>'
-            % (esc(t["vEye"]), esc(t["vH"]), esc(t["vSoon"]), esc(t["vP"]), root, html.escape(t["vAlt"]), esc(t["vAsk"])))
+            '<figure class="spotvideo">%s</figure>'
+            '<div class="actions">%s<a class="btn ghost" href="@fotografos#video">%s</a></div></section>'
+            % (esc(t["vEye"]), esc(t["vH"]), esc(t["vSoon"]), esc(t["vP"]),
+               '<a href="%s">%s</a>' % (first, pic) if first else pic, see, esc(t["vAsk"])))
+
+
+def spot_film(name, film, l):
+    """The spot's film from YouTube (videos/videos.json of the data repo: who made it, its id and address), first on its
+    page. youtube-nocookie and lazy: nothing of YouTube loads before the film is near or played."""
+    t = T[l]
+    who, vid, url = film
+    by = who.split("·")[-1].strip()
+    return ('<section id="video"><span class="eyebrow">%s</span><h2>%s</h2><figure class="spotvideo">'
+            '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen '
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>'
+            '<p class="note">%s <a href="%s" rel="noopener">%s</a></p></section>'
+            % (esc(t["vidE"]), esc(t["vidH"].format(name=name)), vid, html.escape(t["vidT"].format(name=name)),
+               esc(t["vidBy"].format(by=by)), html.escape(url), esc(t["vidYT"])))
 
 
 def build(write, links, rel, stamp):
     """Every spot's page, every zone's and the way in, with site_gen's write (its layout, its languages); the paths,
     for the sitemap. links, rel and stamp are site_gen's too."""
     d = load()
+    films = {spot: (who, vid, url) for spot, who, vid, url in d.get("videos", [])}
     css = lambda path: '<link rel="stylesheet" href="%s%s?v=%s">' % (rel("", path) if "/" in path else "", CSS, stamp(CSS))
     total, n_countries = sum(len(z["s"]) for z in d["regions"].values()), len({z["c"] for z in d["regions"].values()})
     paths, size = [], 0
@@ -725,7 +758,10 @@ def build(write, links, rel, stamp):
                         '<p>%s</p>%s</div>%s</main>'
                         % (crumbs([], t["spots"]), esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), pin(t),
                            esc(t["mapE"]), esc(t["mapH"]), root, world(d, l, path, WIDE), world(d, l, path, NARROW), esc(t["swipe"]), esc(t["mapN"]),
-                           "".join(parts), spot_videos(l, root), root, t["band"], pin(t), app_box(None, l)), path)
+                           "".join(parts), spot_videos(l, root, [(pretty(s[0]), rel("picos/%s/%s.html" % (z["id"].lower(), p), path))
+                                                                 for z in d["regions"].values() for s, p in zip(z["s"], z["pages"])
+                                                                 if "%s/%s" % (z["id"], s[0]) in films]),
+                           root, t["band"], pin(t), app_box(None, l)), path)
     meta = {"nav": "picos", "body": "fot", "og": "web/foto-ola.jpg", "css": VIDEOS_CSS,
             "title": {l: T[l]["iTitle"].format(n=num(total, l), c=n_countries) for l in LANGS}, "desc": {l: T[l]["iDesc"] for l in LANGS}}
     size += write(path, meta, body, css=css(path))
@@ -756,12 +792,13 @@ def build(write, links, rel, stamp):
             path = zdir + p + ".html"
             name = pretty(s[0])
             near = sorted((j for j in range(len(z["s"])) if j != i), key=lambda j: km(s, z["s"][j]))[:8]
+            film = films.get("%s/%s" % (z["id"], s[0]))
             body = {}
             for l in LANGS:
                 t = T[l]
                 chips = "".join('<a href="%s.html">%s<small>%.1f %s</small></a>' % (z["pages"][j], esc(pretty(z["s"][j][0])), km(s, z["s"][j]), t["km"])
                                 for j in near)
-                parts = [face(s, l)]
+                parts = ([spot_film(name, film, l)] if film else []) + [face(s, l)]
                 if z["m"]:
                     parts.append(when(z, l))
                 if z["tw"] and z["tn"]:
@@ -779,6 +816,8 @@ def build(write, links, rel, stamp):
             meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
                     "title": {l: T[l]["title"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS},
                     "desc": {l: T[l]["desc"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
+            if film:
+                meta["css"] = VIDEOS_CSS
             size += write(path, meta, body, css=css(path))
             paths.append(path)
     # a spot or a zone that is gone from the data (renamed, moved to another zone): its page goes too

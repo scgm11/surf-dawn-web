@@ -58,9 +58,14 @@ la web en un minuto.
 - **Los videos de los picos** (desde el 21/12/2026): «Los picos, en video» en la entrada de Picos (`spot_videos()` de
   `tools/picos.py`, con un cuadro del de LA POSTA, `web/pico-laposta.webp`) dice que el pico puede tener su video en la app,
   y «Haz el video de tu pico» en Fotógrafos (`#video`) cómo tiene que ser y cómo se manda desde la app. Las dos van con «Muy
-  pronto» hasta que la versión de los teléfonos que lo trae (la 1.0.26) esté en las tiendas y el de LA POSTA, en el canal:
-  ese día se saca la píldora de las dos y el cuadro puede llevar al video. Su captura (`iphone-video`) es `-screenshots
-  -demo -page spot-sumar-video -spot "UY-MAL/EL EMIR"`.
+  pronto» hasta que la versión de los teléfonos que lo trae (la 1.0.28) esté en las tiendas: ese día se saca la píldora de
+  las dos. Su captura (`iphone-video`) es `-screenshots -demo -page spot-sumar-video -spot "UY-MAL/EL EMIR"`.
+  **Desde el 21/12/2026 la página de cada pico con video lo pasa arriba de todo** («a los picos con video también ponerles
+  desde YouTube»): «El video del pico», insertado desde `youtube-nocookie.com` y con `loading="lazy"`, con quién lo hizo y
+  el enlace a YouTube (`spot_film()`). La lista es `videos/videos.json` del repo de datos, la misma del ▶ de los
+  teléfonos, que `tools/picos_data.py` copia a `picos.json` (clave `videos`). La entrada de Picos lleva a cada uno («Mira
+  el de LA POSTA»). Con un video nuevo en esa lista: `picos_data.py` y el generador, como con los picos
+  (`tools/parity.py picos` de las apps avisa). El estilo va solo en esas páginas (`VIDEOS_CSS`).
 - **Clases** (`clases/index.html`, escrita a mano como Soporte, fuera del sitemap y con `noindex`): el enlace que las
   escuelas y los coaches les mandan a sus alumnos por WhatsApp desde la app (Coaches y escuelas, issue #110 de las apps),
   `surfdawn.app/clases/#<carpeta de Google Drive>`. La carpeta va después del `#`, que el navegador no le manda a ningún
