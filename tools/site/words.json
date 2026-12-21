@@ -1547,6 +1547,18 @@
   "nWidgetD": {
    "en": "Coming soon: the Forecast widget on your home screen, and Android Auto, with today's best spots on your car's map.",
    "pt": "Em breve: o widget da Previsão na sua tela inicial, e o Android Auto, com os melhores lugares de hoje no mapa do carro."
+  },
+  "lPress": {
+   "en": "Press",
+   "pt": "Imprensa"
+  },
+  "dPress": {
+   "en": "Coverage, facts and images for your story",
+   "pt": "Matérias, dados e imagens para a sua matéria"
+  },
+  "ctPress": {
+   "en": "Writing about surf or tech?",
+   "pt": "Escreve sobre surf ou tecnologia?"
   }
  },
  "fotografos": {
@@ -2241,6 +2253,164 @@
   "write": {
    "en": "Message us at @surfdawn.app",
    "pt": "Escreva para @surfdawn.app"
+  }
+ },
+ "prensa": {
+  "e": {
+   "en": "Press",
+   "pt": "Imprensa"
+  },
+  "h1": {
+   "en": "To write about Surf Dawn.",
+   "pt": "Para escrever sobre o Surf Dawn."
+  },
+  "lead": {
+   "en": "The coverage so far, what to know about the app and full-resolution screenshots for your story.",
+   "pt": "O que saiu na imprensa, o que é preciso saber do app e capturas em resolução completa para a sua matéria."
+  },
+  "newsH": {
+   "en": "In the news",
+   "pt": "Na imprensa"
+  },
+  "n1p": {
+   "en": "How the app was born in Punta del Este, why it is free and what it gives the surfers of Maldonado.",
+   "pt": "Como o app nasceu em Punta del Este, por que é grátis e o que ele dá aos surfistas de Maldonado."
+  },
+  "n1d": {
+   "en": "December 15, 2026",
+   "pt": "15 de dezembro de 2026"
+  },
+  "factsH": {
+   "en": "Surf Dawn in a few words",
+   "pt": "O Surf Dawn em poucas palavras"
+  },
+  "fWhatT": {
+   "en": "What it is",
+   "pt": "O que é"
+  },
+  "fWhat": {
+   "en": "The forecast, the session and the coach for surfing, on the watch and on the phone: the best spot each morning, your waves counted in the water, the photos of your waves and your technique frame by frame.",
+   "pt": "A previsão, a sessão e o coach do surf, no relógio e no celular: o melhor pico de cada manhã, as ondas contadas na água, as fotos das suas ondas e a sua técnica quadro a quadro."
+  },
+  "fWhereT": {
+   "en": "Where",
+   "pt": "Onde"
+  },
+  "fWhere": {
+   "en": "Garmin watches (Connect IQ store), iPhone and Apple Watch (App Store), Android phones and Wear OS watches (Google Play).",
+   "pt": "Relógios Garmin (loja Connect IQ), iPhone e Apple Watch (App Store), celulares Android e relógios Wear OS (Google Play)."
+  },
+  "fPriceT": {
+   "en": "Price",
+   "pt": "Preço"
+  },
+  "fPrice": {
+   "en": "Free, with no ads and no accounts: what you save stays on your phone.",
+   "pt": "Grátis, sem anúncios e sem contas: o que você guarda fica no seu celular."
+  },
+  "fSpotsT": {
+   "en": "Spots",
+   "pt": "Picos"
+  },
+  "fSpots": {
+   "en": "Over 2,500 in 63 countries, 75 of them in Uruguay.",
+   "pt": "Mais de 2.500 em 63 países, 75 deles no Uruguai."
+  },
+  "fLangT": {
+   "en": "Languages",
+   "pt": "Idiomas"
+  },
+  "fLang": {
+   "en": "Spanish, English and Portuguese.",
+   "pt": "Espanhol, inglês e português."
+  },
+  "fSinceT": {
+   "en": "Since",
+   "pt": "Desde"
+  },
+  "fSince": {
+   "en": "Started in October 2026; version 1.0 came out in December 2026.",
+   "pt": "Começou em outubro de 2026; a versão 1.0 saiu em dezembro de 2026."
+  },
+  "fWhoT": {
+   "en": "Who made it",
+   "pt": "Quem fez"
+  },
+  "fWho": {
+   "en": "Sebastián Gutiérrez, in Punta del Este, Uruguay. He was CEO of Integra CCS, a contact center software company acquired by IDT.",
+   "pt": "Sebastián Gutiérrez, em Punta del Este, Uruguai. Foi CEO da Integra CCS, uma empresa de software para contact centers comprada pela IDT."
+  },
+  "fWhyT": {
+   "en": "Why it is free",
+   "pt": "Por que é grátis"
+  },
+  "fWhy": {
+   "en": "It is dedicated to Gonzalo Moratorio (1982–2026): Surf Dawn is free in his memory.",
+   "pt": "É dedicado a Gonzalo Moratorio (1982–2026): o Surf Dawn é grátis em sua memória."
+  },
+  "kitH": {
+   "en": "Images for your story",
+   "pt": "Imagens para a sua matéria"
+  },
+  "kitP": {
+   "en": "Screenshots of the app as it is, with no text on top and at full resolution, from the demo mode: a morning at El Emir, Maldonado. You can use them in stories about Surf Dawn.",
+   "pt": "Capturas do app como ele é, sem texto por cima e em resolução completa, do modo demo: uma manhã em El Emir, Maldonado. Você pode usá-las em matérias sobre o Surf Dawn."
+  },
+  "kitPhone": {
+   "en": "On the phone",
+   "pt": "No celular"
+  },
+  "kitWatch": {
+   "en": "On the watch",
+   "pt": "No relógio"
+  },
+  "kForecast": {
+   "en": "Forecast: today's best spot and the ones nearby",
+   "pt": "Previsão: o melhor pico de hoje e os de perto"
+  },
+  "kSpot": {
+   "en": "A spot: the day hour by hour",
+   "pt": "Um pico: o dia hora a hora"
+  },
+  "kSession": {
+   "en": "A session: every wave on the map",
+   "pt": "Uma sessão: cada onda no mapa"
+  },
+  "kTech": {
+   "en": "Your technique: the wave, frame by frame",
+   "pt": "Sua técnica: a onda, quadro a quadro"
+  },
+  "kGuide": {
+   "en": "Surfer's guide: first aid and beach flags",
+   "pt": "Guia do surfista: primeiros socorros e bandeiras"
+  },
+  "kIcon": {
+   "en": "The app icon",
+   "pt": "O ícone do app"
+  },
+  "kGarmin": {
+   "en": "Garmin: the watch face with today's sea",
+   "pt": "Garmin: o mostrador com o mar de hoje"
+  },
+  "kGWaves": {
+   "en": "Garmin: your waves, counted in the water",
+   "pt": "Garmin: as ondas, contadas na água"
+  },
+  "kAW": {
+   "en": "Apple Watch: today's best spot",
+   "pt": "Apple Watch: o melhor pico de hoje"
+  },
+  "kWear": {
+   "en": "Wear OS: the day hour by hour",
+   "pt": "Wear OS: o dia hora a hora"
+  },
+  "kMore": {
+   "en": "Need a surf photo, a photo of the maker or an interview?",
+   "pt": "Precisa de uma foto de surf, uma do autor ou uma entrevista?"
+  },
+  "kVideo": {
+   "en": "The app's videos:",
+   "pt": "Os vídeos do app:"
   }
  }
 }
