@@ -59,6 +59,8 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-sumarse": "sumarse-listo",
           # «Suma tu cámara» with its three steps done (-page camara-lista), on Cámaras (20/12/2026)
           "iphone-camara": "camara-lista",
+          # «El video del pico», the invitation of a spot without one (-page spot-sumar-video), on Fotógrafos (21/12/2026)
+          "iphone-video": "spot-sumar-video",
           # Tus picos with the demo's trips around the world (-screenshots -demo -mundo): the world (-page spots), Bali
           # (-page spots-zona -zona ID-BAL-BUK: the spots you're missing)
           "iphone-viajes": "mundo", "iphone-porconocer": "bali",

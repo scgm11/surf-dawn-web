@@ -1881,6 +1881,70 @@
   "mN": {
    "en": "Both go loose at the top of your Google Drive folder, not inside an album. As JPG, PNG or WebP (not HEIC, the iPhone's photo format), up to 25 MB. To change one, upload another with the same name: the app shows it the next day.",
    "pt": "As duas ficam soltas no topo da sua pasta do Google Drive, não dentro de um álbum. Em JPG, PNG ou WebP (não em HEIC, o formato das fotos do iPhone) e de até 25 MB. Para trocar uma, envie outra com o mesmo nome: o app mostra no dia seguinte."
+  },
+  "v1": {
+   "en": "A short production",
+   "pt": "Uma produção curta"
+  },
+  "v1p": {
+   "en": "2 to 3 minutes, edited, horizontal and with music that can be used on YouTube.",
+   "pt": "De 2 a 3 minutos, editado, horizontal e com música que possa ser usada no YouTube."
+  },
+  "v2": {
+   "en": "The place",
+   "pt": "O lugar"
+  },
+  "v2p": {
+   "en": "The way in, the beach and what's around, from the air if you can.",
+   "pt": "A chegada, a praia e o que há em volta, do alto se você puder."
+  },
+  "v3": {
+   "en": "Its waves",
+   "pt": "As ondas"
+  },
+  "v3p": {
+   "en": "On several days, small and big, with every manoeuvre from start to finish.",
+   "pt": "Em vários dias, pequenas e grandes, com as manobras inteiras."
+  },
+  "v4": {
+   "en": "Your name in the credit",
+   "pt": "Seu nome no crédito"
+  },
+  "v4p": {
+   "en": "No ads or watermarks over the video.",
+   "pt": "Sem publicidade nem marcas-d'água sobre o vídeo."
+  },
+  "vE": {
+   "en": "The spot's video",
+   "pt": "O vídeo do pico"
+  },
+  "vH": {
+   "en": "Do you film waves? Make your spot's video.",
+   "pt": "Você filma ondas? Faça o vídeo do seu pico."
+  },
+  "vP": {
+   "en": "We're looking for a local photographer to present each spot in a small production, not a loose clip of waves. Everyone who opens that spot in the app sees it.",
+   "pt": "Procuramos um fotógrafo local que apresente cada pico numa pequena produção, não um clipe solto de ondas. Quem abre esse pico no app vê o vídeo."
+  },
+  "altVideo": {
+   "en": "The spot's video in Surf Dawn: what it has to be like, the link to the video, your name for the credit and the button to send the request",
+   "pt": "O vídeo do pico no Surf Dawn: como tem que ser, o link do vídeo, seu nome para o crédito e o botão para enviar o pedido"
+  },
+  "vs1": {
+   "en": "You open your spot in the app and tap ⋯ and “Make the spot's video”. It shows on the spots that don't have one yet.",
+   "pt": "Você abre o seu pico no app e toca em ⋯ e «Faça o vídeo do pico». Aparece nos picos que ainda não têm o seu."
+  },
+  "vs2": {
+   "en": "You paste the link to your video: Drive, Dropbox, WeTransfer or YouTube.",
+   "pt": "Você cola o link do seu vídeo: Drive, Dropbox, WeTransfer ou YouTube."
+  },
+  "vs3": {
+   "en": "You put your name or your Instagram for the credit, agree that we upload it to Surf Dawn's YouTube channel and send the request by email.",
+   "pt": "Você põe seu nome ou seu Instagram para o crédito, aceita que a gente publique no canal do YouTube do Surf Dawn e envia o pedido por e-mail."
+  },
+  "vN": {
+   "en": "We watch it all and, if it goes in, it shows on the spot's page with your name, without waiting for a new version of the app.",
+   "pt": "A gente assiste inteiro e, se entrar, aparece na página do pico com o seu nome, sem esperar uma versão nova do app."
   }
  },
  "coaches": {

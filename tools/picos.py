@@ -69,6 +69,10 @@ T = {
             "sursuroeste", "suroeste", "oestesuroeste", "oeste", "oestenoroeste", "noroeste", "nornoroeste"],
   "from8": ["del norte", "del noreste", "del este", "del sureste", "del sur", "del suroeste", "del oeste", "del noroeste"],
   "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  # Los picos, en video (21/12/2026), on the way in
+  "vEye": "Los picos, en video", "vH": "Mira cómo es antes de ir.", "vSoon": "Muy pronto",
+  "vP": "En la app del teléfono, el botón ▶ de la página del pico abre su video: el lugar, lo que hay alrededor y sus olas en varios días. El primero, LA POSTA, en Uruguay.",
+  "vAsk": "Haz el video de tu pico", "vAlt": "El video de LA POSTA, con la playa y las rocas desde el aire",
   "cams": "Cámaras", "cEye": "Cámaras en vivo", "cH": "El mar ahora, en {n} picos.",
   "cTitle": "Cámaras de surf en vivo: {n} picos en {c} países · Surf Dawn",
   "cDesc": "Las cámaras en vivo de {n} picos de surf, por país. Cada una se abre en la página de su dueño.",
@@ -137,6 +141,10 @@ T = {
   "from8": ["from the north", "from the northeast", "from the east", "from the southeast", "from the south", "from the southwest",
             "from the west", "from the northwest"],
   "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  # Los picos, en video (21/12/2026), on the way in
+  "vEye": "The spots, on video", "vH": "See what it's like before you go.", "vSoon": "Coming soon",
+  "vP": "In the phone app, the ▶ button on the spot's page opens its video: the place, what's around and its waves on several days. The first one, LA POSTA, in Uruguay.",
+  "vAsk": "Make your spot's video", "vAlt": "The video of LA POSTA, with the beach and the rocks from the air",
   "cams": "Cameras", "cEye": "Live cams", "cH": "The sea right now, at {n} spots.",
   "cTitle": "Live surf cams: {n} spots in {c} countries · Surf Dawn",
   "cDesc": "Live cams at {n} surf spots, by country. Each one opens on its owner's page.",
@@ -203,6 +211,10 @@ T = {
             "su-sudoeste", "sudoeste", "oés-sudoeste", "oeste", "oés-noroeste", "noroeste", "nor-noroeste"],
   "from8": ["do norte", "do nordeste", "do leste", "do sudeste", "do sul", "do sudoeste", "do oeste", "do noroeste"],
   "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+  # Los picos, en video (21/12/2026), on the way in
+  "vEye": "Os picos, em vídeo", "vH": "Veja como é antes de ir.", "vSoon": "Em breve",
+  "vP": "No app do celular, o botão ▶ da página do pico abre o vídeo dele: o lugar, o que há em volta e as ondas em vários dias. O primeiro, LA POSTA, no Uruguai.",
+  "vAsk": "Faça o vídeo do seu pico", "vAlt": "O vídeo de LA POSTA, com a praia e as pedras vistas do alto",
   "cams": "Câmeras", "cEye": "Câmeras ao vivo", "cH": "O mar agora, em {n} picos.",
   "cTitle": "Câmeras de surf ao vivo: {n} picos em {c} países · Surf Dawn",
   "cDesc": "As câmeras ao vivo de {n} picos de surf, por país. Cada uma abre na página do seu dono.",
@@ -658,6 +670,23 @@ def cams(d, write, links, rel, css, stamp, paths):
     return write(path, meta, body, css=css(path), js='<script src="%s%s?v=%s"></script>' % (root, CAMS_JS, stamp(CAMS_JS)))
 
 
+# its style goes in the way in's own <style>: in web/picos.css it would change the version of every spot's page
+VIDEOS_CSS = (".spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }\n"
+              ".spotvideo img { display: block; width: 100%; height: auto; }\n")
+
+
+def spot_videos(l, root):
+    """Los picos, en video (21/12/2026, «agregar lo que falte a la web que es esto de los videos de los picos»): what the
+    phones' ▶ on a spot's page opens, with LA POSTA's, the first; how to send one, on Fotógrafos (#video). «Muy pronto»
+    until the phones' version with it is out and LA POSTA's is on the channel."""
+    t = T[l]
+    return ('<section id="videos" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2>'
+            '<p class="next"><span class="soon">%s</span><span>%s</span></p>'
+            '<figure class="spotvideo"><img src="%sweb/pico-laposta.webp" width="1200" height="675" alt="%s" loading="lazy"></figure>'
+            '<div class="actions"><a class="btn ghost" href="@fotografos#video">%s</a></div></section>'
+            % (esc(t["vEye"]), esc(t["vH"]), esc(t["vSoon"]), esc(t["vP"]), root, html.escape(t["vAlt"]), esc(t["vAsk"])))
+
+
 def build(write, links, rel, stamp):
     """Every spot's page, every zone's and the way in, with site_gen's write (its layout, its languages); the paths,
     for the sitemap. links, rel and stamp are site_gen's too."""
@@ -692,12 +721,12 @@ def build(write, links, rel, stamp):
                         '<main class="wrap"><section id="mapa"><span class="eyebrow">%s</span><h2>%s</h2><div class="box mapbox">'
                         '<div class="mapscroll"><div class="mapa"><img src="%sweb/mundo.svg" alt="" width="360" height="140">%s%s</div></div>'
                         '<p class="note"><span class="swipe">%s </span>%s <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p></div></section>'
-                        '%s<div class="photoband" style="background-image:url(\'%sweb/foto-espera.jpg\')">'
+                        '%s%s<div class="photoband" style="background-image:url(\'%sweb/foto-espera.jpg\')">'
                         '<p>%s</p>%s</div>%s</main>'
                         % (crumbs([], t["spots"]), esc(t["iEye"]), esc(t["iH"].format(n=num(total, l))), esc(t["iLead"]), pin(t),
                            esc(t["mapE"]), esc(t["mapH"]), root, world(d, l, path, WIDE), world(d, l, path, NARROW), esc(t["swipe"]), esc(t["mapN"]),
-                           "".join(parts), root, t["band"], pin(t), app_box(None, l)), path)
-    meta = {"nav": "picos", "body": "fot", "og": "web/foto-ola.jpg",
+                           "".join(parts), spot_videos(l, root), root, t["band"], pin(t), app_box(None, l)), path)
+    meta = {"nav": "picos", "body": "fot", "og": "web/foto-ola.jpg", "css": VIDEOS_CSS,
             "title": {l: T[l]["iTitle"].format(n=num(total, l), c=n_countries) for l in LANGS}, "desc": {l: T[l]["iDesc"] for l in LANGS}}
     size += write(path, meta, body, css=css(path))
     paths.append(path)
