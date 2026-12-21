@@ -57,6 +57,8 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-album": "album-vistaleste", "iphone-erestu": "foto-album",
           # «Suma tus fotos» with its four steps done (-page sumarse-listo), on Fotógrafos
           "iphone-sumarse": "sumarse-listo",
+          # «Suma tu cámara» with its three steps done (-page camara-lista), on Cámaras (20/12/2026)
+          "iphone-camara": "camara-lista",
           # Tus picos with the demo's trips around the world (-screenshots -demo -mundo): the world (-page spots), Bali
           # (-page spots-zona -zona ID-BAL-BUK: the spots you're missing)
           "iphone-viajes": "mundo", "iphone-porconocer": "bali",

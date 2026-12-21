@@ -75,6 +75,23 @@ T = {
   "cLead": "Toca un punto o abre un país: cada cámara se abre en la página de su dueño, en otra pestaña. En la app del teléfono están en la página de cada pico.",
   "cMapN": "Cada punto es un pico con cámara: tócalo.", "cGo": "Cómo es {name} y cuándo da", "close": "Cerrar",
   "cNote": "Las cámaras son de sus dueños: Surf Dawn solo te lleva a su página. ¿Una no anda o conoces otra?", "cWrite": "Escríbenos",
+  # Suma tu cámara (20/12/2026), under the countries: the app's three steps and its Tu directo en YouTube
+  "jEye": "Suma tu cámara", "jH": "¿Tienes una cámara que mira el mar?", "jSoon": "Muy pronto",
+  "jWhere": "Súmala desde la app: en Ajustes, «Suma tu cámara», o en el menú ⋯ de su pico. Solo YouTube.",
+  "jSteps": [("Tu directo", "Pegas el enlace de tu canal o de tu video en vivo. La app mira que esté en vivo y que se pueda ver dentro de la app; si no, te dice qué cambiar en YouTube."),
+             ("El pico", "El que mira tu cámara: la app te muestra los más cerca, o lo buscas."),
+             ("Tú", "Cómo la nombramos y, si quieres, cómo escribirte. Aceptas que Surf Dawn la muestre en la página del pico y mandas el pedido por mail.")],
+  "jNote": "La revisamos y, si entra, se ve en la app y en esta página sin esperar una versión nueva de la app.",
+  "jAlt": "Suma tu cámara en Surf Dawn: el directo arriba y los tres pasos listos (tu directo, el pico y tú)",
+  "jRules": [("En vivo en YouTube", "Y que deje verse fuera de YouTube: «Permitir inserción» marcado."),
+             ("Que mire el mar", "No una calle ni a la gente."), ("Tuya", "O con el permiso de su dueño.")],
+  "yEye": "Desde cero", "yH": "Tu directo en YouTube, en seis pasos.", "yStudio": "Abrir YouTube Studio",
+  "ySteps": [("La cámara", "Una cámara IP que transmita por RTMP (lo dice su ficha), o una computadora con OBS, que es gratis, tomando la cámara. Que mire el mar, con corriente y buen internet: unos 5 Mbps de subida para 1080p."),
+             ("Prende el vivo en tu canal", "En YouTube Studio, Crear → Emitir en vivo. La primera vez YouTube pide verificar tu cuenta con tu teléfono y tarda hasta 24 horas en habilitarlo."),
+             ("Conecta la cámara", "En Emitir en vivo → Transmisión, copia la URL de transmisión y la clave, y pégalas en la cámara o en OBS. La clave predeterminada no cambia de un directo al otro."),
+             ("Que transmita todo el día", "En la configuración del directo, prende el inicio automático y apaga la detención automática: si se corta la luz o internet, vuelve solo, sin que toques nada."),
+             ("Que se vea fuera de YouTube", "Visibilidad: Pública. En Licencia, deja marcado «Permitir inserción»: sin eso, ninguna app puede mostrarlo."),
+             ("Pega el enlace", "El de tu canal terminado en /live (youtube.com/@tucanal/live): lleva siempre a tu directo de ahora, aunque se corte y vuelva.")],
   "nCams": ("{n} cámara", "{n} cámaras"), "open": "{name}, en otra pestaña",
   "m1": "EFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas y guantes", "to": "{a} a {b}", "allYear": "todo el año",
  },
@@ -126,6 +143,22 @@ T = {
   "cLead": "Tap a dot or open a country: each cam opens on its owner's page, in a new tab. In the phone app they're on each spot's page.",
   "cMapN": "Each dot is a spot with a cam: tap it.", "cGo": "What {name} is like and when it works", "close": "Close",
   "cNote": "The cams belong to their owners: Surf Dawn only takes you to their page. One doesn't work, or you know another?", "cWrite": "Write to us",
+  "jEye": "Add your cam", "jH": "Got a cam looking at the sea?", "jSoon": "Coming soon",
+  "jWhere": "Add it from the app: in Settings, «Add your cam», or in its spot's ⋯ menu. YouTube only.",
+  "jSteps": [("Your live", "You paste the link to your channel or your live video. The app checks that it's live and that it can play inside the app; if not, it tells you what to change on YouTube."),
+             ("The spot", "The one your cam looks at: the app shows you the nearest ones, or you search for it."),
+             ("You", "What we call it and, if you like, how to reach you. You agree that Surf Dawn shows it on the spot's page, and you send the request by email.")],
+  "jNote": "We check it and, if it goes in, it shows in the app and on this page without waiting for a new version of the app.",
+  "jAlt": "Add your cam in Surf Dawn: the live on top and the three steps done (your live, the spot and you)",
+  "jRules": [("Live on YouTube", "And allowed to play outside YouTube: «Allow embedding» checked."),
+             ("Looking at the sea", "Not at a street or at people."), ("Yours", "Or with its owner's permission.")],
+  "yEye": "From scratch", "yH": "Your live on YouTube, in six steps.", "yStudio": "Open YouTube Studio",
+  "ySteps": [("The camera", "An IP camera that streams over RTMP (its specs say so), or a computer running OBS, which is free, taking the camera. Looking at the sea, with power and good internet: about 5 Mbps of upload for 1080p."),
+             ("Turn on live streaming on your channel", "In YouTube Studio, Create → Go live. The first time, YouTube asks you to verify your account with your phone and takes up to 24 hours to turn it on."),
+             ("Connect the camera", "In Go live → Stream, copy the stream URL and the stream key, and paste them in the camera or in OBS. The default key stays the same from one live to the next."),
+             ("Streaming all day", "In the live's settings, turn auto-start on and auto-stop off: if the power or the internet goes out, it comes back by itself, without you touching anything."),
+             ("Playing outside YouTube", "Visibility: Public. Under License, leave «Allow embedding» checked: without it, no app can show it."),
+             ("Paste the link", "Your channel's, ending in /live (youtube.com/@yourchannel/live): it always takes you to your live of the moment, even if it drops and comes back.")],
   "nCams": ("{n} cam", "{n} cams"), "open": "{name}, in a new tab",
   "m1": "JFMAMJJASOND", "lycra": "rash guard", "boots": "boots", "bootsGloves": "boots and gloves", "to": "{a} to {b}", "allYear": "all year",
  },
@@ -176,6 +209,22 @@ T = {
   "cLead": "Toque em um ponto ou abra um país: cada câmera abre na página do seu dono, em outra aba. No app do celular, elas estão na página de cada pico.",
   "cMapN": "Cada ponto é um pico com câmera: toque nele.", "cGo": "Como é {name} e quando funciona", "close": "Fechar",
   "cNote": "As câmeras são dos seus donos: o Surf Dawn só leva você até a página delas. Uma não funciona ou você conhece outra?", "cWrite": "Escreva para nós",
+  "jEye": "Adicione sua câmera", "jH": "Tem uma câmera olhando para o mar?", "jSoon": "Em breve",
+  "jWhere": "Adicione pelo app: em Ajustes, «Adicione sua câmera», ou no menu ⋯ do pico dela. Só YouTube.",
+  "jSteps": [("Sua transmissão", "Você cola o link do seu canal ou do seu vídeo ao vivo. O app confere se está ao vivo e se dá para ver dentro do app; se não, diz o que mudar no YouTube."),
+             ("O pico", "O que a sua câmera olha: o app mostra os mais perto, ou você procura."),
+             ("Você", "Como vamos chamá-la e, se quiser, como falar com você. Você aceita que o Surf Dawn a mostre na página do pico e manda o pedido por e-mail.")],
+  "jNote": "A gente confere e, se entrar, ela aparece no app e nesta página sem esperar uma versão nova do app.",
+  "jAlt": "Adicione sua câmera no Surf Dawn: a transmissão em cima e os três passos prontos (sua transmissão, o pico e você)",
+  "jRules": [("Ao vivo no YouTube", "E liberada para aparecer fora do YouTube: «Permitir incorporação» marcado."),
+             ("Olhando para o mar", "Não para uma rua nem para as pessoas."), ("Sua", "Ou com a permissão do dono.")],
+  "yEye": "Do zero", "yH": "Sua transmissão no YouTube, em seis passos.", "yStudio": "Abrir o YouTube Studio",
+  "ySteps": [("A câmera", "Uma câmera IP que transmita por RTMP (está na ficha dela), ou um computador com o OBS, que é grátis, pegando a câmera. Olhando para o mar, com energia e boa internet: uns 5 Mbps de upload para 1080p."),
+             ("Ative as transmissões no seu canal", "No YouTube Studio, Criar → Transmitir ao vivo. Na primeira vez, o YouTube pede para verificar sua conta com seu telefone e leva até 24 horas para liberar."),
+             ("Conecte a câmera", "Em Transmitir ao vivo → Stream, copie o URL de stream e a chave, e cole na câmera ou no OBS. A chave padrão não muda de uma transmissão para outra."),
+             ("Transmitindo o dia todo", "Nas configurações da transmissão, ative o início automático e desative a interrupção automática: se cair a luz ou a internet, ela volta sozinha, sem você mexer em nada."),
+             ("Aparecendo fora do YouTube", "Visibilidade: Pública. Em Licença, deixe marcado «Permitir incorporação»: sem isso, nenhum app consegue mostrá-la."),
+             ("Cole o link", "O do seu canal terminado em /live (youtube.com/@seucanal/live): leva sempre à sua transmissão do momento, mesmo se cair e voltar.")],
   "nCams": ("{n} câmera", "{n} câmeras"), "open": "{name}, em outra aba",
   "m1": "JFMAMJJASOND", "lycra": "lycra", "boots": "botas", "bootsGloves": "botas e luvas", "to": "{a} a {b}", "allYear": "o ano todo",
  },
@@ -518,6 +567,33 @@ def cam_dots(rows, cls, px, path, rel):
         for i, (z, sp, page, cs) in enumerate(rows))))
 
 
+# the three rules' icons: a live video, the sea, a person
+RULE_ICONS = ['<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+              '<path d="M3 10c2.5-3 5.5-3 8 0s5.5 3 8 0"/><path d="M3 16c2.5-3 5.5-3 8 0s5.5 3 8 0"/>',
+              '<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>']
+STUDIO = "https://studio.youtube.com/"
+
+
+def cam_join(l):
+    """Suma tu cámara (20/12/2026, «en la web esta la info de agregar cam?»): what the phones' Suma tu cámara asks (its
+    three steps, the iPhone's capture with them done: imgs_manual.py's iphone-camara), which cams go in, and Tu directo
+    en YouTube, the app's six steps to go live from nothing. «Muy pronto» until the phones' version with it is out."""
+    t = T[l]
+    step = lambda n, b: '<li><div><b>%s</b><p>%s</p></div></li>' % (esc(n), esc(b))
+    return ('<section id="suma" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2>'
+            '<p class="next"><span class="soon">%s</span><span>%s</span></p>'
+            '<article class="feature"><img class="phone" src="web/iphone-camara-%s.webp" width="440" height="930" alt="%s" loading="lazy">'
+            '<div><ol class="keys">%s</ol><p class="note">%s</p></div></article><div class="rules">%s</div></section>'
+            '<section id="youtube" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2><ol class="keys two">%s</ol>'
+            '<div class="actions"><a class="btn ghost" href="%s" target="_blank" rel="noopener">%s%s</a></div></section>'
+            % (esc(t["jEye"]), esc(t["jH"]), esc(t["jSoon"]), esc(t["jWhere"]), l, html.escape(t["jAlt"]),
+               "".join(step(n, b) for n, b in t["jSteps"]), esc(t["jNote"]),
+               "".join('<div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+                       'stroke-linejoin="round" aria-hidden="true">%s</svg><div><b>%s</b><p>%s</p></div></div>' % (i, esc(n), esc(b))
+                       for i, (n, b) in zip(RULE_ICONS, t["jRules"])),
+               esc(t["yEye"]), esc(t["yH"]), "".join(step(n, b) for n, b in t["ySteps"]), STUDIO, esc(t["yStudio"]), OUT))
+
+
 def cams(d, write, links, rel, css, stamp, paths):
     """camaras.html, next to Picos in the bar (the C of docs/mockups/web/camaras/ in surf-dawn, chosen on 20/12/2026):
     the world big under the title with every spot with a live cam (the data repo's camaras/camaras.json, the phones'
@@ -568,12 +644,12 @@ def cams(d, write, links, rel, css, stamp, paths):
         body[l] = links('<header class="hero camh"><div class="wrap"><div>%s<span class="eyebrow">%s%s</span><h1>%s</h1><p class="lead">%s</p>'
                         '<div class="kmap"><div class="mapscroll"><div class="mapa"><img src="%sweb/mundo.svg" alt="" width="360" height="140">%s%s</div></div>'
                         '<p class="note"><span class="swipe">%s </span>%s <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p></div>'
-                        '</div></div></header><main class="wrap">%s<p class="note camsnote">%s <a href="@contacto">%s</a></p>%s</main>'
+                        '</div></div></header><main class="wrap">%s<p class="note camsnote">%s <a href="@contacto">%s</a></p>%s%s</main>'
                         '<div class="ksheet" role="dialog" aria-labelledby="ksheet-h"><div class="pan"></div></div>'
                         '<script type="application/json" id="camsdata">%s</script>'
                         % (crumbs([], t["cams"]), live, esc(t["cEye"]), esc(t["cH"].format(n=num(len(rows), l))), esc(t["cLead"]),
                            root, cam_dots(rows, "wide", 1000, path, rel), cam_dots(rows, "narrow", 820, path, rel), esc(t["swipe"]), esc(t["cMapN"]),
-                           "".join(parts), esc(t["cNote"]), esc(t["cWrite"]), app_box(None, l),
+                           "".join(parts), esc(t["cNote"]), esc(t["cWrite"]), cam_join(l), app_box(None, l),
                            json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")), path)
     meta = {"nav": "camaras", "body": "fot", "og": "web/foto-ola.jpg",
             "title": {l: T[l]["cTitle"].format(n=num(len(rows), l), c=n_countries) for l in LANGS},

@@ -157,3 +157,22 @@ details.country[open] .chev { transform: rotate(180deg); }
 .camh ~ main .countries { gap: 10px; }
 .camh ~ main details.country[open] { grid-column: 1 / -1; }
 .camsnote { margin-top: 26px; }
+
+/* Suma tu cámara, on camaras.html (20/12/2026): the app's steps by the iPhone, which cams go in, and the six steps on YouTube */
+.camjoin { margin-top: 56px; }
+main.wrap > section.camjoin { max-width: none; }
+.camjoin .feature { margin-top: 26px; }
+@media (min-width: 940px) { .camjoin .feature { grid-template-columns: 1fr 1.1fr; } }
+.camjoin .phone { display: block; max-width: min(300px, 100%); height: auto; margin: 0 auto; filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .5)); }
+.camjoin .keys b { display: block; font: 600 1.05rem var(--head); }
+.camjoin .keys p { color: var(--label); font-size: .95rem; margin: 2px 0 0; text-wrap: pretty; }
+@media (min-width: 760px) { .camjoin .keys.two { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+@media (min-width: 1100px) { .camjoin .keys.two { grid-template-columns: repeat(3, 1fr); } }
+.camjoin .rules { display: grid; gap: 12px; margin-top: 22px; }
+@media (min-width: 760px) { .camjoin .rules { grid-template-columns: repeat(3, 1fr); } }
+.camjoin .rule { display: flex; gap: 14px; padding: 18px; border-radius: 18px; background: rgba(255, 255, 255, .04); border: 1px solid var(--hair); }
+.camjoin .rule svg { flex: none; width: 24px; height: 24px; color: var(--teal); }
+.camjoin .rule b { display: block; font: 600 1.05rem var(--head); }
+.camjoin .rule p { color: var(--label); font-size: .93rem; margin: 2px 0 0; }
+.camjoin .actions { margin-top: 22px; }
+.camjoin .actions .btn svg { width: 16px; height: 16px; margin-left: 6px; vertical-align: -2px; }
