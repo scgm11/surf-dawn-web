@@ -1541,8 +1541,8 @@
    "pt": "Para coaches e escolas: o vídeo dos seus alunos, quadro a quadro"
   },
   "nWidgetI": {
-   "en": "Coming soon: the Forecast widget, on your home screen, in StandBy and in CarPlay.",
-   "pt": "Em breve: o widget da Previsão, na sua tela inicial, no StandBy e no CarPlay."
+   "en": "The Forecast widget, on your home screen, in StandBy and in CarPlay.",
+   "pt": "O widget da Previsão, na sua tela inicial, no StandBy e no CarPlay."
   },
   "nWidgetD": {
    "en": "Coming soon: the Forecast widget on your home screen, and Android Auto, with today's best spots on your car's map.",
@@ -1790,9 +1790,9 @@
    "en": "A photo with the question Is it you? in Surf Dawn",
    "pt": "Uma foto com a pergunta É você? no Surf Dawn"
   },
-  "soon": {
-   "en": "Coming soon",
-   "pt": "Em breve"
+  "soonD": {
+   "en": "Coming soon to Android",
+   "pt": "No Android, em breve"
   },
   "jE": {
    "en": "From the app",

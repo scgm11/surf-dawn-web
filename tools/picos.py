@@ -70,7 +70,7 @@ T = {
   "from8": ["del norte", "del noreste", "del este", "del sureste", "del sur", "del suroeste", "del oeste", "del noroeste"],
   "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
   # Los picos, en video (21/12/2026), on the way in
-  "vEye": "Los picos, en video", "vH": "Mira cómo es antes de ir.", "vSoon": "Muy pronto",
+  "vEye": "Los picos, en video", "vH": "Mira cómo es antes de ir.", "vSoon": "En Android, muy pronto",
   "vP": "En la app del teléfono, el botón ▶ de la página del pico abre su video: el lugar, lo que hay alrededor y sus olas en varios días. El primero, LA POSTA, en Uruguay.",
   "vAsk": "Haz el video de tu pico", "vAlt": "El video de LA POSTA, con la playa y las rocas desde el aire",
   "vSee": "Mira el de {name}",
@@ -84,7 +84,7 @@ T = {
   "cMapN": "Cada punto es un pico con cámara: tócalo.", "cGo": "Cómo es {name} y cuándo da", "close": "Cerrar",
   "cNote": "Las cámaras son de sus dueños: Surf Dawn solo te lleva a su página. ¿Una no anda o conoces otra?", "cWrite": "Escríbenos",
   # Suma tu cámara (20/12/2026), under the countries: the app's three steps and its Tu directo en YouTube
-  "jEye": "Suma tu cámara", "jH": "¿Tienes una cámara que mira el mar?", "jSoon": "Muy pronto",
+  "jEye": "Suma tu cámara", "jH": "¿Tienes una cámara que mira el mar?", "jSoon": "En Android, muy pronto",
   "jWhere": "Súmala desde la app: en Ajustes, «Suma tu cámara», o en el menú ⋯ de su pico. Solo YouTube.",
   "jSteps": [("Tu directo", "Pegas el enlace de tu canal o de tu video en vivo. La app mira que esté en vivo y que se pueda ver dentro de la app; si no, te dice qué cambiar en YouTube."),
              ("El pico", "El que mira tu cámara: la app te muestra los más cerca, o lo buscas."),
@@ -146,7 +146,7 @@ T = {
             "from the west", "from the northwest"],
   "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   # Los picos, en video (21/12/2026), on the way in
-  "vEye": "The spots, on video", "vH": "See what it's like before you go.", "vSoon": "Coming soon",
+  "vEye": "The spots, on video", "vH": "See what it's like before you go.", "vSoon": "Coming soon to Android",
   "vP": "In the phone app, the ▶ button on the spot's page opens its video: the place, what's around and its waves on several days. The first one, LA POSTA, in Uruguay.",
   "vAsk": "Make your spot's video", "vAlt": "The video of LA POSTA, with the beach and the rocks from the air",
   "vSee": "Watch {name}",
@@ -158,7 +158,7 @@ T = {
   "cLead": "Tap a dot or open a country: each cam opens on its owner's page, in a new tab. In the phone app they're on each spot's page.",
   "cMapN": "Each dot is a spot with a cam: tap it.", "cGo": "What {name} is like and when it works", "close": "Close",
   "cNote": "The cams belong to their owners: Surf Dawn only takes you to their page. One doesn't work, or you know another?", "cWrite": "Write to us",
-  "jEye": "Add your cam", "jH": "Got a cam looking at the sea?", "jSoon": "Coming soon",
+  "jEye": "Add your cam", "jH": "Got a cam looking at the sea?", "jSoon": "Coming soon to Android",
   "jWhere": "Add it from the app: in Settings, «Add your cam», or in its spot's ⋯ menu. YouTube only.",
   "jSteps": [("Your live", "You paste the link to your channel or your live video. The app checks that it's live and that it can play inside the app; if not, it tells you what to change on YouTube."),
              ("The spot", "The one your cam looks at: the app shows you the nearest ones, or you search for it."),
@@ -219,7 +219,7 @@ T = {
   "from8": ["do norte", "do nordeste", "do leste", "do sudeste", "do sul", "do sudoeste", "do oeste", "do noroeste"],
   "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
   # Los picos, en video (21/12/2026), on the way in
-  "vEye": "Os picos, em vídeo", "vH": "Veja como é antes de ir.", "vSoon": "Em breve",
+  "vEye": "Os picos, em vídeo", "vH": "Veja como é antes de ir.", "vSoon": "No Android, em breve",
   "vP": "No app do celular, o botão ▶ da página do pico abre o vídeo dele: o lugar, o que há em volta e as ondas em vários dias. O primeiro, LA POSTA, no Uruguai.",
   "vAsk": "Faça o vídeo do seu pico", "vAlt": "O vídeo de LA POSTA, com a praia e as pedras vistas do alto",
   "vSee": "Veja o de {name}",
@@ -231,7 +231,7 @@ T = {
   "cLead": "Toque em um ponto ou abra um país: cada câmera abre na página do seu dono, em outra aba. No app do celular, elas estão na página de cada pico.",
   "cMapN": "Cada ponto é um pico com câmera: toque nele.", "cGo": "Como é {name} e quando funciona", "close": "Fechar",
   "cNote": "As câmeras são dos seus donos: o Surf Dawn só leva você até a página delas. Uma não funciona ou você conhece outra?", "cWrite": "Escreva para nós",
-  "jEye": "Adicione sua câmera", "jH": "Tem uma câmera olhando para o mar?", "jSoon": "Em breve",
+  "jEye": "Adicione sua câmera", "jH": "Tem uma câmera olhando para o mar?", "jSoon": "No Android, em breve",
   "jWhere": "Adicione pelo app: em Ajustes, «Adicione sua câmera», ou no menu ⋯ do pico dela. Só YouTube.",
   "jSteps": [("Sua transmissão", "Você cola o link do seu canal ou do seu vídeo ao vivo. O app confere se está ao vivo e se dá para ver dentro do app; se não, diz o que mudar no YouTube."),
              ("O pico", "O que a sua câmera olha: o app mostra os mais perto, ou você procura."),
@@ -605,11 +605,12 @@ STUDIO = "https://studio.youtube.com/"
 def cam_join(l):
     """Suma tu cámara (20/12/2026, «en la web esta la info de agregar cam?»): what the phones' Suma tu cámara asks (its
     three steps, the iPhone's capture with them done: imgs_manual.py's iphone-camara), which cams go in, and Tu directo
-    en YouTube, the app's six steps to go live from nothing. «Muy pronto» until the phones' version with it is out."""
+    en YouTube, the app's six steps to go live from nothing. The pill: not on Google
+    Play yet."""
     t = T[l]
     step = lambda n, b: '<li><div><b>%s</b><p>%s</p></div></li>' % (esc(n), esc(b))
     return ('<section id="suma" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2>'
-            '<p class="next"><span class="soon">%s</span><span>%s</span></p>'
+            '<p class="next" style="flex-wrap:wrap"><span class="soon">%s</span><span>%s</span></p>'
             '<article class="feature"><img class="phone" src="web/iphone-camara-%s.webp" width="440" height="930" alt="%s" loading="lazy">'
             '<div><ol class="keys">%s</ol><p class="note">%s</p></div></article><div class="rules">%s</div></section>'
             '<section id="youtube" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2><ol class="keys two">%s</ol>'
@@ -697,15 +698,15 @@ VIDEOS_CSS = (".spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius
 
 def spot_videos(l, root, films):
     """Los picos, en video (21/12/2026, «agregar lo que falte a la web que es esto de los videos de los picos»): what the
-    phones' ▶ on a spot's page opens, with LA POSTA's, the first; how to send one, on Fotógrafos (#video). «Muy pronto»
-    until the phones' version with it is out. films: [(name, its page from here)] of the spots with a film, played on
+    phones' ▶ on a spot's page opens, with LA POSTA's, the first; how to send one, on Fotógrafos (#video). The pill:
+    not on Google Play yet. films: [(name, its page from here)] of the spots with a film, played on
     their page (spot_film): LA POSTA's picture and a button to each."""
     t = T[l]
     first = films[0][1] if films else None
     pic = '<img src="%sweb/pico-laposta.webp" width="1200" height="675" alt="%s" loading="lazy">' % (root, html.escape(t["vAlt"]))
     see = "".join('<a class="btn" href="%s">%s</a>' % (page, esc(t["vSee"].format(name=name))) for name, page in films)
     return ('<section id="videos" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2>'
-            '<p class="next"><span class="soon">%s</span><span>%s</span></p>'
+            '<p class="next" style="flex-wrap:wrap"><span class="soon">%s</span><span>%s</span></p>'
             '<figure class="spotvideo">%s</figure>'
             '<div class="actions">%s<a class="btn ghost" href="@fotografos#video">%s</a></div></section>'
             % (esc(t["vEye"]), esc(t["vH"]), esc(t["vSoon"]), esc(t["vP"]),

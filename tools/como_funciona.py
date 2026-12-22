@@ -8,7 +8,7 @@ what has no screen of its own. A screen's devices show Garmin first (then Apple 
 - spot(platforms, (title, line) es, en, pt, soon=False): a numbered callout of a screen (line may be "").
 - card(icon, platforms, (title, line) es, en, pt, soon=False): a small card.
 - Platforms: G Garmin, A Apple Watch, W Wear OS, I iPhone, D Android.
-- soon=True: not in the stores yet («Muy pronto»). Take it off when the version ships.
+- soon=True: not in the stores yet («Muy pronto»). Take it off when the version ships. soon="D": on the iPhone, not on Google Play yet.
 - A screen's devices: (code, picture with {l} for the language, width, height, the spots' places as (x %, y %) in the
   same order as its spots, None where that device doesn't show it[ if that device's screen isn't out
   yet]).
@@ -269,7 +269,7 @@ MOMENTS = [
    card("nube", "GAW", ("Aunque no haya conexión", "A la noche baja el de mañana: avisa igual, con el de anoche."), ("Even with no connection", "At night it downloads tomorrow's: it alerts anyway, with last night's."), ("Mesmo sem conexão", "À noite baixa o de amanhã: avisa igual, com o de ontem à noite.")),
    card("silencio", "GAW", ("Si el día no da, no vibra", "Igual ves el mejor que hay, en rojo."), ("If the day is off, no buzz", "You still see the best there is, in red."), ("Se o dia não dá, não vibra", "Você vê o melhor que tem, em vermelho.")),
    card("capas", "GAW", ("A la vista todo el día", "En la lista de Garmin, el Smart Stack del Apple Watch o un Tile de Wear OS."), ("In view all day", "In Garmin's glances, the Apple Watch's Smart Stack or a Wear OS Tile."), ("À vista o dia todo", "Na lista do Garmin, no Smart Stack do Apple Watch ou num Tile do Wear OS.")),
-   card("widget", "ID", ("El widget de Pronóstico", "El mejor lugar cerca, o el que elijas, con su ventana de hoy, en tu pantalla de inicio. En el iPhone, también en CarPlay."), ("The Forecast widget", "The best spot nearby, or the one you pick, with today's window, on your home screen. On the iPhone, in CarPlay too."), ("O widget da Previsão", "O melhor lugar por perto, ou o que você escolher, com a janela de hoje, na sua tela inicial. No iPhone, também no CarPlay."), soon=True),
+   card("widget", "ID", ("El widget de Pronóstico", "El mejor lugar cerca, o el que elijas, con su ventana de hoy, en tu pantalla de inicio. En el iPhone, también en CarPlay."), ("The Forecast widget", "The best spot nearby, or the one you pick, with today's window, on your home screen. On the iPhone, in CarPlay too."), ("O widget da Previsão", "O melhor lugar por perto, ou o que você escolher, com a janela de hoje, na sua tela inicial. No iPhone, também no CarPlay."), soon="D"),
    card("auto", "D", ("Android Auto", "En la pantalla del auto, los mejores lugares de hoy sobre el mapa, cada uno con su día."), ("Android Auto", "On your car's screen, today's best spots on the map, each with its day."), ("Android Auto", "Na tela do carro, os melhores lugares de hoje no mapa, cada um com o seu dia."), soon=True),
    card("info", "GAW", ("Si no llegó", "Ajustes dice cuándo probó y qué pasó."), ("If it didn't arrive", "Settings says when it tried and what happened."), ("Se não chegou", "Os ajustes dizem quando tentou e o que aconteceu.")),
    card("alarma", "ID", ("Mañana toca", "El teléfono te recuerda los ejercicios 20 minutos antes de la mejor hora."), ("Tomorrow", "The phone reminds you of the exercises 20 minutes before the best hour."), ("Amanhã", "O celular lembra dos exercícios 20 minutos antes da melhor hora.")),
@@ -794,7 +794,7 @@ TX = {
            "desc": "Un día de surf en ocho momentos: la noche antes, al despertar, en la playa, en el agua, al salir, volviendo, en casa y para entrenar. Cada pantalla explicada, en Garmin, Apple Watch, Wear OS, iPhone y Android.",
            "lead": "Un día de surf en ocho momentos, de la noche antes a tu casa. Elige uno y mira qué hace Surf Dawn ahí, pantalla por pantalla.",
            "start": "Empezar: la noche antes →", "see": "Ver cómo →",
-           "soon": "Muy pronto",
+           "soon": "Muy pronto", "soonD": "En Android, muy pronto",
            "step": "Paso %d de %d", "moments": "Los ocho momentos", "screens": "Pantallas", "device": "Aparato",
            "more": "Además", "only": "Solo en", "usual": "Salvo que diga otra cosa:", "prev": "Antes", "next": "Después",
            "endH": "¿Lo pruebas?", "inst": "Instalar gratis",
@@ -804,7 +804,7 @@ TX = {
            "desc": "A surf day in eight moments: the night before, when you wake up, on the beach, in the water, when you come out, on the way back, at home and to train. Every screen explained, on Garmin, Apple Watch, Wear OS, iPhone and Android.",
            "lead": "A surf day in eight moments, from the night before to back home. Pick one and see what Surf Dawn does there, screen by screen.",
            "start": "Start: the night before →", "see": "See how →",
-           "soon": "Coming soon",
+           "soon": "Coming soon", "soonD": "Coming soon to Android",
            "step": "Step %d of %d", "moments": "The eight moments", "screens": "Screens", "device": "Device",
            "more": "Also", "only": "Only on", "usual": "Unless it says otherwise:", "prev": "Before", "next": "After",
            "endH": "Want to try it?", "inst": "Install for free",
@@ -814,7 +814,7 @@ TX = {
            "desc": "Um dia de surf em oito momentos: na noite anterior, ao acordar, na praia, na água, ao sair, voltando, em casa e para treinar. Cada tela explicada, no Garmin, Apple Watch, Wear OS, iPhone e Android.",
            "lead": "Um dia de surf em oito momentos, da noite anterior até em casa. Escolha um e veja o que o Surf Dawn faz ali, tela por tela.",
            "start": "Começar: na noite anterior →", "see": "Ver como →",
-           "soon": "Em breve",
+           "soon": "Em breve", "soonD": "No Android, em breve",
            "step": "Passo %d de %d", "moments": "Os oito momentos", "screens": "Telas", "device": "Aparelho",
            "more": "Também", "only": "Só no", "usual": "Se não disser outra coisa:", "prev": "Antes", "next": "Depois",
            "endH": "Vamos testar?", "inst": "Instalar grátis",

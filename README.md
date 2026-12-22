@@ -62,9 +62,9 @@ la web en un minuto.
   Su estilo va con cada uno y no en `web/site.css`, que cambiaría la versión de todas las páginas.
 - **Los videos de los picos** (desde el 21/12/2026): «Los picos, en video» en la entrada de Picos (`spot_videos()` de
   `tools/picos.py`, con un cuadro del de LA POSTA, `web/pico-laposta.webp`) dice que el pico puede tener su video en la app,
-  y «Haz el video de tu pico» en Fotógrafos (`#video`) cómo tiene que ser y cómo se manda desde la app. Las dos van con «Muy
-  pronto» hasta que la versión de los teléfonos que lo trae (la 1.0.28) esté en las tiendas: ese día se saca la píldora de
-  las dos. Su captura (`iphone-video`) es `-screenshots -demo -page spot-sumar-video -spot "UY-MAL/EL EMIR"`.
+  y «Haz el video de tu pico» en Fotógrafos (`#video`) cómo tiene que ser y cómo se manda desde la app. Las dos, y
+  Suma tu cámara, van con «En Android, muy pronto» desde el 22/12/2026, cuando la 1.0.29 del iPhone salió en el App Store:
+  la píldora se saca cuando Google Play tenga esa versión. Su captura (`iphone-video`) es `-screenshots -demo -page spot-sumar-video -spot "UY-MAL/EL EMIR"`.
   **Desde el 21/12/2026 la página de cada pico con video lo pasa arriba de todo** («a los picos con video también ponerles
   desde YouTube»): «El video del pico», insertado desde `youtube-nocookie.com` y con `loading="lazy"`, con quién lo hizo y
   el enlace a YouTube (`spot_film()`). La lista es `videos/videos.json` del repo de datos, la misma del ▶ de los
@@ -123,7 +123,8 @@ la web en un minuto.
 - **Contacto** (`contacto.html`): el mail `surfdawnapp@gmail.com` y el chat de Instagram (`ig.me/m/surfdawn.app`);
   Soporte sigue siendo el lugar para los errores (los issues de GitHub). Los enlaces al manual (PDF) abren en otra
   pestaña: el generador les pone `target="_blank"` solo (Soporte, a mano).
-- Lo que todavía no está en las tiendas va con la píldora naranja «Muy pronto» (`.soon`, la palabra `soon`): se
+- Lo que todavía no está en las tiendas va con la píldora naranja «Muy pronto» (`.soon`, la palabra `soon`; «En Android,
+  muy pronto», `soonD`, si falta solo ahí: `soon="D"` en Cómo funciona): se
   saca cuando sale la versión (en las páginas, en su fuente de `tools/site/pages/`; en Cómo funciona,
   `soon=True` en `tools/como_funciona.py`, o `SOON` en la imagen de un aparato), y se vuelve a correr el generador.
 - Los videos van en `video/`: el lanzamiento (`lanzamiento_16x9_*` para pantallas anchas, `lanzamiento_9x16_*` en el teléfono) y un corto por plataforma (`corto_garmin|apple|android_*`), en es/en/pt, con su portada `.jpg`. Los arma `tienda-video/` del repo de las apps (`montaje.py`, y `montaje.py web` hace estas copias livianas); los másteres y las tomas de Runway quedan fuera de git, en `~/Desktop/SURFDAWN/SurfDawn-tienda/video/`. El lanzamiento y el día de surf están también en los datos estructurados de Inicio (`VideoObject` en el `ld` de `tools/site/pages/index.html`), cada página con el video que pasa en su idioma (el archivo `_{l}`, su nombre y su descripción, `inLanguage`): hasta el 10/12/2026 `en/` y `pt/` describían el español. Su `uploadDate` lleva hora y zona horaria (`2026-11-23T10:40:22-03:00`, la del commit que subió el video), porque Search Console da por no válida una fecha sola; un video nuevo ahí, igual.

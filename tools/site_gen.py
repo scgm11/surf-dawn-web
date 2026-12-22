@@ -553,7 +553,9 @@ def later(device):
     return len(device) > 5 and device[5].get("soon")
 
 
-def soon_tag(l):
+def soon_tag(l, soon=True):
+    if soon == "D":    # longer: on its own line, under the title
+        return '<span class="soon" style="display:table;margin:4px 0">%s</span>' % esc(TX[l]["soonD"])
     return '<span class="soon">%s</span>' % esc(TX[l]["soon"])
 
 
@@ -666,8 +668,8 @@ def moment(l, idx, m, path, root):
         o.append('<ul class="mcards%s">' % (" fold" if fold else ""))
         for k, c in enumerate(m["cards"]):
             title, line = c[l]
-            o.append('<li class="mcard%s%s">%s<b>%s%s</b><p>%s</p>%s</li>' % (" later" if c["soon"] else "", " extra" if fold and k >= 4 else "",
-                     svg(ICONS[c["icon"]]), esc(title), soon_tag(l) if c["soon"] else "", esc(line), "" if c["p"] == usual else chips(c["p"])))
+            o.append('<li class="mcard%s%s">%s<b>%s%s</b><p>%s</p>%s</li>' % (" later" if c["soon"] is True else "", " extra" if fold and k >= 4 else "",
+                     svg(ICONS[c["icon"]]), esc(title), soon_tag(l, c["soon"]) if c["soon"] else "", esc(line), "" if c["p"] == usual else chips(c["p"])))
         o.append('</ul>')
         if fold:
             o.append('<button type="button" class="cmore">%s%s</button>' % (esc(t["moreN"] % (len(m["cards"]) - 4)), CHEV))
