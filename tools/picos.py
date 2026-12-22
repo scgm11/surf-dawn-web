@@ -557,6 +557,12 @@ def world(d, l, path, how):
 
 # ---- the pages ----
 
+def promise(text, zone):
+    """A page's lead or description; a zone with no normals yet (new: they take the next day's ERA5) promises neither the
+    days of each month nor the wetsuit."""
+    return text if zone["m"] else re.sub(r", (cuántos días|how many days|quantos dias) .*\.$", ".", text)
+
+
 def load():
     d = json.load(open(DATA, encoding="utf-8"))
     for rid, z in d["regions"].items():
@@ -783,10 +789,10 @@ def build(write, links, rel, stamp):
             body[l] = links('<header class="hero"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p></div></div></header>'
                             '<main class="wrap"><div class="list">%s</div>%s</main>'
                             % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower())], z["name"][l]), esc(t["zEye"].format(country=z["country"][l])),
-                               esc(z["name"][l]), esc(t["zLead"].format(n=num(len(z["s"]), l))), rows, app_box(z["name"][l], l)), path)
+                               esc(z["name"][l]), esc(promise(t["zLead"], z).format(n=num(len(z["s"]), l))), rows, app_box(z["name"][l], l)), path)
         meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
                 "title": {l: T[l]["zTitle"].format(zone=z["name"][l], country=z["country"][l]) for l in LANGS},
-                "desc": {l: T[l]["zDesc"].format(n=num(len(z["s"]), l), zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
+                "desc": {l: promise(T[l]["zDesc"], z).format(n=num(len(z["s"]), l), zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
         size += write(path, meta, body, css=css(path))
         paths.append(path)
         # its spots
@@ -813,11 +819,11 @@ def build(write, links, rel, stamp):
                 body[l] = links('<header class="hero"><div class="wrap"><div>%s<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p>'
                                 '<div class="actions"><a class="btn" href="@instalar">%s</a></div></div></div></header><main class="wrap">%s%s</main>'
                                 % (crumbs([(t["spots"], "../"), (z["country"][l], "../#" + z["c"].lower()), (z["name"][l], "./")], name),
-                                   esc(t["eye"].format(zone=z["name"][l], country=z["country"][l])), esc(name), esc(t["lead"]),
+                                   esc(t["eye"].format(zone=z["name"][l], country=z["country"][l])), esc(name), esc(promise(t["lead"], z)),
                                    esc(t["today"]), "".join(parts), app_box(name, l)), path)
             meta = {"nav": "picos", "body": "fot", "og": "web/foto-azul.jpg",
                     "title": {l: T[l]["title"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS},
-                    "desc": {l: T[l]["desc"].format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
+                    "desc": {l: promise(T[l]["desc"], z).format(name=name, zone=z["name"][l], country=z["country"][l]) for l in LANGS}}
             if film:
                 meta["css"] = VIDEOS_CSS
             size += write(path, meta, body, css=css(path))
