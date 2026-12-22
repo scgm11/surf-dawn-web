@@ -191,9 +191,19 @@ def page_alts(body):
 # ---- the shared parts ----
 
 LAYOUT = Template(open(os.path.join(SITE, "layout.html"), encoding="utf-8").read())
+# the wait of a film is Surf Dawn's wave breaking (web/ola.svg) over its poster, not the browser's controls, until it plays;
+# here and not in web/site.css and site.js, whose change is a new version of every page (the 8,600 of the spots too)
 DIALOG = ('<dialog id="video" aria-label="Video">\n  <button class="x" type="button" aria-label="Cerrar" data-t-label="close"><svg viewBox="0 0 24 24" fill="none" '
           'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>\n'
-          '  <video controls playsinline preload="none"></video>\n</dialog>\n')
+          '  <video controls playsinline preload="none"></video>\n</dialog>\n'
+          '<style>dialog#video.wait::after { content: ""; position: absolute; inset: 0; border-radius: 18px; pointer-events: none; '
+          'background: rgba(2, 8, 10, .7) url(web/ola.svg) center / min(44%, 260px) no-repeat; }</style>\n'
+          '<script>(() => {\n'
+          '  const d = document.getElementById("video"), v = d.querySelector("video");\n'
+          '  const wait = on => { d.classList.toggle("wait", on); v.controls = !on; };\n'
+          '  v.addEventListener("loadstart", () => { wait(true); setTimeout(() => { if (v.paused) wait(false); }, 500); });\n'
+          '  for (const e of ["playing", "error", "emptied"]) v.addEventListener(e, () => wait(false));\n'
+          '})();</script>\n')
 
 
 def version():

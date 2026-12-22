@@ -683,7 +683,9 @@ def cams(d, write, links, rel, css, stamp, paths):
 # its style goes in the way in's own <style>: in web/picos.css it would change the version of every spot's page
 VIDEOS_CSS = (".spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }\n"
               ".spotvideo img { display: block; width: 100%; height: auto; }\n"
-              ".spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }\n"
+              ".spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg) center / min(40%, 240px) no-repeat; }\n"   # until YouTube's player paints over it
+              # (light, as its page: a frame of another colour scheme than its document is painted white while it loads)
+              ".spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }\n"
               )
 
 

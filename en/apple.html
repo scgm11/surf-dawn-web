@@ -91,6 +91,13 @@
   <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <video controls playsinline preload="none"></video>
 </dialog>
+<style>dialog#video.wait::after { content: ""; position: absolute; inset: 0; border-radius: 18px; pointer-events: none; background: rgba(2, 8, 10, .7) url(../web/ola.svg?v=e925ca40) center / min(44%, 260px) no-repeat; }</style>
+<script>(() => {
+  const d = document.getElementById("video"), v = d.querySelector("video");
+  const wait = on => { d.classList.toggle("wait", on); v.controls = !on; };
+  v.addEventListener("loadstart", () => { wait(true); setTimeout(() => { if (v.paused) wait(false); }, 500); });
+  for (const e of ["playing", "error", "emptied"]) v.addEventListener(e, () => wait(false));
+})();</script>
 
 <footer>
   <nav class="fmap" aria-label="Surf Dawn"><div><span class="fh">The app</span><a href="como-funciona/"><span>How it works</span></a><a href="fotos.html"><span>Photos</span></a><a href="entrenar.html"><span>Train</span></a><a href="picos/"><span>Spots</span></a><a href="camaras.html"><span>Cameras</span></a></div><div><span class="fh">Watches and phones</span><a href="garmin.html"><span>Garmin</span></a><a href="apple.html" aria-current="page"><span>iPhone and Apple Watch</span></a><a href="android.html"><span>Android and Wear OS</span></a><a href="instalar.html"><span>Install</span></a></div><div><span class="fh">Join in</span><a href="fotografos.html"><span>Photographers</span></a><a href="coaches.html"><span>Coaches</span></a><a href="escuelas.html"><span>Schools</span></a></div><div><span class="fh">Help</span><a href="preguntas.html"><span>Questions</span></a><a class="pdf-link" href="https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual-en.pdf" target="_blank" rel="noopener"><span>Manual</span></a><a href="contacto.html"><span>Contact</span></a><a href="prensa.html"><span>Press</span></a><a href="../support.html#en"><span>Support</span></a></div></nav>

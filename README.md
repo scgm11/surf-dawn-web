@@ -55,6 +55,11 @@ la web en un minuto.
   (`camaras.html#br` la abre). Sale de `camaras/camaras.json` del
   repo de datos, por `tools/picos_data.py` como los picos: correrlo cuando cambie esa lista (`tools/parity.py picos` de
   las apps avisa). La escribe `cams()` de `tools/picos.py`.
+- **La ola que rompe en las esperas** (`web/ola.svg`, desde el 22/12/2026: «usarlo en la web tambien si algo tiene que
+  cargar»): la de los teléfonos, del mismo dibujo (`python3 tools/wave_break.py <acá>/web/ola.svg` en el repo de las apps);
+  un SVG que se mueve solo, quieto con menos movimiento. Va donde la página espera: encima del póster de un video de la web
+  hasta que arranca (`DIALOG` en `tools/site_gen.py`) y detrás del de YouTube de un pico hasta que se pinta, nunca encima.
+  Su estilo va con cada uno y no en `web/site.css`, que cambiaría la versión de todas las páginas.
 - **Los videos de los picos** (desde el 21/12/2026): «Los picos, en video» en la entrada de Picos (`spot_videos()` de
   `tools/picos.py`, con un cuadro del de LA POSTA, `web/pico-laposta.webp`) dice que el pico puede tener su video en la app,
   y «Haz el video de tu pico» en Fotógrafos (`#video`) cómo tiene que ser y cómo se manda desde la app. Las dos van con «Muy
