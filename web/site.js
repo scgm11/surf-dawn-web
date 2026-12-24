@@ -150,7 +150,7 @@
 
   // the films: the launch one and the day wide (tall on a phone held upright), the platform shorts tall, in the page's
   // language
-  const dlg = D.getElementById("video");
+  const dlg = D.querySelector("dialog#video");  // Fotógrafos and the spots with a film have a section#video
   if (dlg) {
     const film = dlg.querySelector("video"), root = P.root || "";
     const open = name => {
