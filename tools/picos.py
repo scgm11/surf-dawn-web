@@ -13,7 +13,8 @@ and the same in en/ and pt/. Written by tools/site_gen.py (build()), with its la
 
 What it says is the apps' own: the swell that comes in straight, 35° each side of the spot's swell window (Score.
 swellClass: «de frente»); the offshore wind, 45° each side of the land (Score.windClass: «terral»); the days that give,
-each month's median of the zone's «lo normal» (Normals, Cómo viene); the wetsuit, Weather.suit with the month's water
+each month's median of the zone's «lo normal» (Normals, Cómo viene), or of the spot's own where it only works with a big
+sea (its least energy, Score.Scale.least); the wetsuit, Weather.suit with the month's water
 and morning air and no wind, as Cómo viene's usual one, named as Suit.name (the hood goes unsaid, as there)."""
 import html
 import json
@@ -38,10 +39,12 @@ T = {
   "howE": "Cómo es", "howH": "Mira al {dir}.",
   "swellT": "El swell que le entra de frente", "swell": "{From}, de {a}° a {b}°.",
   "windT": "El viento terral, el bueno", "seaT": "Con viento del mar", "sea": "{From}: se desarma.",
+  "bigT": "El mar que pide", "big": "Grande: desde {h} m de 9 s. Con menos, no anda.",
   "whenE": "Cuándo hay olas",
   "run": "De {a} a {b}, más de la mitad de los días.", "year": "Todo el año, más de la mitad de los días.",
   "one": "En {a}, más de la mitad de los días.", "best1": "Lo mejor, {a}: {n} días de cada 30.",
   "whenP": "Los días que da, de cada 30, en algún pico de {zone}. Lo mejor: {best}.",
+  "ownP": "Los días que da, de cada 30, en {name}. Lo mejor: {best}.", "ownN": "Con 3 estrellas o más, de {y0} a {y1}.",
   "whenN": "Con 3 estrellas o más, de {y0} a {y1}: lo normal de Cómo viene, en la app del teléfono.",
   "waterE": "El agua", "waterH": "De {lo} °C en {mlo} a {hi} °C en {mhi}.",
   "waterN": "El agua de cada mes de {y0} a {y1}, y el traje que recomienda la app con el aire de la mañana.",
@@ -113,10 +116,12 @@ T = {
   "howE": "What it's like", "howH": "Faces {dir}.",
   "swellT": "The swell that hits it head-on", "swell": "{From}, {a}° to {b}°.",
   "windT": "The offshore wind, the good one", "seaT": "With onshore wind", "sea": "{From}: it gets messy.",
+  "bigT": "The sea it needs", "big": "Big: from {h} m at 9 s. With less, it doesn't work.",
   "whenE": "When there are waves",
   "run": "From {a} to {b}, more than half the days.", "year": "All year, more than half the days.",
   "one": "In {a}, more than half the days.", "best1": "Best in {a}: {n} days out of 30.",
   "whenP": "The days it works, out of every 30, at some spot in {zone}. Best: {best}.",
+  "ownP": "The days it works, out of every 30, at {name}. Best: {best}.", "ownN": "With 3 stars or more, {y0} to {y1}.",
   "whenN": "With 3 stars or more, {y0} to {y1}: your normal in What's coming, in the phone app.",
   "waterE": "The water", "waterH": "From {lo} °C in {mlo} to {hi} °C in {mhi}.",
   "waterN": "Each month's water, {y0} to {y1}, and the wetsuit the app recommends with the morning air.",
@@ -187,10 +192,12 @@ T = {
   "howE": "Como é", "howH": "Voltado para o {dir}.",
   "swellT": "O swell que entra de frente", "swell": "{From}, de {a}° a {b}°.",
   "windT": "O vento terral, o bom", "seaT": "Com vento maral", "sea": "{From}: fica mexido.",
+  "bigT": "O mar que pede", "big": "Grande: a partir de {h} m de 9 s. Com menos, não funciona.",
   "whenE": "Quando tem onda",
   "run": "De {a} a {b}, mais da metade dos dias.", "year": "O ano todo, mais da metade dos dias.",
   "one": "Em {a}, mais da metade dos dias.", "best1": "O melhor, {a}: {n} dias de cada 30.",
   "whenP": "Os dias que dá, de cada 30, em algum pico de {zone}. O melhor: {best}.",
+  "ownP": "Os dias que dá, de cada 30, em {name}. O melhor: {best}.", "ownN": "Com 3 estrelas ou mais, de {y0} a {y1}.",
   "whenN": "Com 3 estrelas ou mais, de {y0} a {y1}: o normal de O que vem aí, no app do celular.",
   "waterE": "A água", "waterH": "De {lo} °C em {mlo} a {hi} °C em {mhi}.",
   "waterN": "A água de cada mês de {y0} a {y1}, e a roupa que o app recomenda com o ar da manhã.",
@@ -381,22 +388,27 @@ def compass(facing, window):
             + '<circle cx="66" cy="66" r="60" fill="none" stroke="rgba(154,171,178,.3)"/></svg>')
 
 
-def face(spot, l):
+def face(spot, l, least=None):
+    """least: the energy in kJ a spot that only works with a big sea starts at (the zone's "mn"), said as the height of
+    9 s waves that have it (1.962 × (m × s)², Score.energy)."""
     t = T[l]
     facing, window = spot[3], spot[4]
     a, b = (window - 35) % 360, (window + 35) % 360
     return ('<section id="como"><span class="eyebrow">%s</span><h2>%s</h2><div class="box face">%s<dl>'
             '<div class="sw"><dt>%s</dt><dd>%s</dd></div><div class="wd"><dt>%s</dt><dd>%s.</dd></div>'
-            '<div class="lk"><dt>%s</dt><dd>%s</dd></div></dl></div></section>'
+            '<div class="lk"><dt>%s</dt><dd>%s</dd></div>%s</dl></div></section>'
             % (esc(t["howE"]), esc(t["howH"].format(dir=dir16(facing, l))), compass(facing, window),
                esc(t["swellT"]), esc(t["swell"].format(From=cap(from8(window, 35, l)), a=a, b=b)),
                esc(t["windT"]), esc(cap(from8(facing + 180, 45, l))),
-               esc(t["seaT"]), esc(t["sea"].format(From=cap(from8(facing, 45, l))))))
+               esc(t["seaT"]), esc(t["sea"].format(From=cap(from8(facing, 45, l)))),
+               "" if least is None else '<div class="lk"><dt>%s</dt><dd>%s</dd></div>'
+               % (esc(t["bigT"]), esc(t["big"].format(h=("%.1f" % (math.sqrt(least / 1.962) / 9)).replace(".0", ""))))))
 
 
-def when(zone, l):
+def when(zone, l, name=None, own=None):
+    """own: the days of spot name alone, where it only works with a big sea; the zone's are of any of its spots."""
     t = T[l]
-    days, names = zone["m"], t["months"]
+    days, names = [math.floor(d + .5) for d in own] if own else zone["m"], t["months"]   # few days: whole, bar and number alike
     first, n = best_run(days)
     top = max(range(12), key=lambda i: days[i])
     if n == 12:
@@ -410,11 +422,13 @@ def when(zone, l):
     most = max(days) or 1
     bars = "".join('<div><b>%d</b><i style="height:%d%%"></i></div>' % (round(d), max(2, round(84 * d / most))) for d in days)
     best = sorted(sorted(range(12), key=lambda i: -days[i])[:3])
+    if own:                                      # few days: a month that only ties with the fourth is not one of the best
+        best = [i for i in best if days[i] > sorted(days)[-4]] or best
     y0, y1 = zone["y"].split("-")
     return ('<section id="cuando"><span class="eyebrow">%s</span><h2>%s</h2><div class="box"><p class="say">%s</p>'
             '<div class="months">%s</div><div class="mnames">%s</div><p class="note">%s</p></div></section>'
-            % (esc(t["whenE"]), esc(h), esc(t["whenP"].format(zone=zone["name"][l], best=said([names[i] for i in best], l))),
-               bars, "".join("<span>%s</span>" % m for m in t["m1"]), esc(t["whenN"].format(y0=y0, y1=y1))))
+            % (esc(t["whenE"]), esc(h), esc(t["ownP" if own else "whenP"].format(name=name, zone=zone["name"][l], best=said([names[i] for i in best], l))),
+               bars, "".join("<span>%s</span>" % m for m in t["m1"]), esc(t["ownN" if own else "whenN"].format(y0=y0, y1=y1))))
 
 
 def water(zone, l):
@@ -807,9 +821,9 @@ def build(write, links, rel, stamp):
                 t = T[l]
                 chips = "".join('<a href="%s.html">%s<small>%.1f %s</small></a>' % (z["pages"][j], esc(pretty(z["s"][j][0])), km(s, z["s"][j]), t["km"])
                                 for j in near)
-                parts = ([spot_film(name, film, l)] if film else []) + [face(s, l)]
+                parts = ([spot_film(name, film, l)] if film else []) + [face(s, l, z.get("mn", {}).get(s[0]))]
                 if z["m"]:
-                    parts.append(when(z, l))
+                    parts.append(when(z, l, name, z.get("own", {}).get(s[0])))
                 if z["tw"] and z["tn"]:
                     parts.append(water(z, l))
                 if near:

@@ -40,7 +40,7 @@ la web en un minuto.
 - **Picos** (`picos/`, issue #109 de las apps, la A de `docs/mockups/web/picos/`, elegida el 15/12/2026): una página
   por pico (`picos/<zona>/<pico>.html`), una por zona y la entrada, para las búsquedas como «olas El Emir». Cada pico dice
   hacia dónde mira, el swell que le entra de frente y el viento terral (las reglas del puntaje de las apps), los días
-  que da cada mes y el agua con su traje (lo normal de su zona, Cómo viene en el teléfono), y los picos cerca. Nada de
+  que da cada mes y el agua con su traje (lo normal de su zona, Cómo viene en el teléfono; un pico que solo anda con mar grande, sus propios días y desde qué mar), y los picos cerca. Nada de
   hoy: lo de hoy, en la app. Salen de `tools/site/picos.json`, que escribe `python3 tools/picos_data.py ~/surf-dawn-data`
   desde el `origin/main` del repo de datos: correrlo cuando cambien los picos o lo normal, y después el generador, que
   borra las páginas de los picos que ya no están. Las páginas y sus textos, en `tools/picos.py`; el estilo, en
