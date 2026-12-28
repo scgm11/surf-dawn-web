@@ -1571,6 +1571,14 @@
   "dKit": {
    "en": "Facts, images and contact for your story",
    "pt": "Dados, imagens e contato para a sua matéria"
+  },
+  "lAmb": {
+   "en": "Ambassadors",
+   "pt": "Ambassadors"
+  },
+  "dAmb": {
+   "en": "Who they are and where they surf",
+   "pt": "Os embaixadores do Surf Dawn"
   }
  },
  "fotografos": {
@@ -2547,6 +2555,88 @@
   "n4d": {
    "en": "December 22, 2026",
    "pt": "22 de dezembro de 2026"
+  }
+ },
+ "ambassadors": {
+  "role": {
+   "en": "Surf Dawn ambassador",
+   "pt": "Embaixador do Surf Dawn"
+  },
+  "home": {
+   "en": "Hometown: Punta del Este, Uruguay",
+   "pt": "Hometown: Punta del Este, Uruguai"
+  },
+  "watch": {
+   "en": "Watch the video",
+   "pt": "Veja o vídeo"
+  },
+  "photo": {
+   "en": "photo @vistaleste",
+   "pt": "foto @vistaleste"
+  },
+  "photos": {
+   "en": "photos @vistaleste",
+   "pt": "fotos @vistaleste"
+  },
+  "c1": {
+   "en": "09.11.2024 · photo @vistaleste",
+   "pt": "09.11.2024 · foto @vistaleste"
+  },
+  "c2": {
+   "en": "La Aguada, 18.11.2026 · photo @vistaleste",
+   "pt": "La Aguada, 18.11.2026 · foto @vistaleste"
+  },
+  "where": {
+   "en": "Where Dushy surfs",
+   "pt": "Onde surfa"
+  },
+  "boards": {
+   "en": "The boards",
+   "pt": "As pranchas"
+  },
+  "b1": {
+   "en": "Full carbon, with Surf Dawn on the board",
+   "pt": "Full carbon, com Surf Dawn na prancha"
+  },
+  "b2": {
+   "en": "The white one",
+   "pt": "A branca"
+  },
+  "film": {
+   "en": "Dushy, Surf Dawn ambassador",
+   "pt": "Dushy, embaixador do Surf Dawn"
+  },
+  "filmBy": {
+   "en": "0:37 · video @vistaleste",
+   "pt": "0:37 · vídeo @vistaleste"
+  },
+  "a1": {
+   "en": "Dushy in profile with the board, looking at the sea",
+   "pt": "Dushy de perfil com a prancha, olhando o mar"
+  },
+  "a2": {
+   "en": "Dushy sitting on the board, waiting for a wave",
+   "pt": "Dushy sentado na prancha, esperando uma onda"
+  },
+  "a3": {
+   "en": "Dushy on a wave, spray flying",
+   "pt": "Dushy numa onda, com a espuma voando"
+  },
+  "a4": {
+   "en": "Dushy on the beach with the black board, with the Surf Dawn sticker",
+   "pt": "Dushy na praia com a prancha preta, com o adesivo do Surf Dawn"
+  },
+  "a5": {
+   "en": "The Surf Dawn sticker on the board",
+   "pt": "O adesivo do Surf Dawn na prancha"
+  },
+  "a6": {
+   "en": "Dushy walking out of the water with the white board",
+   "pt": "Dushy saindo da água com a prancha branca"
+  },
+  "a7": {
+   "en": "Dushy on the lip of a wave",
+   "pt": "Dushy no lábio de uma onda"
   }
  }
 }

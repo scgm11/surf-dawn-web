@@ -71,6 +71,12 @@ la web en un minuto.
   teléfonos, que `tools/picos_data.py` copia a `picos.json` (clave `videos`). La entrada de Picos lleva a cada uno («Mira
   el de LA POSTA»). Con un video nuevo en esa lista: `picos_data.py` y el generador, como con los picos
   (`tools/parity.py picos` de las apps avisa). El estilo va solo en esas páginas (`VIDEOS_CSS`).
+- **Ambassadors** (`ambassadors.html`, en Súmate, desde el 28/12/2026, issue #123 de las apps): los embajadores de Surf Dawn,
+  la C de `docs/mockups/web/riders/` («Como una historia»: una foto por pantalla y una línea en cada una). El primero,
+  Dushy: quién es, su frase, sus picos (cada uno a su página), sus tablas y su video, que se pasa en su lugar desde
+  `youtube-nocookie.com` y no carga nada de YouTube hasta tocarlo (`data-yt`). Sus fotos, `web/amb-<nombre>-*.webp`, son de
+  @vistaleste. Sin inventar: solo lo que dio cada uno. El siguiente va debajo, con sus pantallas y su `id`
+  (`ambassadors.html#<nombre>`); los puntos de la derecha se cuentan a mano, uno por pantalla.
 - **Clases** (`clases/index.html`, escrita a mano como Soporte, fuera del sitemap y con `noindex`): el enlace que las
   escuelas y los coaches les mandan a sus alumnos por WhatsApp desde la app (Coaches y escuelas, issue #110 de las apps),
   `surfdawn.app/clases/#<carpeta de Google Drive>`. La carpeta va después del `#`, que el navegador no le manda a ningún

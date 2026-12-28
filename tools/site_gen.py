@@ -55,9 +55,9 @@ LANG_NAME = {"es": "Español", "en": "English", "pt": "Português"}
 PL = {"G": "Garmin", "A": "Apple Watch", "W": "Wear OS", "I": "iPhone", "D": "Android"}
 ORDER = "GAWID"
 PHONES = "ID"
-PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "coaches", "escuelas", "preguntas", "instalar", "contacto", "prensa", "periodistas")
+PAGES = ("index", "garmin", "apple", "android", "fotos", "fotografos", "entrenar", "coaches", "escuelas", "preguntas", "instalar", "contacto", "prensa", "periodistas", "ambassadors")
 TARGET = {"index": "", "como": "como-funciona/", "garmin": "garmin.html", "apple": "apple.html", "android": "android.html",
-          "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "coaches": "coaches.html", "escuelas": "escuelas.html", "preguntas": "preguntas.html",
+          "fotos": "fotos.html", "fotografos": "fotografos.html", "entrenar": "entrenar.html", "coaches": "coaches.html", "escuelas": "escuelas.html", "ambassadors": "ambassadors.html", "preguntas": "preguntas.html",
           "instalar": "instalar.html", "contacto": "contacto.html", "prensa": "prensa.html", "periodistas": "periodistas.html", "picos": "picos/", "camaras": "camaras.html"}
 TARGET.update({"m/" + m["id"]: "como-funciona/%s.html" % m["id"] for m in MOMENTS})
 MANUAL = "https://scgm11.github.io/surf-dawn-data/manual/Surf-Dawn-manual.pdf"
@@ -80,7 +80,8 @@ GROUPS = [
     ("gJoin", "Súmate", [
         ("fotografos", "lPhot", "Fotógrafos", "dPhot", "Tus fotos, al lado de la ola de cada surfista", "lente"),
         ("coaches", "lCoach", "Coaches", "dCoach", "El video de tus alumnos, cuadro por cuadro", "video"),
-        ("escuelas", "lSchool", "Escuelas", "dSchool", "Las clases de tus alumnos, en su teléfono", "escuela")]),
+        ("escuelas", "lSchool", "Escuelas", "dSchool", "Las clases de tus alumnos, en su teléfono", "escuela"),
+        ("ambassadors", "lAmb", "Ambassadors", "dAmb", "Los embajadores de Surf Dawn", "olas")]),
     ("gHelp", "Ayuda", [
         ("preguntas", "lFaq", "Preguntas", "dFaq", "Lo que te estás preguntando", "pregunta"),
         ("manual", "lMan", "Manual", "dMan", "Cómo se usa, en PDF", "libro"),
@@ -101,6 +102,7 @@ NEXT = {"garmin": ["como", "apple", "android"], "apple": ["como", "garmin", "fot
         "escuelas": ["coaches", "preguntas", "contacto"], "preguntas": ["como", "instalar", "contacto"],
         "instalar": ["como", "preguntas", "contacto"], "contacto": ["preguntas", "como", "instalar"],
         "prensa": ["como", "picos", "contacto"], "periodistas": ["prensa", "como", "contacto"],
+        "ambassadors": ["picos", "fotos", "instalar"],
         "como": ["garmin", "apple", "android"]}
 
 
