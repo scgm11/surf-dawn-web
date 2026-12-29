@@ -108,6 +108,10 @@ la web en un minuto.
   «como tu ★★★★ del 7 feb» (`iphone-gemela`, `androidf-gemela`) se rehicieron el 3/12/2026 con las barras de la 0.9.38
   y la 0.2.15, del mismo demo (EL EMIR, 05:50): `-page forecast` y `-page gemela` (en Android `--es page gemela`); en
   `--capturas`, `forecast` y `gemela`.
+  El 28/12/2026 se rehicieron con la costa de cada pico en lugar de la rosa (1.0.37), con la página del pico
+  (`iphone-pico`, `androidf-pico`: `-page spot`) y la de un día flojo (`-pocomar`: `-page spot -day 2`), y se sumó la de
+  comparar picos (`iphone-comparar`, `androidf-comparar`: `-page comparar -comparar <ids>`), con «Muy pronto» hasta que la
+  1.0.37 esté en las tiendas; en `--capturas`, `spot`, `spot-poco-mar` y `comparar`.
   El clip del mapa de Inicio (`video/mapa_<idioma>.mp4`, 480 x 600, ~230 KB, con su poster `.jpg`) es una grabación de
   `-page tiempo -capa waves` (las rayitas en movimiento, `simctl io recordVideo`) recortada a 4:5 con ffmpeg; carga como
   los de los momentos (`video[data-clip]`), nunca con reducir movimiento o ahorro de datos. Lo que

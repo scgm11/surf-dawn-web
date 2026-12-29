@@ -73,6 +73,8 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-viento": "tiempo-viento", "iphone-swell": "tiempo-swell",
           # the sheet the «como tu ★★★★ del 7 feb» chip opens, in the demo (-page gemela)
           "iphone-gemela": "gemela",
+          # Comparar (28/12/2026, 1.0.37): EL EMIR, EL MARTILLO and LA BOYA (-page comparar, watchos/tools/manual_shots.sh)
+          "iphone-comparar": "comparar",
           # the coach with AI (-screenshots -demo -coach-ai phone: the phone's own model answers, with the coach's words):
           # a session's Coach page (-page session-coach), its conversation with the focus's question asked (-page
           # coach-chat, then the first question touched), Tu foco (train-foco, the page the Entrenar card opens) and Ajustes → Coach
@@ -85,7 +87,7 @@ IPHONE = {"iphone-pronostico": "forecast", "iphone-mapa": "tiempo", "iphone-sesi
           "iphone-tecnica": "tecnica-uno", "iphone-rodilla": "tecnica-rodilla", "iphone-antes": "tecnica-antes", "iphone-ola": "wave"}
 ANDROID = {"android-pronostico": "forecast"}
 # the whole screen, in a phone of its own (androidf-*: not cut like the home page's)
-ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-gemela": "gemela", "androidf-pico": "spot", "androidf-mapa": "tiempo",
+ANDROID_FULL = {"androidf-pronostico": "forecast", "androidf-gemela": "gemela", "androidf-comparar": "comparar", "androidf-pico": "spot", "androidf-mapa": "tiempo",
                 "androidf-outlook": "outlook", "androidf-sesion": "session", "androidf-fotos": "fotos-dia",
                 "androidf-records": "records", "androidf-entrenar": "train", "androidf-sesiones": "sessions", "androidf-pocomar": "spot-poco-mar",
                 "androidf-anio": "anio-mes", "androidf-mispicos": "profile",
