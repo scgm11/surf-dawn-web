@@ -45,6 +45,7 @@ T = {
   "one": "En {a}, más de la mitad de los días.", "best1": "Lo mejor, {a}: {n} días de cada 30.",
   "whenP": "Los días que da, de cada 30, en algún pico de {zone}. Lo mejor: {best}.",
   "ownP": "Los días que da, de cada 30, en {name}. Lo mejor: {best}.", "ownN": "Con 3 estrellas o más, de {y0} a {y1}.",
+  "rare": "Muy pocos días al año.", "ownR": "Los días que da, de cada 30, en {name}: casi ninguno.",
   "whenN": "Con 3 estrellas o más, de {y0} a {y1}: lo normal de Cómo viene, en la app del teléfono.",
   "waterE": "El agua", "waterH": "De {lo} °C en {mlo} a {hi} °C en {mhi}.",
   "waterN": "El agua de cada mes de {y0} a {y1}, y el traje que recomienda la app con el aire de la mañana.",
@@ -122,6 +123,7 @@ T = {
   "one": "In {a}, more than half the days.", "best1": "Best in {a}: {n} days out of 30.",
   "whenP": "The days it works, out of every 30, at some spot in {zone}. Best: {best}.",
   "ownP": "The days it works, out of every 30, at {name}. Best: {best}.", "ownN": "With 3 stars or more, {y0} to {y1}.",
+  "rare": "Very few days a year.", "ownR": "The days it works, out of every 30, at {name}: hardly any.",
   "whenN": "With 3 stars or more, {y0} to {y1}: your normal in What's coming, in the phone app.",
   "waterE": "The water", "waterH": "From {lo} °C in {mlo} to {hi} °C in {mhi}.",
   "waterN": "Each month's water, {y0} to {y1}, and the wetsuit the app recommends with the morning air.",
@@ -198,6 +200,7 @@ T = {
   "one": "Em {a}, mais da metade dos dias.", "best1": "O melhor, {a}: {n} dias de cada 30.",
   "whenP": "Os dias que dá, de cada 30, em algum pico de {zone}. O melhor: {best}.",
   "ownP": "Os dias que dá, de cada 30, em {name}. O melhor: {best}.", "ownN": "Com 3 estrelas ou mais, de {y0} a {y1}.",
+  "rare": "Muito poucos dias no ano.", "ownR": "Os dias que dá, de cada 30, em {name}: quase nenhum.",
   "whenN": "Com 3 estrelas ou mais, de {y0} a {y1}: o normal de O que vem aí, no app do celular.",
   "waterE": "A água", "waterH": "De {lo} °C em {mlo} a {hi} °C em {mhi}.",
   "waterN": "A água de cada mês de {y0} a {y1}, e a roupa que o app recomenda com o ar da manhã.",
@@ -418,7 +421,7 @@ def when(zone, l, name=None, own=None):
     elif n == 1:
         h = t["one"].format(a=names[first])
     else:
-        h = t["best1"].format(a=names[top], n=round(days[top]))
+        h = t["rare"] if own and max(days) <= 1 else t["best1"].format(a=names[top], n=round(days[top]))
     most = max(days) or 1
     bars = "".join('<div><b>%d</b><i style="height:%d%%"></i></div>' % (round(d), max(2, round(84 * d / most))) for d in days)
     best = sorted(sorted(range(12), key=lambda i: -days[i])[:3])
@@ -427,7 +430,7 @@ def when(zone, l, name=None, own=None):
     y0, y1 = zone["y"].split("-")
     return ('<section id="cuando"><span class="eyebrow">%s</span><h2>%s</h2><div class="box"><p class="say">%s</p>'
             '<div class="months">%s</div><div class="mnames">%s</div><p class="note">%s</p></div></section>'
-            % (esc(t["whenE"]), esc(h), esc(t["ownP" if own else "whenP"].format(name=name, zone=zone["name"][l], best=said([names[i] for i in best], l))),
+            % (esc(t["whenE"]), esc(h), esc(t[("ownP" if max(days) else "ownR") if own else "whenP"].format(name=name, zone=zone["name"][l], best=said([names[i] for i in best], l))),
                bars, "".join("<span>%s</span>" % m for m in t["m1"]), esc(t["ownN" if own else "whenN"].format(y0=y0, y1=y1))))
 
 
