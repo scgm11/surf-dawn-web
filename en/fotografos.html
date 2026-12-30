@@ -96,6 +96,12 @@
   .pcard.empty { border: 1.5px dashed rgba(61, 214, 208, .45); background: rgba(61, 214, 208, .04); align-items: center; justify-content: center; text-align: center; padding: 28px 20px; min-height: 260px; }
   .plus { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgba(61, 214, 208, .14); color: var(--teal); margin-bottom: 14px; }
   .plus svg { width: 28px; height: 28px; }
+.spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }
+.spotvideo img { display: block; width: 100%; height: auto; }
+.spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg?v=e925ca40) center / min(40%, 240px) no-repeat; }
+.spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }
+.spotvideo.tut { margin-bottom: 0; }
+.spotvideo.tut + .note { margin: 12px 0 30px; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -175,6 +181,7 @@
     <span class="eyebrow">From the app</span>
     <h2>Join in four steps.</h2>
     <p class="next"><span>In Photos, «Are you a photographer? Add your photos»: the app checks your folder while you set it up and, with the four steps done, writes the request.</span></p>
+    <figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/61vqb6RvQsE" title="How to add your photos to Surf Dawn, step by step" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="note">The step by step, from scratch, in 6:54 minutes. <a href="https://youtu.be/61vqb6RvQsE" target="_blank" rel="noopener">Watch it on YouTube</a></p>
     <article class="feature">
       <img class="phone" src="../web/iphone-sumarse-en.webp?v=32aeea83" width="440" height="930" alt="Add your photos in Surf Dawn, with the four steps done (your folder, public and view-only, it&#x27;s yours and you), your logo and cover, and how you look in Photos" loading="lazy">
       <div>

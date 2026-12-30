@@ -15,6 +15,7 @@
   (each page gets only the ones it uses); tools/site/alts.json: the pictures' alt in the three languages.
 - tools/picos.py: a page for every surf spot (picos/<zone>/<spot>.html), every zone's and the way in (picos/), out of
   tools/site/picos.json, which tools/picos_data.py writes out of the data repo (run it when the spots change there).
+- tools/tutoriales.py: the step by step films on YouTube; <!--TUTORIAL name--> in a page is the one of its language.
 - tools/como_funciona.py: «Cómo funciona», a surf day in eight moments, each its own page (como-funciona/<moment>.html)
   with its screens explained, plus the way in (como-funciona/index.html). The texts of those pages are written whole in
   each language (data-l blocks), straight from there.
@@ -47,6 +48,7 @@ SITE = os.path.join(HERE, "site")
 sys.path.insert(0, HERE)
 from como_funciona import MOMENTS, TX, ICONS, GLYPH, DAY  # noqa: E402
 from clips import CLIPS  # noqa: E402
+import tutoriales  # noqa: E402
 
 LANGS = ("es", "en", "pt")
 PREFIX = {"es": "", "en": "en/", "pt": "pt/"}  # where each language's pages are
@@ -475,6 +477,11 @@ def structured(meta, path, l):
     return '<script type="application/ld+json">\n%s\n</script>' % json.dumps(data, indent=1, ensure_ascii=False)
 
 
+def film_css():
+    import picos
+    return picos.VIDEOS_CSS + tutoriales.CSS
+
+
 def write(path, meta, body, extra_words=None, css="", js="", head=""):
     """path: from the site's root (the Spanish page; en/ and pt/ get theirs); meta: the page's comment (title, desc, nav,
     og, words, body); body: the page's part, in Spanish with its data-t words, or already written in each language
@@ -486,11 +493,13 @@ def write(path, meta, body, extra_words=None, css="", js="", head=""):
     size = 0
     for l in LANGS:
         part = body[l] if isinstance(body, dict) else body
+        films = re.findall(r"<!--TUTORIAL (\w+)-->", part)
+        part = re.sub(r"<!--TUTORIAL (\w+)-->", lambda m: tutoriales.film(m[1], l), part)
         lay = LAYOUT.safe_substitute(
             title=esc(meta["title"][l]), desc=attr(meta["desc"][l]),
             ogtitle=attr(meta.get("ogtitle", meta["title"]["es"]) if l == "es" else meta["title"][l]),
             ogimage=meta.get("og", "web/foto-arriba.jpg"),
-            root=root, v=V, head=head + meta.get("head", "") + structured(meta, path, l), css=css + (("<style>\n" + meta["css"] + "</style>") if meta.get("css") else ""),
+            root=root, v=V, head=head + meta.get("head", "") + structured(meta, path, l), css=css + (("<style>\n" + meta.get("css", "") + (film_css() if films else "") + "</style>") if meta.get("css") or films else ""),
             bodyclass=meta.get("body", "page"), sprite=sprite() if "#gl-" in part else "",
             links=nav_links(here, root), flinks=foot_links(here),
             home="@index", install="@instalar", installcur=' aria-current="page"' if here == "instalar" else "",

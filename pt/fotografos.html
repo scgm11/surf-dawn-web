@@ -96,6 +96,12 @@
   .pcard.empty { border: 1.5px dashed rgba(61, 214, 208, .45); background: rgba(61, 214, 208, .04); align-items: center; justify-content: center; text-align: center; padding: 28px 20px; min-height: 260px; }
   .plus { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgba(61, 214, 208, .14); color: var(--teal); margin-bottom: 14px; }
   .plus svg { width: 28px; height: 28px; }
+.spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }
+.spotvideo img { display: block; width: 100%; height: auto; }
+.spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg?v=e925ca40) center / min(40%, 240px) no-repeat; }
+.spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }
+.spotvideo.tut { margin-bottom: 0; }
+.spotvideo.tut + .note { margin: 12px 0 30px; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -175,6 +181,7 @@
     <span class="eyebrow">Pelo app</span>
     <h2>Você entra em quatro passos.</h2>
     <p class="next"><span>Em Fotos, «Você é fotógrafo? Adicione suas fotos»: o app revisa a sua pasta enquanto você a prepara e, com os quatro passos prontos, monta o pedido.</span></p>
+    <figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/e6h8pF1g_ek" title="Como adicionar suas fotos ao Surf Dawn, passo a passo" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="note">O passo a passo, do zero, em 7:13 minutos. <a href="https://youtu.be/e6h8pF1g_ek" target="_blank" rel="noopener">Ver no YouTube</a></p>
     <article class="feature">
       <img class="phone" src="../web/iphone-sumarse-pt.webp?v=2c974bb7" width="440" height="930" alt="Adicione suas fotos no Surf Dawn, com os quatro passos prontos (sua pasta, pública e somente leitura, é sua e você), seu logo e sua capa, e como você aparece em Fotos" loading="lazy">
       <div>

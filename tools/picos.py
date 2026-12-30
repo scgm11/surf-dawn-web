@@ -625,7 +625,7 @@ def cam_join(l):
     step = lambda n, b: '<li><div><b>%s</b><p>%s</p></div></li>' % (esc(n), esc(b))
     return ('<section id="suma" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2>'
             '<p class="next" style="flex-wrap:wrap"><span class="soon">%s</span><span>%s</span></p>'
-            '<article class="feature"><img class="phone" src="web/iphone-camara-%s.webp" width="440" height="930" alt="%s" loading="lazy">'
+            '<!--TUTORIAL camara--><article class="feature"><img class="phone" src="web/iphone-camara-%s.webp" width="440" height="930" alt="%s" loading="lazy">'
             '<div><ol class="keys">%s</ol><p class="note">%s</p></div></article><div class="rules">%s</div></section>'
             '<section id="youtube" class="camjoin"><span class="eyebrow">%s</span><h2>%s</h2><ol class="keys two">%s</ol>'
             '<div class="actions"><a class="btn ghost" href="%s" target="_blank" rel="noopener">%s%s</a></div></section>'

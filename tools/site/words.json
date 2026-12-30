@@ -2171,6 +2171,14 @@
   "ssP": {
    "en": "A Google Drive folder per student, and they watch it in Surf Dawn. And surfers in your country ask you for classes.",
    "pt": "Uma pasta do Google Drive por aluno, e ele vê no Surf Dawn. E os surfistas do seu país pedem aulas para você."
+  },
+  "joinH": {
+   "en": "Join as a coach, no school needed",
+   "pt": "Entre como coach, sem precisar de escola"
+  },
+  "joinP": {
+   "en": "Surfers in your country find you in the app and ask you for classes, and your students see the videos of each one on their phone.",
+   "pt": "Os surfistas do seu país te encontram no app e pedem aulas, e seus alunos veem os vídeos de cada uma no celular."
   }
  },
  "escuelas": {

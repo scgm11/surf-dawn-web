@@ -70,6 +70,12 @@
   .ab { grid-template-columns: 300px 1fr; gap: 48px; }
   .know { grid-template-columns: 1fr 1fr; gap: 26px 40px; }
 }
+.spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }
+.spotvideo img { display: block; width: 100%; height: auto; }
+.spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg?v=e925ca40) center / min(40%, 240px) no-repeat; }
+.spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }
+.spotvideo.tut { margin-bottom: 0; }
+.spotvideo.tut + .note { margin: 12px 0 30px; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -115,6 +121,10 @@
   <div class="ab"><img src="../web/iphone-antes-en.webp?v=1f832717" width="440" height="930" alt="Then and now: the first analysis and the latest, side by side, with what got better and what repeats, on the iPhone" loading="lazy">
     <div><p>The phone's first analysis and its latest, side by side: what got better, what keeps coming back and what's fine now.</p></div></div>
   <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span>Uruguay · photos @vistaleste</span></span>
+
+  <h2 id="sumate">Join as a coach, no school needed</h2>
+  <p class="lead">Surfers in your country find you in the app and ask you for classes, and your students see the videos of each one on their phone.</p>
+  <figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/P_Lw7to345I" title="How to join Surf Dawn as a coach, step by step" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="note">The step by step, from scratch, in 6:20 minutes. <a href="https://youtu.be/P_Lw7to345I" target="_blank" rel="noopener">Watch it on YouTube</a></p>
 
   <h2>Good to know</h2>
   <ul class="know">

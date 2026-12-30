@@ -74,6 +74,12 @@
 .know b { display: block; font: 600 1.08rem/1.25 var(--head); }
 .know p { color: var(--label); font-size: .95rem; margin-top: 2px; text-wrap: pretty; }
 @media (min-width: 860px) { .know { grid-template-columns: 1fr 1fr; gap: 26px 40px; } }
+.spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }
+.spotvideo img { display: block; width: 100%; height: auto; }
+.spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg?v=e925ca40) center / min(40%, 240px) no-repeat; }
+.spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }
+.spotvideo.tut { margin-bottom: 0; }
+.spotvideo.tut + .note { margin: 12px 0 30px; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -134,6 +140,7 @@
   <section id="sumate">
     <span class="eyebrow">Desde la app</span>
     <h2>Te sumas en tres pasos.</h2>
+    <figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/aAUZ-Sa8nSc" title="Cómo sumar tu escuela a Surf Dawn, paso a paso" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="note">El paso a paso, desde cero, en 6:32 minutos. <a href="https://youtu.be/aAUZ-Sa8nSc" target="_blank" rel="noopener">Verlo en YouTube</a></p>
     <article class="feature">
       <img class="phone" src="web/iphone-escuela-alta-es.webp?v=3524c960" width="440" height="930" alt="Suma tu escuela en Surf Dawn: tu escuela, tu Google Drive y tú" loading="lazy">
       <div>

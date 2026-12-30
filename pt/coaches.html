@@ -70,6 +70,12 @@
   .ab { grid-template-columns: 300px 1fr; gap: 48px; }
   .know { grid-template-columns: 1fr 1fr; gap: 26px 40px; }
 }
+.spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }
+.spotvideo img { display: block; width: 100%; height: auto; }
+.spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg?v=e925ca40) center / min(40%, 240px) no-repeat; }
+.spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }
+.spotvideo.tut { margin-bottom: 0; }
+.spotvideo.tut + .note { margin: 12px 0 30px; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -115,6 +121,10 @@
   <div class="ab"><img src="../web/iphone-antes-pt.webp?v=fa482351" width="440" height="930" alt="Antes e agora: a primeira análise e a última, lado a lado, com o que melhorou e o que se repete, no iPhone" loading="lazy">
     <div><p>A primeira análise do celular e a última, lado a lado: o que melhorou, o que se repete e o que já está bem.</p></div></div>
   <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span>Uruguai · fotos @vistaleste</span></span>
+
+  <h2 id="sumate">Entre como coach, sem precisar de escola</h2>
+  <p class="lead">Os surfistas do seu país te encontram no app e pedem aulas, e seus alunos veem os vídeos de cada uma no celular.</p>
+  <figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/kgQb_EXj3-I" title="Como entrar no Surf Dawn como coach, passo a passo" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="note">O passo a passo, do zero, em 6:50 minutos. <a href="https://youtu.be/kgQb_EXj3-I" target="_blank" rel="noopener">Ver no YouTube</a></p>
 
   <h2>Bom saber</h2>
   <ul class="know">

@@ -70,6 +70,12 @@
   .ab { grid-template-columns: 300px 1fr; gap: 48px; }
   .know { grid-template-columns: 1fr 1fr; gap: 26px 40px; }
 }
+.spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }
+.spotvideo img { display: block; width: 100%; height: auto; }
+.spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg?v=e925ca40) center / min(40%, 240px) no-repeat; }
+.spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }
+.spotvideo.tut { margin-bottom: 0; }
+.spotvideo.tut + .note { margin: 12px 0 30px; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -115,6 +121,10 @@
   <div class="ab"><img src="web/iphone-antes-es.webp?v=ac5c6908" width="440" height="930" alt="Antes y ahora: el primer análisis y el último, lado a lado, con lo que mejoró y lo que se repite, en el iPhone" loading="lazy">
     <div><p>El primer análisis del teléfono y el último, lado a lado: lo que mejoró, lo que se repite y lo que ya está bien.</p></div></div>
   <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.66 16.66l-4.24 4.24a2 2 0 0 1 -2.83 0l-4.25 -4.24a8 8 0 1 1 11.32 0z"/></svg><span>Uruguay · fotos @vistaleste</span></span>
+
+  <h2 id="sumate">Súmate como coach, sin escuela</h2>
+  <p class="lead">Los surfistas de tu país te encuentran en la app y te piden clases, y tus alumnos ven los videos de cada una en su teléfono.</p>
+  <figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/cmbfrkUvUOA" title="Cómo sumarte como coach a Surf Dawn, paso a paso" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="note">El paso a paso, desde cero, en 6:43 minutos. <a href="https://youtu.be/cmbfrkUvUOA" target="_blank" rel="noopener">Verlo en YouTube</a></p>
 
   <h2>Lo que hay que saber</h2>
   <ul class="know">
