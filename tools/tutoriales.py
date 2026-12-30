@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""The step by step films on YouTube (how to join as a photographer, a school or a coach, how to stream a spot), one in
-each language: <!--TUTORIAL name--> in a page is that film in the page's language (site_gen.py's write)."""
+"""The step by step films on YouTube (how to join as a photographer, a school or a coach, how to stream a spot; how to read
+the forecast, record a session, go through your technique and your students'), one in each language: <!--TUTORIAL name-->
+in a page is that film in the page's language (site_gen.py's write), and nothing where the film isn't in that language."""
 import html
 
 CSS = (".spotvideo.tut { margin-bottom: 0; }\n"
@@ -11,6 +12,10 @@ IDS = {
     "escuela": {"es": ("aAUZ-Sa8nSc", "6:32"), "en": ("Tml_I5QA7_Y", "6:10"), "pt": ("kO0iozq0Rso", "6:37")},
     "coach": {"es": ("cmbfrkUvUOA", "6:43"), "en": ("P_Lw7to345I", "6:20"), "pt": ("kgQb_EXj3-I", "6:50")},
     "camara": {"es": ("jluUcx5CIrY", "8:17"), "en": ("WwgPMm_WaH8", "7:36"), "pt": ("mXdBOfYDm-E", "8:13")},
+    "coachia": {"es": ("JwriQT7HaZA", "4:46")},
+    "pronostico": {"es": ("sXeKLc2Zbh4", "4:08")},
+    "sesion": {"es": ("epLb-w_jBkM", "4:44")},
+    "tecnica": {"es": ("1pZ_U0BkYiQ", "2:23")},
 }
 TITLE = {
     "fotografo": {"es": "Cómo sumar tus fotos a Surf Dawn, paso a paso", "en": "How to add your photos to Surf Dawn, step by step",
@@ -21,17 +26,24 @@ TITLE = {
               "pt": "Como entrar no Surf Dawn como coach, passo a passo"},
     "camara": {"es": "Cómo transmitir tu pico en vivo y sumarlo a Surf Dawn, paso a paso", "en": "How to stream your spot live and add it to Surf Dawn, step by step",
                "pt": "Como transmitir seu pico ao vivo e adicionar ao Surf Dawn, passo a passo"},
+    "coachia": {"es": "Analiza la técnica de tus alumnos con el teléfono, paso a paso"},
+    "pronostico": {"es": "Cómo leer el pronóstico de olas, desde cero"},
+    "sesion": {"es": "Graba tu sesión de surf con el reloj, paso a paso"},
+    "tecnica": {"es": "Analiza tu técnica con un video y tu teléfono, paso a paso"},
 }
+# what a film shows that isn't in the stores yet: take it off when the version ships
+SOON = {"sesion": {"es": "La pantalla que se bloquea sola, en el Apple Watch y en Wear OS, llega con la versión 1.0.39."}}
 NOTE = {"es": "El paso a paso, desde cero, en %s minutos.", "en": "The step by step, from scratch, in %s minutes.", "pt": "O passo a passo, do zero, em %s minutos."}
 SEE = {"es": "Verlo en YouTube", "en": "Watch it on YouTube", "pt": "Ver no YouTube"}
 
 
 def film(name, l):
-    vid, long = IDS[name][l]
-    if not vid:
+    if l not in IDS[name]:
         return ""
+    vid, long = IDS[name][l]
+    soon = SOON.get(name, {}).get(l, "")
     return ('<figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen '
             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
             'referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>'
-            '<p class="note">%s <a href="https://youtu.be/%s" target="_blank" rel="noopener">%s</a></p>'
-            % (vid, html.escape(TITLE[name][l]), NOTE[l] % long, vid, SEE[l]))
+            '<p class="note">%s <a href="https://youtu.be/%s" target="_blank" rel="noopener">%s</a>%s</p>'
+            % (vid, html.escape(TITLE[name][l]), NOTE[l] % long, vid, SEE[l], "<br>" + html.escape(soon) if soon else ""))

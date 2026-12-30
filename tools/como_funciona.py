@@ -8,6 +8,7 @@ what has no screen of its own. A screen's devices show Garmin first (then Apple 
 - spot(platforms, (title, line) es, en, pt, soon=False): a numbered callout of a screen (line may be "").
 - card(icon, platforms, (title, line) es, en, pt, soon=False): a small card.
 - Platforms: G Garmin, A Apple Watch, W Wear OS, I iPhone, D Android.
+- A moment's film (tools/tutoriales.py): the step by step on YouTube, under its screens.
 - soon=True: not in the stores yet («Muy pronto»). Take it off when the version ships. soon="D": on the iPhone, not on Google Play yet.
 - A screen's devices: (code, picture with {l} for the language, width, height, the spots' places as (x %, y %) in the
   same order as its spots, None where that device doesn't show it[ if that device's screen isn't out
@@ -36,7 +37,7 @@ SOON = {"soon": True}    # a device's 6th element: its picture isn't in the stor
 
 MOMENTS = [
  # 1 -----------------------------------------------------------------------------------------------------------------
- {"id": "noche", "icon": "M12 3a6 6 0 0 0 9 9a9 9 0 1 1-9-9z",
+ {"id": "noche", "film": "pronostico", "icon": "M12 3a6 6 0 0 0 9 9a9 9 0 1 1-9-9z",
   "when": T("La noche antes", "The night before", "Na noite anterior"),
   "title": T("¿Cuándo hay olas?", "When are there waves?", "Quando tem onda?"),
   "line": T("Miras qué día y a qué hora conviene ir.", "See which day and what time to go.", "Você vê que dia e que horas vale a pena ir."),
@@ -335,7 +336,7 @@ MOMENTS = [
   ]},
 
  # 4 -----------------------------------------------------------------------------------------------------------------
- {"id": "agua", "icon": "M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2",
+ {"id": "agua", "film": "sesion", "icon": "M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2",
   "when": T("En el agua", "In the water", "Na água"),
   "title": T("Cuenta tus olas", "It counts your waves", "Conta as suas ondas"),
   "line": T("Y te lleva de vuelta si te alejas.", "And takes you back if you drift away.", "E te leva de volta se você se afastar."),

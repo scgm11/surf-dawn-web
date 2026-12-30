@@ -493,8 +493,8 @@ def write(path, meta, body, extra_words=None, css="", js="", head=""):
     size = 0
     for l in LANGS:
         part = body[l] if isinstance(body, dict) else body
-        films = re.findall(r"<!--TUTORIAL (\w+)-->", part)
         part = re.sub(r"<!--TUTORIAL (\w+)-->", lambda m: tutoriales.film(m[1], l), part)
+        films = "spotvideo tut" in part
         lay = LAYOUT.safe_substitute(
             title=esc(meta["title"][l]), desc=attr(meta["desc"][l]),
             ogtitle=attr(meta.get("ogtitle", meta["title"]["es"]) if l == "es" else meta["title"][l]),
@@ -666,6 +666,8 @@ def moment(l, idx, m, path, root):
         if len(m["screens"]) > 1:
             o.append(row(l, m, s, i + 1, root))
         o.append(screen(l, m, s, i == 0, root))
+    if m.get("film"):
+        o.append("<!--TUTORIAL %s-->" % m["film"])
     if m["cards"]:
         # the devices most cards are on, said once; a card on others says its own
         sets = [c["p"] for c in m["cards"]]
