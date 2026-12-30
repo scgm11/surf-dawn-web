@@ -39,7 +39,7 @@ T = {
   "howE": "Cómo es", "howH": "Mira al {dir}.",
   "swellT": "El swell que le entra de frente", "swell": "{From}, de {a}° a {b}°.",
   "windT": "El viento terral, el bueno", "seaT": "Con viento del mar", "sea": "{From}: se desarma.",
-  "bigT": "El mar que pide", "big": "Grande: desde {h} m de 9 s. Con menos, no anda.",
+  "bigT": "El mar que pide", "big": "Grande: desde {h} m de 9 s. Con menos, no anda.", "some": "Desde {h} m de 9 s. Con menos, no anda.",
   "whenE": "Cuándo hay olas",
   "run": "De {a} a {b}, más de la mitad de los días.", "year": "Todo el año, más de la mitad de los días.",
   "one": "En {a}, más de la mitad de los días.", "best1": "Lo mejor, {a}: {n} días de cada 30.",
@@ -117,7 +117,7 @@ T = {
   "howE": "What it's like", "howH": "Faces {dir}.",
   "swellT": "The swell that hits it head-on", "swell": "{From}, {a}° to {b}°.",
   "windT": "The offshore wind, the good one", "seaT": "With onshore wind", "sea": "{From}: it gets messy.",
-  "bigT": "The sea it needs", "big": "Big: from {h} m at 9 s. With less, it doesn't work.",
+  "bigT": "The sea it needs", "big": "Big: from {h} m at 9 s. With less, it doesn't work.", "some": "From {h} m at 9 s. With less, it doesn't work.",
   "whenE": "When there are waves",
   "run": "From {a} to {b}, more than half the days.", "year": "All year, more than half the days.",
   "one": "In {a}, more than half the days.", "best1": "Best in {a}: {n} days out of 30.",
@@ -194,7 +194,7 @@ T = {
   "howE": "Como é", "howH": "Voltado para o {dir}.",
   "swellT": "O swell que entra de frente", "swell": "{From}, de {a}° a {b}°.",
   "windT": "O vento terral, o bom", "seaT": "Com vento maral", "sea": "{From}: fica mexido.",
-  "bigT": "O mar que pede", "big": "Grande: a partir de {h} m de 9 s. Com menos, não funciona.",
+  "bigT": "O mar que pede", "big": "Grande: a partir de {h} m de 9 s. Com menos, não funciona.", "some": "A partir de {h} m de 9 s. Com menos, não funciona.",
   "whenE": "Quando tem onda",
   "run": "De {a} a {b}, mais da metade dos dias.", "year": "O ano todo, mais da metade dos dias.",
   "one": "Em {a}, mais da metade dos dias.", "best1": "O melhor, {a}: {n} dias de cada 30.",
@@ -393,10 +393,11 @@ def compass(facing, window):
 
 def face(spot, l, least=None):
     """least: the energy in kJ a spot that only works with a big sea starts at (the zone's "mn"), said as the height of
-    9 s waves that have it (1.962 × (m × s)², Score.energy)."""
+    9 s waves that have it (1.962 × (m × s)², Score.energy); under 1 m, without calling it big."""
     t = T[l]
     facing, window = spot[3], spot[4]
     a, b = (window - 35) % 360, (window + 35) % 360
+    high = 0 if least is None else round(math.sqrt(least / 1.962) / 9, 1)
     return ('<section id="como"><span class="eyebrow">%s</span><h2>%s</h2><div class="box face">%s<dl>'
             '<div class="sw"><dt>%s</dt><dd>%s</dd></div><div class="wd"><dt>%s</dt><dd>%s.</dd></div>'
             '<div class="lk"><dt>%s</dt><dd>%s</dd></div>%s</dl></div></section>'
@@ -405,7 +406,7 @@ def face(spot, l, least=None):
                esc(t["windT"]), esc(cap(from8(facing + 180, 45, l))),
                esc(t["seaT"]), esc(t["sea"].format(From=cap(from8(facing, 45, l)))),
                "" if least is None else '<div class="lk"><dt>%s</dt><dd>%s</dd></div>'
-               % (esc(t["bigT"]), esc(t["big"].format(h=("%.1f" % (math.sqrt(least / 1.962) / 9)).replace(".0", ""))))))
+               % (esc(t["bigT"]), esc(t["big" if high >= 1 else "some"].format(h=("%.1f" % high).replace(".0", ""))))))
 
 
 def when(zone, l, name=None, own=None):
