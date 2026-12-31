@@ -34,7 +34,14 @@
   else if (asked || h) { try { history.replaceState(null, "", location.pathname + rest); } catch (e) {} } })();</script>
 
 <link rel="stylesheet" href="../web/site.css?v=90dcd55f">
-
+<style>
+.spotvideo { margin: 26px 0 22px; max-width: 860px; border-radius: 26px; overflow: hidden; border: 1px solid var(--hair); }
+.spotvideo img { display: block; width: 100%; height: auto; }
+.spotvideo:has(iframe) { background: #0B2530 url(/web/ola.svg?v=e925ca40) center / min(40%, 240px) no-repeat; }
+.spotvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; color-scheme: light; }
+.spotvideo.tut { margin-bottom: 0; }
+.spotvideo.tut + .note { margin: 12px 0 30px; }
+</style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
@@ -72,7 +79,7 @@
         <div class="actions"><a class="btn ghost small" href="como-funciona/entrenar.html">Como funciona →</a></div>
       </div>
     </article>
-    
+    <figure class="spotvideo tut"><iframe src="https://www.youtube-nocookie.com/embed/KRgKX4t1lqc" title="Analise sua técnica com um vídeo e o celular, passo a passo" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="note">O passo a passo, do zero, em 2:30 minutos. <a href="https://youtu.be/KRgKX4t1lqc" target="_blank" rel="noopener">Ver no YouTube</a></p>
   </section>
   <a class="coachcard" href="coaches.html">
     <span class="pic"><img src="../web/iphone-tecnica-pt.webp?v=5fb4bc2c" width="440" height="930" alt="Sua técnica no Surf Dawn: um surfista num vídeo, com o corpo, o olhar e o ângulo dos joelhos desenhados por cima, no iPhone" loading="lazy"></span>
